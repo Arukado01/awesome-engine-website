@@ -1,8 +1,14 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { locales } from '../../src/i18n/locales';
+import { updates } from '../../src/data/updates';
 
+// The home page shows the newest entry of the history first.
+const latest = updates[0];
 const commits = [
+  '2cab4bb',
+  'd20cf00',
+  'c72ae6f',
   '34702d1',
   '61a3244',
   '60ce813',
@@ -37,9 +43,9 @@ for (const locale of locales) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`${prefix}/`);
-    await expect(page.locator('.latest-update').first()).toContainText('34702d1');
+    await expect(page.locator('.latest-update').first()).toContainText(latest.id);
     await expect(page.locator('.latest-update').first().locator('h3')).toHaveText(
-      catalog['Pruebas unitarias de animación de sprites'],
+      catalog[latest.title],
     );
     await page.goto(`${prefix}/motor/`);
     await expect(page.locator('.system-row')).toHaveCount(10);
