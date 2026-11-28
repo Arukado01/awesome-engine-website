@@ -804,5 +804,7 @@
   "Fixtures de configuración en Tests/Fixtures/Config seleccionados con AE_CONFIG_CASE.": "AE_CONFIG_CASE で選択される Tests/Fixtures/Config の設定フィクスチャ。",
   "CTest · Fixtures/Config": "CTest · Fixtures/Config",
   "Objetivo ae_save_manager_tests con el caso core.save_manager, sin abrir una ventana.": "ae_save_manager_tests ターゲットがウィンドウを開かずに core.save_manager ケースを実行します。",
-  "CTest · TempWorkspace": "CTest · TempWorkspace"
+  "CTest · TempWorkspace": "CTest · TempWorkspace",
+  "Guardado y persistencia": "セーブと永続化",
+  "Configuración del motor": "エンジンの設定"
 }

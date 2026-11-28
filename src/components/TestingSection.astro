@@ -1,9 +1,37 @@
 ---
+import { getEntry, render } from 'astro:content';
+
 const { variant = 'panel' } = Astro.props;
-const suites = [
-  { name: 'Colisiones 2D', href: '/docs/pruebas/#colisiones-2d' },
-  { name: 'Animación de sprites', href: '/docs/pruebas/#animación-de-sprites' },
-];
+
+/* The suites come from the testing guide itself: every h3 under "Suites disponibles" is a
+   suite, and the first CTest target its section cites in code is the executable. Documenting
+   a new suite in the guide is enough to list it here. */
+const guide = await getEntry('docs', 'pruebas');
+const headings = guide ? (await render(guide)).headings : [];
+const suitesStart = headings.findIndex(
+  (heading) => heading.depth === 2 && heading.text === 'Suites disponibles',
+);
+const suiteHeadings: typeof headings = [];
+if (suitesStart >= 0) {
+  for (const heading of headings.slice(suitesStart + 1)) {
+    if (heading.depth <= 2) break;
+    if (heading.depth === 3) suiteHeadings.push(heading);
+  }
+}
+const targets = new Map(
+  (guide?.body ?? '')
+    .split(/^### /m)
+    .slice(1)
+    .map((section) => [
+      section.split(/\r?\n/, 1)[0].trim(),
+      section.match(/`(ae_\w+_tests)`/)?.[1],
+    ]),
+);
+const suites = suiteHeadings.map((heading) => ({
+  name: heading.text,
+  href: `/docs/pruebas/#${heading.slug}`,
+  target: targets.get(heading.text),
+}));
 ---
 
 {
@@ -16,9 +44,9 @@ const suites = [
         </div>
         <div class="collision-visual" aria-hidden="true">
           <div class="collision-stage">
-            <span class="cbox box-a"></span>
-            <span class="cbox box-b"></span>
-            <span class="cbox box-hit"></span>
+            <span class="cbox box-a" />
+            <span class="cbox box-b" />
+            <span class="cbox box-hit" />
           </div>
           <span class="collision-caption">AABB → INTERSECCIÓN → RESOLUCIÓN</span>
         </div>
@@ -34,19 +62,26 @@ const suites = [
   ) : (
     <section class="testing-section" id="pruebas" aria-labelledby="testing-title">
       <div class="testing-panel">
-        <span class="testing-eyebrow">Calidad verificable</span>
-        <h2 id="testing-title">Pruebas del motor</h2>
-        <p>Consulta qué cubre cada suite y cómo ejecutar las pruebas con CMake y CTest.</p>
-        <div class="test-chips">
-          {suites.map((suite) => (
-            <a class="test-chip" href={suite.href}>
-              {suite.name}
-            </a>
-          ))}
+        <div class="testing-copy">
+          <span class="testing-eyebrow">Calidad verificable</span>
+          <h2 id="testing-title">Pruebas del motor</h2>
+          <p>Consulta qué cubre cada suite y cómo ejecutar las pruebas con CMake y CTest.</p>
         </div>
         <a class="button" href="/docs/pruebas/">
           Ver guía de pruebas <span aria-hidden="true">→</span>
         </a>
+        {suites.length > 0 && (
+          <ul class="test-suites">
+            {suites.map((suite) => (
+              <li>
+                <a class="test-chip" href={suite.href}>
+                  <span class="test-chip-name">{suite.name}</span>
+                  {suite.target && <code>{suite.target}</code>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   )
@@ -89,7 +124,6 @@ const suites = [
     inset-block: 12px;
     width: 28%;
     border: 1px solid var(--accent);
-    border-radius: 2px;
     background: color-mix(in srgb, var(--accent) 8%, transparent);
   }
   .box-a {
@@ -106,12 +140,13 @@ const suites = [
     translate: -50% 0;
     border: 1px dashed var(--accent);
     background: color-mix(in srgb, var(--accent) 16%, transparent);
+    box-shadow: var(--glow);
     opacity: 0;
   }
   .collision-caption {
     color: var(--muted);
-    font: var(--text-2xs) var(--font-mono);
-    letter-spacing: 0.15em;
+    font: var(--text-pixel) / 1.2 var(--font-pixel);
+    letter-spacing: 0.04em;
   }
   @container (min-width: 46rem) {
     .testing-card {
@@ -143,17 +178,22 @@ const suites = [
   }
   .testing-panel {
     display: grid;
-    justify-items: start;
-    gap: 1rem;
+    gap: 1.75rem 3rem;
     padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     background: linear-gradient(135deg, var(--accent-soft), transparent 55%), var(--surface);
   }
+  .testing-copy {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    min-width: 0;
+  }
   .testing-eyebrow {
     color: var(--accent);
-    font: 500 var(--text-2xs) var(--font-mono);
-    letter-spacing: 0.12em;
+    font: var(--text-pixel) / 1.2 var(--font-pixel);
+    letter-spacing: 0.04em;
     text-transform: uppercase;
   }
   .testing-panel h2 {
@@ -167,60 +207,94 @@ const suites = [
     font-size: var(--text-md);
     line-height: 1.7;
   }
-  .test-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+  .testing-panel > .button {
+    justify-self: start;
+    max-width: 100%;
+    text-decoration: none;
+  }
+  /* Level select: one tile per suite, linked to its section of the guide.
+     One, two or four columns, so four suites never leave a tile alone on its row. */
+  .test-suites {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .test-suites > li {
+    display: grid;
   }
   .test-chip {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.25rem;
-    padding: 0.375rem 0.75rem;
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 0.875rem 1rem 1rem;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: var(--surface-2);
-    color: var(--text-soft);
-    font: var(--text-xs) var(--font-mono);
+    box-shadow: 0 3px 0 var(--edge);
+    color: var(--text);
     text-decoration: none;
   }
-  .test-chip:hover {
-    border-color: var(--accent-line);
-    color: var(--text);
+  .test-chip-name {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font: 600 var(--text-md) / 1.35 var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  .test-chip-name::before {
+    content: '';
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
   }
   .test-chip code {
-    font: inherit;
-    color: inherit;
+    color: var(--muted);
+    font: var(--text-xs) / 1.5 var(--font-mono);
+    overflow-wrap: anywhere;
   }
-  .testing-panel .button {
-    max-width: 100%;
-    margin-top: 0.25rem;
-    text-decoration: none;
+  .test-chip:hover,
+  .test-chip:focus-visible {
+    border-color: var(--accent-line);
+    box-shadow:
+      0 3px 0 var(--accent-edge),
+      var(--glow);
+  }
+  .test-chip:hover code,
+  .test-chip:focus-visible code {
+    color: var(--accent);
+  }
+  .test-chip:active {
+    translate: 0 2px;
+    box-shadow: 0 1px 0 var(--accent-edge);
+  }
+  @supports (corner-shape: notch) {
+    .test-chip {
+      corner-shape: notch;
+    }
+  }
+  @container (min-width: 30rem) {
+    .test-suites {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   @container (min-width: 46rem) {
     .testing-panel {
       grid-template-columns: minmax(0, 1fr) auto;
-      column-gap: 3rem;
     }
-    .testing-eyebrow {
-      grid-area: 1 / 1;
-    }
-    .testing-panel h2 {
-      grid-area: 2 / 1;
-    }
-    .testing-panel p {
-      grid-area: 3 / 1;
-    }
-    .test-chips {
-      grid-area: 1 / 2 / 3 / 3;
-      justify-self: end;
-      justify-content: flex-end;
-    }
-    .testing-panel .button {
-      grid-area: 3 / 2;
-      justify-self: end;
+    .testing-panel > .button {
       align-self: end;
-      margin-top: 0;
+    }
+    .test-suites {
+      grid-column: 1 / -1;
+    }
+  }
+  @container (min-width: 62rem) {
+    .test-suites {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>
