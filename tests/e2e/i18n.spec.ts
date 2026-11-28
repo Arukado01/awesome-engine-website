@@ -13,6 +13,13 @@ const catalogs = Object.fromEntries(
   ]),
 ) as Record<Locale, Record<string, string>>;
 const translated = (locale: Locale, source: string) => catalogs[locale][source];
+// The testing panel lists one tile per suite documented in the guide.
+const testingSuites = (
+  readFileSync(new URL('../../src/content/docs/pruebas.md', import.meta.url), 'utf8')
+    .split(/^## /m)
+    .find((section) => section.startsWith('Suites disponibles'))
+    ?.match(/^### /gm) ?? []
+).length;
 const countForms = {
   guides: ['{count} guía encontrada', '{count} guías encontradas'],
   updates: ['{count} actualización', '{count} actualizaciones'],
@@ -93,7 +100,10 @@ for (const locale of locales.filter((code) => code !== 'es')) {
       .click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/motor/$`));
     await expect(page.locator('#pruebas a.button')).toHaveAttribute('href', '/' + locale + '/docs/pruebas/');
-    await expect(page.locator('#pruebas .test-chip')).toHaveCount(2);
+    expect(testingSuites).toBeGreaterThanOrEqual(4);
+    await expect(page.locator('#pruebas .test-chip')).toHaveCount(testingSuites);
+    for (const name of ['Guardado y persistencia', 'Configuración del motor'])
+      await expect(page.locator('#pruebas .test-chip-name')).toContainText([translated(locale, name)]);
     await expect(page.locator('#tecnologias .technology-link')).toHaveCount(8);
     expect(
       await page

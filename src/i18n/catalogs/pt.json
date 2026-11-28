@@ -804,5 +804,7 @@
   "Fixtures de configuración en Tests/Fixtures/Config seleccionados con AE_CONFIG_CASE.": "Fixtures de configuração em Tests/Fixtures/Config escolhidos com AE_CONFIG_CASE.",
   "CTest · Fixtures/Config": "CTest · Fixtures/Config",
   "Objetivo ae_save_manager_tests con el caso core.save_manager, sin abrir una ventana.": "Alvo ae_save_manager_tests com o caso core.save_manager, sem abrir uma janela.",
-  "CTest · TempWorkspace": "CTest · TempWorkspace"
+  "CTest · TempWorkspace": "CTest · TempWorkspace",
+  "Guardado y persistencia": "Salvamento e persistência",
+  "Configuración del motor": "Configuração do motor"
 }

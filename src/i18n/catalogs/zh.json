@@ -804,5 +804,7 @@
   "Fixtures de configuración en Tests/Fixtures/Config seleccionados con AE_CONFIG_CASE.": "通过 AE_CONFIG_CASE 选择的 Tests/Fixtures/Config 配置夹具。",
   "CTest · Fixtures/Config": "CTest · Fixtures/Config",
   "Objetivo ae_save_manager_tests con el caso core.save_manager, sin abrir una ventana.": "ae_save_manager_tests 目标在不打开窗口的情况下运行 core.save_manager 用例。",
-  "CTest · TempWorkspace": "CTest · TempWorkspace"
+  "CTest · TempWorkspace": "CTest · TempWorkspace",
+  "Guardado y persistencia": "保存与持久化",
+  "Configuración del motor": "引擎配置"
 }
