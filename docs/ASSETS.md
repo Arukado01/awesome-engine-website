@@ -82,5 +82,5 @@ El usuario eligió expresamente el símbolo A diseñado para el sitio y su palet
 
 ## Fuentes del sitio
 
-Inter y Space Grotesk se sirven localmente mediante Fontsource y conservan SIL Open Font License 1.1. Los textos completos, incluidos sus avisos de autoría, se distribuyen en public/fonts/OFL-Inter.txt y public/fonts/OFL-SpaceGrotesk.txt.
+Inter, Space Grotesk y Jersey 10 se sirven localmente mediante Fontsource y conservan SIL Open Font License 1.1. Los textos completos, incluidos sus avisos de autoría, se distribuyen en public/fonts/OFL-Inter.txt, public/fonts/OFL-SpaceGrotesk.txt y public/fonts/OFL-Jersey10.txt. Jersey 10 se limita a etiquetas cortas de la interfaz (estilo arcade); títulos y texto de lectura usan Space Grotesk e Inter.
 
