@@ -15,8 +15,8 @@
   gap: 0.625rem;
   margin-bottom: 1.75rem;
   color: var(--muted);
-  font: 500 var(--text-2xs) / 1.4 var(--font-mono);
-  letter-spacing: 0.12em;
+  font: var(--text-pixel) / 1.2 var(--font-pixel);
+  letter-spacing: 0.04em;
 }
 .status-dot {
   display: inline-block;
@@ -52,6 +52,7 @@ html:lang(fr) .hero h1 {
 }
 .hero h1 > span {
   color: var(--accent);
+  text-shadow: var(--text-glow);
 }
 .hero-description {
   max-width: 33rem;
@@ -78,8 +79,9 @@ html:lang(fr) .hero h1 {
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   background: #090c14;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow), var(--screen-glow);
 }
+/* The cabinet marquee above the screen. */
 .viewport-bar {
   display: flex;
   align-items: center;
@@ -91,7 +93,7 @@ html:lang(fr) .hero h1 {
   border-radius: calc(var(--radius-xl) - 1px) calc(var(--radius-xl) - 1px) 0 0;
   background: var(--surface);
   color: var(--muted);
-  font: var(--text-2xs) var(--font-mono);
+  font: var(--text-pixel) / 1.2 var(--font-pixel);
 }
 .viewport-dots {
   display: flex;
@@ -107,8 +109,21 @@ html:lang(fr) .hero h1 {
   position: relative;
   aspect-ratio: 1;
 }
+/* CRT glass over the real capture: scanlines and a soft vignette that never take input. */
+.hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    var(--scanlines),
+    radial-gradient(ellipse 80% 80% at 50% 50%, transparent 58%, #0000006b 100%);
+}
 .hero-media > a {
   display: block;
+}
+.hero-media > a:focus-visible {
+  outline-offset: -4px;
 }
 .hero-visual img {
   width: 100%;
@@ -118,6 +133,7 @@ html:lang(fr) .hero h1 {
   position: absolute;
   right: 0.875rem;
   bottom: 0.875rem;
+  z-index: 2;
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -150,8 +166,8 @@ html:lang(fr) .hero h1 {
   border-radius: 0 0 calc(var(--radius-xl) - 1px) calc(var(--radius-xl) - 1px);
   background: var(--surface);
   color: var(--muted);
-  font: 500 var(--text-2xs) var(--font-mono);
-  letter-spacing: 0.08em;
+  font: var(--text-pixel) / 1.2 var(--font-pixel);
+  letter-spacing: 0.02em;
 }
 .hero-visual figcaption > span {
   display: flex;
@@ -177,8 +193,8 @@ html:lang(fr) .hero h1 {
   right: 0;
   bottom: -1.875rem;
   color: var(--muted);
-  font: var(--text-2xs) var(--font-mono);
-  letter-spacing: 0.12em;
+  font: var(--text-pixel) / 1.2 var(--font-pixel);
+  letter-spacing: 0.04em;
 }
 
 /* Built on */
@@ -195,8 +211,8 @@ html:lang(fr) .hero h1 {
 }
 .tech-strip-label {
   color: var(--muted);
-  font: 500 var(--text-2xs) / 1.7 var(--font-mono);
-  letter-spacing: 0.1em;
+  font: var(--text-pixel) / 1.2 var(--font-pixel);
+  letter-spacing: 0.04em;
 }
 .tech-strip-label strong {
   color: var(--text);
@@ -244,7 +260,7 @@ html:lang(fr) .hero h1 {
 .feature:hover,
 .feature:focus-visible {
   border-color: var(--accent-line);
-  box-shadow: var(--shadow-hover);
+  box-shadow: var(--shadow-hover), var(--glow);
 }
 .feature-top {
   display: flex;
@@ -254,8 +270,8 @@ html:lang(fr) .hero h1 {
   color: var(--muted);
 }
 .feature-top .mono {
-  font-size: var(--text-2xs);
-  letter-spacing: 0.1em;
+  font: var(--text-pixel) / 1.2 var(--font-pixel);
+  letter-spacing: 0.02em;
 }
 .feature-right {
   display: grid;
@@ -339,8 +355,8 @@ html:lang(fr) .hero h1 {
   position: absolute;
   bottom: 1rem;
   color: var(--muted);
-  font: var(--text-2xs) var(--font-mono);
-  letter-spacing: 0.15em;
+  font: var(--text-pixel) / 1.2 var(--font-pixel);
+  letter-spacing: 0.04em;
 }
 .scene-tabs {
   display: flex;
@@ -372,8 +388,8 @@ html:lang(fr) .hero h1 {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface-2);
-  box-shadow: 0 3px 0 var(--border);
-  font: var(--text-xs) var(--font-mono);
+  box-shadow: 0 3px 0 var(--edge);
+  font: var(--text-pixel) / 1.2 var(--font-pixel);
   text-align: center;
 }
 .key-row > span {
@@ -532,7 +548,7 @@ html:lang(fr) .hero h1 {
   color: var(--accent);
 }
 .latest-update .mono {
-  font-size: var(--text-xs);
+  font: var(--text-pixel) / 1.2 var(--font-pixel);
 }
 .latest-update h3 {
   margin: 1.5rem 0 0.875rem;
@@ -552,8 +568,8 @@ html:lang(fr) .hero h1 {
   margin-top: auto;
   padding-top: 1.5rem;
   color: var(--muted);
-  font: var(--text-xs) var(--font-mono);
-  letter-spacing: 0.08em;
+  font: var(--text-pixel) / 1.2 var(--font-pixel);
+  letter-spacing: 0.02em;
 }
 .update-date > span {
   font-size: 1.125rem;

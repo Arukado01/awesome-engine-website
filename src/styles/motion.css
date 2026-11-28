@@ -26,19 +26,34 @@
   .feature.motion-entered .scene-tabs span:nth-child(3) {
     animation-delay: 440ms;
   }
+  /* One collision on entry; it loops only while the visitor points at or focuses the card,
+     so nothing moves on its own for more than five seconds (WCAG 2.2.2). */
   .feature.motion-entered .box-a {
-    animation: aabb-sweep-a 4.6s ease-in-out infinite;
+    animation: aabb-sweep-a 4.6s ease-in-out 1;
   }
   .feature.motion-entered .box-b {
-    animation: aabb-sweep-b 4.6s ease-in-out infinite;
+    animation: aabb-sweep-b 4.6s ease-in-out 1;
   }
   .feature.motion-entered .box-hit {
-    animation: aabb-hit 4.6s ease-in-out infinite;
+    animation: aabb-hit 4.6s ease-in-out 1;
+  }
+  .testing-card:is(:hover, :focus-visible) .cbox {
+    animation-iteration-count: infinite;
+  }
+  /* Power-on: a single phosphor sweep down the hero screen as the page opens. */
+  .hero-media::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(transparent, #b7efce3d 55%, transparent) 0 -40% / 100% 28%
+      no-repeat;
+    animation: crt-sweep 1.5s cubic-bezier(0.3, 0, 0.2, 1) 0.35s 1 both;
   }
   .feature,
   .latest-update,
   .system-row,
-  .button,
   .gallery-trigger,
   .showcase-preview {
     transition:
@@ -46,6 +61,14 @@
       background 200ms ease,
       border-color 200ms ease,
       box-shadow 250ms ease;
+  }
+  /* Arcade buttons answer fast: the press is felt, not watched. */
+  .button {
+    transition:
+      translate 90ms ease-out,
+      box-shadow 90ms ease-out,
+      background 200ms ease,
+      border-color 200ms ease;
   }
   .feature:hover,
   .feature:focus-visible,
@@ -55,10 +78,7 @@
     transform: translateY(-3px);
   }
   .button:hover {
-    transform: translateY(-1px);
-  }
-  .button:active {
-    transform: translateY(0);
+    translate: 0 -1px;
   }
   .feature .feature-arrow {
     display: inline-block;
@@ -120,6 +140,16 @@
       background: var(--surface-2);
       color: var(--accent);
       translate: 0 -4px;
+    }
+  }
+  @keyframes crt-sweep {
+    from {
+      background-position: 0 -40%;
+      opacity: 1;
+    }
+    to {
+      background-position: 0 140%;
+      opacity: 0;
     }
   }
   @keyframes aabb-sweep-a {

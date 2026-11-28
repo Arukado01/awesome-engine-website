@@ -5,6 +5,11 @@
   --font-mono:
     ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
+  /* Arcade HUD: short labels, numbers and status tags only. Never headings or reading text.
+     Jersey 10 keeps accented capitals full height (CÓDIGO, GRÁFICOS) and is crisp at 16px. */
+  --font-pixel: 'Jersey 10', var(--font-mono);
+  --text-pixel: 1.25rem;
+  --text-pixel-sm: 1rem;
 
   /* Surfaces and text */
   --bg: #101218;
@@ -81,6 +86,15 @@
   --shadow-hover: 0 18px 36px -18px #000000cc;
   --shadow-pop: 0 22px 50px -14px #000000c2, 0 2px 8px #0000004d;
 
+  /* Arcade: controls sit on a solid edge they press into; accents emit light on dark screens. */
+  --edge: var(--border-strong);
+  --accent-edge: #7a62d6;
+  --press-depth: 4px;
+  --glow: 0 0 28px -6px #c2b2ff8c;
+  --text-glow: 0 0 26px #c2b2ff66;
+  --screen-glow: 0 0 0 1px #c2b2ff2e, 0 0 80px -28px #c2b2ffa6;
+  --scanlines: repeating-linear-gradient(to bottom, transparent 0 2px, #0000003d 2px 3px);
+
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --transition: 180ms ease;
@@ -117,5 +131,16 @@
   --shadow: 0 24px 60px -24px #2b2d4a40;
   --shadow-hover: 0 18px 36px -20px #2b2d4a4d;
   --shadow-pop: 0 22px 50px -18px #2b2d4a59, 0 2px 8px #2b2d4a14;
+  /* Daylight: no emitted light, only the solid edges. */
+  --accent-edge: #3a2190;
+  --glow: 0 0 #0000;
+  --text-glow: none;
+  --screen-glow: 0 0 0 1px #6240c326;
   color-scheme: light;
+}
+/* Japanese and Chinese labels fall back to the system face, which runs wider at the same size. */
+:root:lang(ja),
+:root:lang(zh) {
+  --text-pixel: 0.875rem;
+  --text-pixel-sm: 0.75rem;
 }

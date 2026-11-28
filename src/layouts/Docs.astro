@@ -142,8 +142,8 @@ const categories = [...new Set(docs.map((d) => d.data.category))];
     align-items: center;
     margin-bottom: 1.75rem;
     color: var(--accent);
-    font: 500 var(--text-xs) var(--font-mono);
-    letter-spacing: 0.1em;
+    font: var(--text-pixel-sm) / 1.2 var(--font-pixel);
+    letter-spacing: 0.04em;
   }
   .docs-label:hover {
     color: var(--text);
@@ -160,8 +160,8 @@ const categories = [...new Set(docs.map((d) => d.data.category))];
   .docs-nav-group > span {
     margin: 0 0 0.5rem 0.75rem;
     color: var(--muted);
-    font: 500 var(--text-2xs) var(--font-mono);
-    letter-spacing: 0.12em;
+    font: var(--text-pixel-sm) / 1.2 var(--font-pixel);
+    letter-spacing: 0.04em;
     text-transform: uppercase;
   }
   .docs-nav-group a {
@@ -260,8 +260,8 @@ const categories = [...new Set(docs.map((d) => d.data.category))];
   }
   .doc-toc > span {
     color: var(--muted);
-    font: 500 var(--text-2xs) var(--font-mono);
-    letter-spacing: 0.12em;
+    font: var(--text-pixel-sm) / 1.2 var(--font-pixel);
+    letter-spacing: 0.04em;
   }
   .doc-toc nav {
     display: flex;
