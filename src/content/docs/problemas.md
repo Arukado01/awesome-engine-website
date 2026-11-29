@@ -29,7 +29,7 @@ Ejecuta desde la raíz, junto a `Content`:
 
 No cambies antes al directorio `Build`. La configuración, shaders, texturas, fuentes y sonidos usan rutas relativas. Revisa también que los nombres coincidan exactamente con los archivos de tu copia.
 
-Un JSON inválido o una clave obligatoria ausente puede detener el arranque. Compara con el [archivo de referencia](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json) y conserva los tipos esperados.
+Sin `Config.json`, o con un JSON inválido, el motor arranca igualmente con valores por defecto y lo indica en el registro; por ejemplo, al ejecutarlo fuera de la raíz aparece `Content/Config.json: cannot open the file; using default settings`. Una clave con otro tipo o fuera de su rango solo pierde su propio valor. Compara con el [archivo de referencia](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json) y conserva los tipos esperados.
 
 ## Fallos en sistemas sensibles a mayúsculas
 
@@ -41,7 +41,9 @@ Windows puede tolerar estas diferencias en su configuración habitual. Otros sis
 
 ## El menú no muestra un juego
 
-Comprueba que `games` tenga al menos una entrada en `Content/Config.json` y que `name` coincida con la clave exacta de `SceneFactory`. Reinicia el motor después de guardar.
+Comprueba que `games` tenga al menos una entrada en `Content/Config.json` y que `name`, `title` y `controls` sean textos: una entrada con otro tipo se omite y el registro indica cuál. Reinicia el motor después de guardar.
+
+Si el juego aparece pero su botón no hace nada, `name` no coincide con la clave exacta de `SceneFactory`; el registro lo avisa al arrancar.
 
 ## El juego se pausa al cambiar de ventana
 
@@ -83,6 +85,7 @@ Al abrir una incidencia en el [repositorio](https://github.com/Arukado01/Awesome
 ## Fuentes
 
 - [Configuración de compilación](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt).
-- [Comportamiento de Engine](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp).
+- [Comportamiento de Engine](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
+- [Diagnósticos de Config.json](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp).
 - [Registro real de escenas](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp).
 - [Persistencia de SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Source/Managers/SaveManager.cpp).

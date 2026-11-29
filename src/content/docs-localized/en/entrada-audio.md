@@ -54,12 +54,15 @@ CursorManager can move the cursor with the stick while respecting `joystickDeadz
 | Input | Action |
 | --- | --- |
 | F12 | Save a PNG screenshot. |
-| Alt + Enter | Toggle fullscreen. The numeric keypad Enter key works too. |
+| Alt + Enter | Toggle fullscreen on trial, pending confirmation. The numeric keypad Enter key works too. |
+| Enter | Keep the pending display mode and save it. With no pending change, it reaches the scene like any other key. |
 | R | Restart the active scene. |
-| Escape / controller Start | Toggle the pause panel during a game. |
+| Escape / controller Start | Toggle the pause panel during a game. With a display change pending, revert it. |
 | M / controller Select | Return to the main menu. |
 
-Shortcuts are processed in `EngineVisitor`. Losing focus pauses the scene. On regaining focus, it resumes only if the overlay is no longer open.
+Shortcuts are processed in `EngineVisitor`. Losing focus pauses the scene. On regaining focus, it resumes only if neither the overlay nor the display confirmation is open.
+
+Alt + Enter applies the new mode on trial and opens a window with a 10-second countdown, measured in real time even while the scene is paused. Enter or the Mantener button keep the mode and save it in `Content/Save.json`; Escape, Start, the Revertir button, another Alt + Enter or the end of the countdown restore the previous one. The confirmed mode is applied on the next startup without asking again.
 
 <span id="audio-de-la-revisión-de-referencia" aria-hidden="true"></span>
 
@@ -105,5 +108,7 @@ The overlay creates buttons from `OverlaySelection` using `magic_enum`. Each sel
 - [Controller mapping](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Utils/InputBindings.cpp).
 - [AudioManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/AudioManager.cpp).
 - [GuiManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/GuiManager.cpp).
+- [Global shortcuts](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineVisitor.cpp).
+- [Display mode confirmation](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
 
 - [AudioGroup](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Managers/AudioGroup.h).

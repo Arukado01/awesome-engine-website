@@ -54,12 +54,15 @@ CursorManager permet de déplacer le curseur avec le stick en respectant `joysti
 | Entrée | Action |
 | --- | --- |
 | F12 | Enregistrer une capture PNG. |
-| Alt + Entrée | Basculer en plein écran. La touche Entrée du pavé numérique fonctionne aussi. |
+| Alt + Entrée | Basculer en plein écran à l’essai, avec confirmation. La touche Entrée du pavé numérique fonctionne aussi. |
+| Entrée | Conserver le mode d’affichage en attente et l’enregistrer. Sans changement en attente, la touche parvient à la scène comme une autre. |
 | R | Redémarrer la scène active. |
-| Échap / Start de la manette | Afficher ou masquer le panneau de pause pendant une partie. |
+| Échap / Start de la manette | Afficher ou masquer le panneau de pause pendant une partie. Avec un changement d’affichage en attente, l’annuler. |
 | M / Select de la manette | Revenir au menu principal. |
 
-Les raccourcis sont traités dans `EngineVisitor`. La perte du focus met la scène en pause. Lorsqu’il revient, la scène reprend uniquement si le panneau n’est plus ouvert.
+Les raccourcis sont traités dans `EngineVisitor`. La perte du focus met la scène en pause. Lorsqu’il revient, la scène reprend uniquement si ni le panneau ni la confirmation de l’affichage ne sont ouverts.
+
+Alt + Entrée applique le nouveau mode à l’essai et ouvre une fenêtre avec un compte à rebours de 10 secondes, mesuré en temps réel même lorsque la scène est en pause. Entrée ou le bouton Mantener conservent le mode et l’enregistrent dans `Content/Save.json` ; Échap, Start, le bouton Revertir, un autre Alt + Entrée ou la fin du délai rétablissent le précédent. Le mode confirmé s’applique au démarrage suivant sans redemander.
 
 <span id="audio-de-la-revisión-de-referencia" aria-hidden="true"></span>
 
@@ -105,5 +108,7 @@ Le panneau crée ses boutons à partir d’`OverlaySelection` avec `magic_enum`.
 - [Correspondance des manettes](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Utils/InputBindings.cpp).
 - [AudioManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/AudioManager.cpp).
 - [GuiManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/GuiManager.cpp).
+- [Raccourcis globaux](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineVisitor.cpp).
+- [Confirmation de l’affichage](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
 
 - [AudioGroup](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Managers/AudioGroup.h).

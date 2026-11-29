@@ -54,12 +54,15 @@ CursorManager 可以通过摇杆移动光标，并遵循 `joystickDeadzone`。�
 | 输入 | 操作 |
 | --- | --- |
 | F12 | 保存 PNG 截图。 |
-| Alt + Enter | 切换全屏。数字键盘上的 Enter 键也可以使用。 |
+| Alt + Enter | 试用切换全屏，需要确认。数字键盘上的 Enter 键也可以使用。 |
+| Enter | 保留待确认的屏幕模式并保存。没有待确认的更改时，它会像其他按键一样传给场景。 |
 | R | 重启活动场景。 |
-| Escape / 手柄 Start | 在游戏中打开或关闭暂停面板。 |
+| Escape / 手柄 Start | 在游戏中打开或关闭暂停面板。有待确认的屏幕模式更改时，将其还原。 |
 | M / 手柄 Select | 返回主菜单。 |
 
-快捷键由 `EngineVisitor` 处理。失去焦点会暂停场景。重新获得焦点后，只有覆盖层不再打开时才会恢复。
+快捷键由 `EngineVisitor` 处理。失去焦点会暂停场景。重新获得焦点后，只有覆盖层和屏幕模式确认都未打开时才会恢复。
+
+Alt + Enter 会先试用新模式，并打开带 10 秒倒计时的窗口；即使场景处于暂停，倒计时也按真实时间计算。按 Enter 或 Mantener 按钮会保留该模式并保存到 `Content/Save.json`；按 Escape、Start、Revertir 按钮、再次按 Alt + Enter 或倒计时结束，都会恢复先前的模式。确认后的模式会在下次启动时直接应用，不再询问。
 
 <span id="audio-de-la-revisión-de-referencia" aria-hidden="true"></span>
 
@@ -105,5 +108,7 @@ GuiManager 将 TGUI 与 SFML 窗口连接，加载 `Content/Themes/Dark.txt`，�
 - [手柄映射](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Utils/InputBindings.cpp)。
 - [AudioManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/AudioManager.cpp)。
 - [GuiManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/GuiManager.cpp)。
+- [全局快捷键](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineVisitor.cpp)。
+- [屏幕模式确认](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp)。
 
 - [AudioGroup](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Managers/AudioGroup.h).

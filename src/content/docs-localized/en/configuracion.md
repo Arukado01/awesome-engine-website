@@ -58,7 +58,7 @@ The 120-frame limit is a setting, **not a performance measurement**. It does not
 
 Edit the JSON while the application is closed, then run it again from the repository root. Configuration is loaded at startup; there is no automatic file reload or preferences panel that writes these values.
 
-Keep the keys and types shown in the example. The parser does not implement a validation schema or fallback values for every field. A missing file, invalid JSON, or an incorrect required key may prevent startup.
+Keep the keys and types shown in the example. A missing file or invalid JSON does not prevent startup: the engine uses all the default values. If a key is missing, has another type or falls outside its range, only that key takes its default value and the rest is kept. Each problem is written to the log at startup with the file, the field and the cause, for example `Content/Config.json: field 'globalVolume' must be between 0 and 100 (found 150); using the default value`.
 
 `windowSize` sets the design size used by games. When the window changes size, the engine adapts rendering to the actual size and keeps the design coordinates and proportions.
 
@@ -66,7 +66,7 @@ Keep the keys and types shown in the example. The parser does not implement a va
 
 ## Per-game configuration
 
-The `games` list defines which games the menu shows and in what order. `name` must match the `SceneFactory` key. `title` is the label and `controls` is the help text. Keep at least one entry and restart the engine after editing the file.
+The `games` list defines which games the menu shows and in what order. `name` must match the `SceneFactory` key. `title` is the label and `controls` is the help text. Keep at least one entry and restart the engine after editing the file. An entry whose `name`, `title` or `controls` is not text is left out of the menu; if `name` does not match any registered scene, its button appears but does nothing. The log reports both cases at startup.
 
 Game rules live in `Games/Include/Config` and require a rebuild when changed. `Engine` starts the `Menu` scene.
 
@@ -81,5 +81,6 @@ This site's light, dark, or system selector changes only its web interface. The 
 ## Sources
 
 - [Original Config.json values](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json).
-- [EngineConfig loading](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/EngineConfig.cpp).
+- [EngineConfig loading](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp).
+- [Scene registration at startup](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
 - [Delta time calculation](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp).

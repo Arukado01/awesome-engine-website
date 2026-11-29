@@ -35,7 +35,7 @@ CMake は FetchContent を使用して依存関係をダウンロードします
 
 先に `Build` ディレクトリへ移動しないでください。設定、シェーダー、テクスチャ、フォント、音声は相対パスを使います。名前がローカルのファイルと完全に一致するかも確認します。
 
-不正な JSON や必須キーの欠落は起動を妨げることがあります。[基準ファイル](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json)と比較し、想定される型を保ってください。
+`Config.json` がない場合や JSON が不正な場合でも、エンジンは既定値で起動し、そのことをログに記録します。たとえばルート以外から実行すると `Content/Config.json: cannot open the file; using default settings` と表示されます。型が違うキーや範囲外のキーは、そのキーの値だけが失われます。[基準ファイル](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json)と比較し、想定される型を保ってください。
 
 <span id="fallos-en-sistemas-sensibles-a-mayúsculas" aria-hidden="true"></span>
 
@@ -53,7 +53,9 @@ CMake は FetchContent を使用して依存関係をダウンロードします
 
 ## メニューにゲームが表示されない
 
-`Content/Config.json` の `games` に項目が1つ以上あることと、`name` が `SceneFactory` のキーと一致することを確認してください。保存後に再起動してください。
+`Content/Config.json` の `games` に項目が1つ以上あり、`name`・`title`・`controls` が文字列であることを確認してください。型が違う項目は除外され、どの項目かがログに記録されます。保存後に再起動してください。
+
+ゲームは表示されるのにボタンを押しても何も起きない場合は、`name` が `SceneFactory` のキーと完全には一致していません。起動時にログで警告されます。
 
 <span id="el-juego-se-pausa-al-cambiar-de-ventana" aria-hidden="true"></span>
 
@@ -111,6 +113,7 @@ F12 は `Content/Screenshots` に保存します。書き込み権限と空き�
 ## 参照ソース
 
 - [ビルド設定](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt)。
-- [Engine の動作](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp)。
+- [Engine の動作](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp)。
+- [Config.json の診断](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp)。
 - [実際のシーン登録](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp)。
 - [SaveManager の永続化](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Source/Managers/SaveManager.cpp)。

@@ -58,7 +58,7 @@ Die Begrenzung auf 120 Frames ist eine Einstellung, **keine Leistungsmessung**. 
 
 Ändere das JSON bei geschlossener Anwendung und starte sie erneut aus dem Repository-Stammverzeichnis. Die Konfiguration wird beim Start geladen; es gibt weder automatisches Neuladen noch ein Einstellungsfenster, das diese Werte schreibt.
 
-Behalte die Schlüssel und Typen des Beispiels bei. Der Parser implementiert weder ein Validierungsschema noch Ersatzwerte für alle Felder. Eine fehlende Datei, ungültiges JSON oder ein falscher Pflichtschlüssel können den Start verhindern.
+Behalte die Schlüssel und Typen des Beispiels bei. Eine fehlende Datei oder ungültiges JSON verhindert den Start nicht: Die Engine verwendet alle Standardwerte. Fehlt ein Schlüssel, hat er einen anderen Typ oder liegt er außerhalb seines Bereichs, erhält nur dieser Schlüssel seinen Standardwert, der Rest bleibt erhalten. Jedes Problem landet beim Start mit Datei, Feld und Ursache im Protokoll, zum Beispiel `Content/Config.json: field 'globalVolume' must be between 0 and 100 (found 150); using the default value`.
 
 `windowSize` legt die Referenzgröße für die Spiele fest. Ändert sich die Fenstergröße, passt die Engine die Darstellung an die tatsächliche Größe an und behält die Koordinaten und Proportionen bei.
 
@@ -66,7 +66,7 @@ Behalte die Schlüssel und Typen des Beispiels bei. Der Parser implementiert wed
 
 ## Konfiguration der einzelnen Spiele
 
-Die Liste `games` bestimmt die Spiele im Menü und ihre Reihenfolge. `name` muss dem Schlüssel in `SceneFactory` entsprechen. `title` ist die Beschriftung und `controls` der Hilfetext. Lass mindestens einen Eintrag in der Liste und starte die Engine nach Änderungen neu.
+Die Liste `games` bestimmt die Spiele im Menü und ihre Reihenfolge. `name` muss dem Schlüssel in `SceneFactory` entsprechen. `title` ist die Beschriftung und `controls` der Hilfetext. Lass mindestens einen Eintrag in der Liste und starte die Engine nach Änderungen neu. Ein Eintrag, dessen `name`, `title` oder `controls` kein Text ist, wird im Menü ausgelassen; entspricht `name` keiner registrierten Szene, erscheint die Schaltfläche, bewirkt aber nichts. Das Protokoll meldet beide Fälle beim Start.
 
 Die Regeln liegen in `Games/Include/Config`. Änderungen erfordern eine Neukompilierung. `Engine` startet die Szene `Menu`.
 
@@ -81,5 +81,6 @@ Die Auswahl zwischen hellem, dunklem und System-Design auf dieser Website verän
 ## Quellen
 
 - [Originalwerte von Config.json](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json).
-- [Einlesen von EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/EngineConfig.cpp).
+- [Einlesen von EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp).
+- [Registrierung der Szenen beim Start](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
 - [Berechnung der Delta-Zeit](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp).

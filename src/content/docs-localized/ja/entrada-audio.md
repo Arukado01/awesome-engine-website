@@ -54,12 +54,15 @@ CursorManager は `joystickDeadzone` を考慮してスティックでカーソ�
 | 入力 | 操作 |
 | --- | --- |
 | F12 | PNG スクリーンショットを保存します。 |
-| Alt + Enter | 全画面表示を切り替えます。テンキーの Enter も使用できます。 |
+| Alt + Enter | 確認付きで全画面表示を試験的に切り替えます。テンキーの Enter も使用できます。 |
+| Enter | 保留中の画面モードを維持して保存します。保留中の変更がなければ、ほかのキーと同じくシーンに届きます。 |
 | R | アクティブなシーンを再開始します。 |
-| Escape / コントローラーの Start | ゲーム中にポーズパネルを開閉します。 |
+| Escape / コントローラーの Start | ゲーム中にポーズパネルを開閉します。画面モードの変更が保留中なら、元に戻します。 |
 | M / コントローラーの Select | メインメニューに戻ります。 |
 
-ショートカットは `EngineVisitor` が処理します。フォーカスを失うとシーンは一時停止します。フォーカスが戻っても、オーバーレイが開いていない場合だけ再開します。
+ショートカットは `EngineVisitor` が処理します。フォーカスを失うとシーンは一時停止します。フォーカスが戻っても、オーバーレイも画面モードの確認も開いていない場合だけ再開します。
+
+Alt + Enter は新しいモードを試験的に適用し、10秒のカウントダウン付きのウィンドウを開きます。時間はシーンが一時停止していても実時間で数えられます。Enter または Mantener ボタンでモードを維持して `Content/Save.json` に保存し、Escape、Start、Revertir ボタン、もう一度の Alt + Enter、または期限切れで前のモードに戻ります。確定したモードは次回の起動時に確認なしで適用されます。
 
 <span id="audio-de-la-revisión-de-referencia" aria-hidden="true"></span>
 
@@ -105,5 +108,7 @@ GuiManager は TGUI を SFML ウィンドウに接続します。`Content/Themes
 - [コントローラーのマッピング](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Utils/InputBindings.cpp)。
 - [AudioManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/AudioManager.cpp)。
 - [GuiManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/GuiManager.cpp)。
+- [グローバルショートカット](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineVisitor.cpp)。
+- [画面モードの確認](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp)。
 
 - [AudioGroup](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Managers/AudioGroup.h).

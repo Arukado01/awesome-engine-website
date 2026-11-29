@@ -58,7 +58,7 @@ category: 入门
 
 关闭应用后编辑 JSON，然后从仓库根目录重新启动。配置只在启动时读取，没有自动重新加载文件的功能，也没有写入这些值的设置面板。
 
-请保留示例中的键名和数据类型。解析器没有实现验证模式，也没有为所有字段提供备用值。文件缺失、JSON 无效或必填键错误都可能导致启动失败。
+请保留示例中的键名和数据类型。文件缺失或 JSON 无效不会阻止启动：引擎会使用全部默认值。某个键缺失、类型不同或超出范围时，只有该键采用默认值，其余值保持不变。每个问题都会在启动时连同文件、字段和原因写入日志，例如 `Content/Config.json: field 'globalVolume' must be between 0 and 100 (found 150); using the default value`。
 
 `windowSize` 设置游戏使用的设计尺寸。窗口尺寸变化时，引擎会按实际尺寸调整渲染，并保留设计坐标和比例。
 
@@ -66,7 +66,7 @@ category: 入门
 
 ## 各个游戏的配置
 
-`games` 决定菜单中显示的游戏及其顺序。`name` 必须与 `SceneFactory` 的注册键一致，`title` 是显示名称，`controls` 是操作说明。请至少保留一项，修改后重启引擎。
+`games` 决定菜单中显示的游戏及其顺序。`name` 必须与 `SceneFactory` 的注册键一致，`title` 是显示名称，`controls` 是操作说明。请至少保留一项，修改后重启引擎。`name`、`title` 或 `controls` 不是文本的条目会从菜单中省略；如果 `name` 与任何已注册场景都不匹配，按钮会显示但不起作用。这两种情况都会在启动时写入日志。
 
 游戏规则位于 `Games/Include/Config`，修改后需要重新编译。`Engine` 启动 `Menu` 场景。
 
@@ -81,5 +81,6 @@ category: 入门
 ## 源码参考
 
 - [Config.json 原始值](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json)。
-- [EngineConfig 读取逻辑](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/EngineConfig.cpp)。
+- [EngineConfig 读取逻辑](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp)。
+- [启动时的场景注册](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp)。
 - [时间增量计算](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp)。
