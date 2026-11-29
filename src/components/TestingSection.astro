@@ -212,8 +212,9 @@ const suites = suiteHeadings.map((heading) => ({
     max-width: 100%;
     text-decoration: none;
   }
-  /* Level select: one tile per suite, linked to its section of the guide.
-     One, two or four columns, so four suites never leave a tile alone on its row. */
+  /* Level select: one tile per suite, linked to its section of the guide. Rows hold two
+     tiles, then three on wide panels; a short last row stretches its tiles, so no suite
+     count leaves a tile alone next to an empty gap. */
   .test-suites {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -280,6 +281,9 @@ const suites = suiteHeadings.map((heading) => ({
     .test-suites {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .test-suites > li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
   }
   @container (min-width: 46rem) {
     .testing-panel {
@@ -292,9 +296,24 @@ const suites = suiteHeadings.map((heading) => ({
       grid-column: 1 / -1;
     }
   }
+  /* Six tracks, two per tile: three tiles per row. A last row of two takes three tracks
+     each, and one leftover tile turns the last four into two rows of two. */
   @container (min-width: 62rem) {
     .test-suites {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .test-suites > li,
+    .test-suites > li:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+    .test-suites > li:nth-child(3n + 1):nth-last-child(2),
+    .test-suites > li:nth-child(3n + 1):nth-last-child(2) + li,
+    .test-suites > li:nth-child(3n + 1):nth-last-child(4),
+    .test-suites > li:nth-child(3n + 1):nth-last-child(4) ~ li {
+      grid-column: span 3;
+    }
+    .test-suites > li:first-child:last-child {
+      grid-column: 1 / -1;
     }
   }
 </style>
