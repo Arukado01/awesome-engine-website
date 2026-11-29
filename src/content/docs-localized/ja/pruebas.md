@@ -85,7 +85,7 @@ ctest --test-dir Build -R '^core[.]save_manager$' --output-on-failure --no-tests
 
 ### エンジンの設定
 
-2ケースが `AE_CONFIG_CASE` 変数で選んだフィクスチャにより `Config.json` の読み込みを確認します。`valid` シナリオは2つのゲームと60 FPS制限を含む完全なファイルをカバーし、`minimal` シナリオは120 FPSや24 pxカーソルなど既定値を確認します。
+5ケースが `AE_CONFIG_CASE` 変数で選んだフィクスチャにより `Config.json` の読み込みを確認します。`valid` シナリオは2つのゲームと60 FPS制限を含む完全なファイルをカバーし、`minimal` シナリオは120 FPSや24 pxカーソルなど既定値を確認します。`invalid` は途中で切れたJSONを読み、どこで壊れたかを診断が示し、起動時に例外は投げられません。`types` はフィールドごとに名前と原因を含む診断を出し、妥当な値は保持します。`missing` は `Config.json` なしで起動し、診断がパスを示し、エンジンは既定値を使います。
 
 このスイートだけをビルドして実行するには、`ae_engine_config_tests` ターゲットを使い、名前で絞り込みます。
 
@@ -94,9 +94,9 @@ cmake --build Build --target ae_engine_config_tests --parallel
 ctest --test-dir Build -R '^core[.]engine_config[.]' --output-on-failure --no-tests=error
 ```
 
-`core.engine_config.valid` と `core.engine_config.minimal` の各ケースはウィンドウを開かず、`Tests/Fixtures/Config` のそれぞれのフィクスチャから実行されます。
+5ケースともウィンドウを開かずに実行されます。各ケースは `Tests/Fixtures/Config` 内の自分のフォルダーにある `Content/Config.json` を読みますが、`missing` だけはそのフォルダーの直下から起動し、そこには `Content/` がありません。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/d20cf006b765bbc7c9f09c2726d99e5f34746610/Tests/Core/EngineConfigTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/d20cf006b765bbc7c9f09c2726d99e5f34746610/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Core/EngineConfigTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
 
 <span id="caché-de-recursos" aria-hidden="true"></span>
 
@@ -123,3 +123,129 @@ ctest --test-dir Build -L headless --output-on-failure --no-tests=error
 ```
 
 [テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/9bcd83affce131e10ef0d0a1b2de83ae7b182e70/Tests/Core/ResourceManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/9bcd83affce131e10ef0d0a1b2de83ae7b182e70/Tests/CMakeLists.txt)
+
+<span id="entrada-y-flancos" aria-hidden="true"></span>
+
+### 入力とエッジ
+
+19ケースがウィンドウを開かずに InputManager を確認します。
+
+- **エッジ:** `Pressed` は引き続き、バインドされたどの入力の現在レベルも意味します。押し続けると立ち上がりエッジは1回だけ、離すと立ち下がりエッジが発生し、2フレームにまたがる押して離す動作も観測されます。同じフレームでの複数回の押下でもアクションは1回だけ発行され、2つのキーをバインドした場合、片方を押し続けている間にもう片方がエッジを繰り返しません。
+- **デバイス:** マウスとゲームパッドもキーボードと同じくイベント付きでエッジを発生させます。ボタンを押したままゲームパッドを外すとアクションは離れ、軸はしきい値をどちらの方向に超えてもエッジを発生させます。
+- **ホイール:** フレーム内のホイール回転は加算され、縦と横は別々に扱われ、次のフレームですべてゼロに戻ります。
+- **ポーズ:** メニューが開いている間やフォーカスがない間はすべて中性で応答し、届いた入力は保存されません。復帰後の新しい押下はエッジになりますが、ポーズ中の解放は決してエッジになりません。同じ値で `SetPaused` を繰り返しても何も消えません。
+- **バインド:** すでに押されている入力をバインドしても誤ったエッジは発生せず、未バインドの入力は何もアクティブにせず、`Clear` はバインド・エッジ・ホイールを消して次のシーンがクリーンに始まります。シーンが更新されないフレームではエッジは残りません。
+- **相対マウス:** 移動量はフレーム内で加算され、次のフレームでゼロに戻り、ポーズ中は中性です。既定のコンストラクターはウィンドウなしで実ハードウェアを読み取ります。
+
+このスイートだけをビルドして実行するには、`ae_input_manager_tests` ターゲットを使い、名前で絞り込みます。
+
+```sh
+cmake --build Build --target ae_input_manager_tests --parallel
+ctest --test-dir Build -R '^core[.]input_manager$' --output-on-failure --no-tests=error
+```
+
+`core.input_manager` はウィンドウを開かずに19ケースを確認します。
+
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Core/InputManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+<span id="cambio-de-escenas" aria-hidden="true"></span>
+
+### シーン切り替え
+
+4ケースが SceneManager の名前検証を確認します。登録がない場合は以前と同じく任意の名前が受け付けられ、フレーム最初の切り替えが優先されます。登録がある場合、未知の名前は同じフレーム内の有効な切り替えを妨げずに拒否されます。名前は大文字小文字を区別し、`runner` は `Runner` ではありません。最初のシーンより前のリセットは空の名前を予約しません。
+
+このスイートだけをビルドして実行するには、`ae_scene_manager_tests` ターゲットを使い、名前で絞り込みます。
+
+```sh
+cmake --build Build --target ae_scene_manager_tests --parallel
+ctest --test-dir Build -R '^core[.]scene_manager$' --output-on-failure --no-tests=error
+```
+
+`core.scene_manager` はウィンドウを開かずに4ケースを確認します。
+
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Core/SceneManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+<span id="confirmación-de-pantalla" aria-hidden="true"></span>
+
+### 画面モードの確認
+
+8ケースが確認付きの画面モード変更を確認します。期限前に確認すれば新しいモードが保たれ、何も残りません。キャンセルは前のモードへ戻し、期限を過ぎても同じく戻ります。ただし期限前には何も起きません。ゲームがポーズ中でも実時間の時計だけは進むため、期限は同じように過ぎます。確認前の2回目の要求は最後に確認されたモードを保持し、何も保留していないときは確認・キャンセル・期限切れのどれも何も返しません。モードは `Save.json` に保存され、フォーマットは往復し、既存のセーブにある形式は読み取れますが、別の形式の値は解釈されず、エンジンはウィンドウのままです。
+
+このスイートだけをビルドして実行するには、`ae_display_settings_tests` ターゲットを使い、名前で絞り込みます。
+
+```sh
+cmake --build Build --target ae_display_settings_tests --parallel
+ctest --test-dir Build -R '^core[.]display_settings$' --output-on-failure --no-tests=error
+```
+
+`core.display_settings` はウィンドウを開かずに8ケースを確認します。
+
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Core/DisplaySettingsTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+<span id="ajuste-de-la-vista" aria-hidden="true"></span>
+
+### ビューのフィット
+
+6ケースがコンテンツのウィンドウへの収まりを確認します。整数スケールなしでは、どのサイズでも以前と同じ収まりになります。整数スケールではコンテンツはデザインの正確な倍数となり、整数ピクセルから始まります。デザインがスケール1でも収まらない場合は従来の分数スケールを使い、最小化されたウィンドウはゼロ除算なしで既定のビューを返します。ピッキングは両モードで動作し、コンテンツの四隅と中心がデザイン座標になります。正方形でないデザインは短い軸に従います。
+
+このスイートだけをビルドして実行するには、`ae_view_fit_tests` ターゲットを使い、名前で絞り込みます。
+
+```sh
+cmake --build Build --target ae_view_fit_tests --parallel
+ctest --test-dir Build -R '^graphics[.]view_fit$' --output-on-failure --no-tests=error
+```
+
+`graphics.view_fit` はウィンドウを開かずに6ケースを確認します。
+
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Graphics/ViewFitTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+<span id="rejilla-hexagonal" aria-hidden="true"></span>
+
+### 六角グリッド
+
+6ケースが六角形グリッドのユーティリティを確認します。立方体距離は自分自身との距離がゼロで、対称であり、期待値と一致します。隣接は歴史的順序に従い、すべて異なり1ステップ離れます。1回の回転で各方向は順序の次へ進み、6回の回転で元に戻り、負の回転は逆方向に進み、原点からの距離は変わりません。連続座標の回転はセルの回転と一致し、セルは `q`、次に `r` で整列されます。これは探索の順位決めです。
+
+このスイートだけをビルドして実行するには、`ae_hex_grid_tests` ターゲットを使い、名前で絞り込みます。
+
+```sh
+cmake --build Build --target ae_hex_grid_tests --parallel
+ctest --test-dir Build -R '^navigation[.]hex_grid$' --output-on-failure --no-tests=error
+```
+
+`navigation.hex_grid` はウィンドウを開かずに6ケースを確認します。
+
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Navigation/HexGridTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+<span id="búsqueda-ponderada" aria-hidden="true"></span>
+
+### 重み付き探索
+
+12ケースがグリッド上のコスト付き探索を確認します。2つの経路の同着は歴史的順序で決まり、2回の実行は同じ結果になります。到達可能な各セルには、登録されたコストと一致する連続した経路があります。ブロックされたセルは迂回を強制し、経路は決して踏まず、孤立したセルは存在しても到達できず、到達不可能な目的地は拒否されます。半径ゼロは開始セルのみをコストゼロで返します。予算不足では、コスト3の目的地は2では届かず3で届きます。単位ごとのコストでは、森で歩兵は遅くなり騎兵はならず、それぞれが自分の経路を選びます。コストゼロは許され探索を終え、負のコストはブロックとして扱われ負の距離は現れません。穴のある不規則なマップも一貫性を保って迂回し、巨大なコストでも整数はオーバーフローせず、不完全なデータでの再構築は経路を捏造しません。
+
+このスイートだけをビルドして実行するには、`ae_weighted_search_tests` ターゲットを使い、名前で絞り込みます。
+
+```sh
+cmake --build Build --target ae_weighted_search_tests --parallel
+ctest --test-dir Build -R '^navigation[.]weighted_search$' --output-on-failure --no-tests=error
+```
+
+`navigation.weighted_search` はウィンドウを開かずに12ケースを確認します。
+
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Navigation/WeightedSearchTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+<span id="proyección-axonométrica" aria-hidden="true"></span>
+
+### アキソノメトリック投影
+
+7ケースがアキソノメトリック投影を確認します。歴史的な基底では結果が Plaguefront の式と一致します。6方向とズームでの往復は誤差1ピクセル未満で点を復元し、6回の回転は初期基底を正確に返します。逆変換は Plaguefront のものと一致し（`q = x / 30`、`r = (y + 6h - 14q) / 28`）、高さに依存します。同じピクセルでも想定する高さが違えば別の点に落ちます。反転できない基底は正しい原因とともに拒否され、非常に扁平でも有効な基底は受け付けられ、真上からのビューのように何も動かさない高さもあり得ます。
+
+このスイートだけをビルドして実行するには、`ae_axonometric_tests` ターゲットを使い、名前で絞り込みます。
+
+```sh
+cmake --build Build --target ae_axonometric_tests --parallel
+ctest --test-dir Build -R '^graphics[.]axonometric2d$' --output-on-failure --no-tests=error
+```
+
+`graphics.axonometric2d` はウィンドウを開かずに7ケースを確認します。
+
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Graphics/Axonometric2DTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
