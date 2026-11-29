@@ -61,7 +61,14 @@ ctest --test-dir Build -R '^core[.]sprite_animator$' --output-on-failure --no-te
 
 ### Save and persistence
 
-Seven cases characterize SaveManager in a temporary directory: the empty object without a file, `Save.json` creation on destroy after `Set`, preserved keys when modifying, erasing one key among several, two documented known issues (erasing the last key and `Clear` do not persist), and corrupt JSON that propagates the parse exception.
+Twenty-three cases check SaveManager, each in its own temporary directory:
+
+- **Keys:** starting with no file or with an empty file, keys preserved when modifying, and erasing among several keys. Erasing the last key and `Clear` persist after reopening.
+- **Writing:** `Flush` writes immediately and does not touch the disk when there are no pending changes. A `Save.json` in the previous format is written back identically, byte for byte.
+- **Failures:** a damaged or truncated `Save.json`, or one that does not contain an object, is preserved without being overwritten, and the temporary file left by an abrupt shutdown is never read. If the temporary file cannot be written or the lock is taken, the previous save stays intact. Text that is not UTF-8 returns an error without closing the program.
+- **Slots:** versioned documents kept apart from `Save.json`, older and future versions, damaged slots, per-slot locking, and rejected names. The last case checks that, with a different root folder, everything is saved inside it.
+
+Two cases are compiled only on Windows: a replacement that fails because the file is read-only or open in another program, and a `Save.json` that exists but cannot be read. In both, the previous file is preserved.
 
 To build and run just this suite, use the `ae_save_manager_tests` target and filter by name.
 
@@ -70,9 +77,9 @@ cmake --build Build --target ae_save_manager_tests --parallel
 ctest --test-dir Build -R '^core[.]save_manager$' --output-on-failure --no-tests=error
 ```
 
-`core.save_manager` checks the seven cases without opening a window. Each case works in its own temporary directory, so it never touches your real `Content/Save.json`.
+`core.save_manager` checks the cases without opening a window and never touches your real `Content/Save.json`.
 
-[Test source](https://github.com/Arukado01/AwesomeEngine/blob/c72ae6fef8a324b4cfd5e73e2e4928d2201a81b3/Tests/Core/SaveManagerTests.cpp) · [CTest registration](https://github.com/Arukado01/AwesomeEngine/blob/c72ae6fef8a324b4cfd5e73e2e4928d2201a81b3/Tests/CMakeLists.txt)
+[Test source](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Tests/Core/SaveManagerTests.cpp) · [CTest registration](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Tests/CMakeLists.txt)
 
 <span id="configuración-del-motor" aria-hidden="true"></span>
 
@@ -90,3 +97,29 @@ ctest --test-dir Build -R '^core[.]engine_config[.]' --output-on-failure --no-te
 The `core.engine_config.valid` and `core.engine_config.minimal` cases run without opening a window, each from its fixture in `Tests/Fixtures/Config`.
 
 [Test source](https://github.com/Arukado01/AwesomeEngine/blob/d20cf006b765bbc7c9f09c2726d99e5f34746610/Tests/Core/EngineConfigTests.cpp) · [CTest registration](https://github.com/Arukado01/AwesomeEngine/blob/d20cf006b765bbc7c9f09c2726d99e5f34746610/Tests/CMakeLists.txt)
+
+<span id="caché-de-recursos" aria-hidden="true"></span>
+
+### Resource cache
+
+Four cases check ResourceManager with files prepared in a temporary directory:
+
+- A missing or damaged texture returns `nullptr` on every attempt and loads as soon as the file is repaired.
+- The same name always returns the same pointer, even after dozens more textures are added, and a cached texture does not read the disk again.
+- Fonts follow the same contract and keep generating glyphs after entering the cache.
+- Sounds, which already retried failed loads, stay covered as a regression test.
+
+To build and run just this suite, use the `ae_resource_manager_tests` target and filter by name.
+
+```sh
+cmake --build Build --target ae_resource_manager_tests --parallel
+ctest --test-dir Build -R '^core[.]resource_manager$' --output-on-failure --no-tests=error
+```
+
+Unlike the other suites, `core.resource_manager` creates textures and glyphs with OpenGL. That is why it carries the `integration` and `graphics` labels instead of `headless`. To run only the tests that do not need graphics, filter by label:
+
+```sh
+ctest --test-dir Build -L headless --output-on-failure --no-tests=error
+```
+
+[Test source](https://github.com/Arukado01/AwesomeEngine/blob/9bcd83affce131e10ef0d0a1b2de83ae7b182e70/Tests/Core/ResourceManagerTests.cpp) · [CTest registration](https://github.com/Arukado01/AwesomeEngine/blob/9bcd83affce131e10ef0d0a1b2de83ae7b182e70/Tests/CMakeLists.txt)

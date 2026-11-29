@@ -79,11 +79,20 @@ CMake は FetchContent を使用して依存関係をダウンロードします
 
 <span id="el-guardado-no-se-borra-al-llamar-clear" aria-hidden="true"></span>
 
-## Clear を呼んでも保存データが消えない
+<span id="clear-を呼んでも保存データが消えない" aria-hidden="true"></span>
 
-SaveManager はメモリ内のデータを空にしますが、破棄時に値が残っている場合だけ書き込みます。そのため `Clear` は以前のファイルを必ずしも削除しません。変更を試す前に `Content/Save.json` のコピーを保存し、アプリケーションを終了した状態で内容を確認してください。
+<span id="el-juego-no-guarda-los-cambios" aria-hidden="true"></span>
 
-保存ファイルの JSON が不正な場合も、汎用の復旧処理は実装されていません。
+## ゲームが変更を保存しない
+
+ログと、`Flush()` または `LoadResult()` が返す状態を確認してください。
+
+- **起動時の `InvalidData` または `IoError`**：`Save.json` が破損していたか、読み込めませんでした。SaveManager はファイルをそのまま保持し、何も保存しません。ログにはファイルと原因が記録されます。アプリケーションを終了した状態でファイルを修復するか別の場所に移し、アプリケーションを開き直してください。
+- **`Busy`**：別の書き込み側が `Save.json.lock` を保持しています。たとえば、同じフォルダーを使うエンジンの別インスタンスです。それを終了してから、もう一度試してください。
+- **書き込み時の `IoError`**：一時ファイルを書き込めなかったか、ファイルを置き換えられませんでした。Windows では、たとえば `Save.json` が読み取り専用の場合や、別のプログラムで開かれている場合に起こります。以前のセーブはそのまま残り、変更は次の `Flush()` まで保留されます。
+- **書き込み時の `InvalidData`**：保存するテキストに、有効な UTF-8 ではないものが含まれています。何も書き込まれず、以前のファイルは保持されます。
+
+強制終了で残った `Save.json.tmp` は読み込まれず、次の保存で置き換えられます。変更を試す前に、`Content/Save.json` のコピーを保存してください。
 
 <span id="no-se-guarda-una-captura" aria-hidden="true"></span>
 
@@ -104,4 +113,4 @@ F12 は `Content/Screenshots` に保存します。書き込み権限と空き�
 - [ビルド設定](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt)。
 - [Engine の動作](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp)。
 - [実際のシーン登録](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp)。
-- [SaveManager の永続化](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/SaveManager.cpp)。
+- [SaveManager の永続化](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Source/Managers/SaveManager.cpp)。

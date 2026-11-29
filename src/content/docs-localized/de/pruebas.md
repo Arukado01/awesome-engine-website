@@ -61,7 +61,14 @@ ctest --test-dir Build -R '^core[.]sprite_animator$' --output-on-failure --no-te
 
 ### Speichern und Persistenz
 
-Sieben Fälle charakterisieren SaveManager in einem temporären Verzeichnis: das leere Objekt ohne Datei, die Erstellung von `Save.json` beim Zerstören nach `Set`, erhaltene Schlüssel beim Ändern, das Löschen eines Schlüssels unter mehreren, zwei dokumentierte bekannte Fehler (das Löschen des letzten Schlüssels und `Clear` bleiben nicht bestehen) sowie beschädigtes JSON, das die Parse-Ausnahme weitergibt.
+Dreiundzwanzig Fälle prüfen SaveManager, jeder in einem eigenen temporären Verzeichnis:
+
+- **Schlüssel:** der Start ohne Datei oder mit einer leeren Datei, erhaltene Schlüssel beim Ändern und das Löschen unter mehreren Schlüsseln. Das Löschen des letzten Schlüssels und `Clear` bleiben nach dem erneuten Öffnen erhalten.
+- **Schreiben:** `Flush` schreibt sofort und rührt die Festplatte nicht an, wenn keine Änderungen ausstehen. Eine `Save.json` im bisherigen Format wird Byte für Byte identisch zurückgeschrieben.
+- **Fehler:** Eine beschädigte oder abgeschnittene `Save.json` oder eine, die kein Objekt enthält, bleibt erhalten und wird nicht überschrieben; die temporäre Datei, die ein abrupter Abbruch hinterlässt, wird nie gelesen. Lässt sich die temporäre Datei nicht schreiben oder ist die Sperre belegt, bleibt der vorherige Spielstand unverändert. Text, der kein UTF-8 ist, liefert einen Fehler, ohne das Programm zu beenden.
+- **Slots:** versionierte Dokumente getrennt von `Save.json`, ältere und neuere Versionen, beschädigte Slots, Sperren pro Slot und abgelehnte Namen. Der letzte Fall prüft, dass mit einem anderen Stammordner alles in diesem Ordner gespeichert wird.
+
+Zwei Fälle werden nur unter Windows kompiliert: ein Ersetzen, das scheitert, weil die Datei schreibgeschützt oder in einem anderen Programm geöffnet ist, und eine `Save.json`, die existiert, aber nicht gelesen werden kann. In beiden Fällen bleibt die vorherige Datei erhalten.
 
 Um nur diese Suite zu bauen und auszuführen, nutze das Ziel `ae_save_manager_tests` und filtere nach Namen.
 
@@ -70,9 +77,9 @@ cmake --build Build --target ae_save_manager_tests --parallel
 ctest --test-dir Build -R '^core[.]save_manager$' --output-on-failure --no-tests=error
 ```
 
-`core.save_manager` prüft die sieben Fälle ohne Fenster. Jeder Fall arbeitet in einem eigenen temporären Verzeichnis und berührt daher nie deine echte `Content/Save.json`.
+`core.save_manager` prüft die Fälle ohne Fenster und berührt nie deine echte `Content/Save.json`.
 
-[Testquellcode](https://github.com/Arukado01/AwesomeEngine/blob/c72ae6fef8a324b4cfd5e73e2e4928d2201a81b3/Tests/Core/SaveManagerTests.cpp) · [Registrierung in CTest](https://github.com/Arukado01/AwesomeEngine/blob/c72ae6fef8a324b4cfd5e73e2e4928d2201a81b3/Tests/CMakeLists.txt)
+[Testquellcode](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Tests/Core/SaveManagerTests.cpp) · [Registrierung in CTest](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Tests/CMakeLists.txt)
 
 <span id="configuración-del-motor" aria-hidden="true"></span>
 
@@ -90,3 +97,29 @@ ctest --test-dir Build -R '^core[.]engine_config[.]' --output-on-failure --no-te
 Die Fälle `core.engine_config.valid` und `core.engine_config.minimal` laufen ohne Fenster, jeder aus seinem Fixture in `Tests/Fixtures/Config`.
 
 [Testquellcode](https://github.com/Arukado01/AwesomeEngine/blob/d20cf006b765bbc7c9f09c2726d99e5f34746610/Tests/Core/EngineConfigTests.cpp) · [Registrierung in CTest](https://github.com/Arukado01/AwesomeEngine/blob/d20cf006b765bbc7c9f09c2726d99e5f34746610/Tests/CMakeLists.txt)
+
+<span id="caché-de-recursos" aria-hidden="true"></span>
+
+### Ressourcen-Cache
+
+Vier Fälle prüfen ResourceManager mit Dateien, die in einem temporären Verzeichnis vorbereitet werden:
+
+- Eine fehlende oder beschädigte Textur liefert bei jedem Versuch `nullptr` und wird geladen, sobald die Datei repariert ist.
+- Derselbe Name liefert immer denselben Zeiger, auch wenn Dutzende weitere Texturen hinzukommen, und eine Textur im Cache liest die Festplatte nicht erneut.
+- Schriftarten erfüllen denselben Vertrag und erzeugen weiterhin Glyphen, nachdem sie in den Cache aufgenommen wurden.
+- Sounds, die fehlgeschlagene Ladevorgänge bereits wiederholten, bleiben als Regressionstest abgedeckt.
+
+Um nur diese Suite zu bauen und auszuführen, nutze das Ziel `ae_resource_manager_tests` und filtere nach Namen.
+
+```sh
+cmake --build Build --target ae_resource_manager_tests --parallel
+ctest --test-dir Build -R '^core[.]resource_manager$' --output-on-failure --no-tests=error
+```
+
+Anders als die übrigen Suiten erzeugt `core.resource_manager` Texturen und Glyphen mit OpenGL. Deshalb trägt sie die Labels `integration` und `graphics` statt `headless`. Um nur die Tests auszuführen, die keine Grafik brauchen, filtere nach Label:
+
+```sh
+ctest --test-dir Build -L headless --output-on-failure --no-tests=error
+```
+
+[Testquellcode](https://github.com/Arukado01/AwesomeEngine/blob/9bcd83affce131e10ef0d0a1b2de83ae7b182e70/Tests/Core/ResourceManagerTests.cpp) · [Registrierung in CTest](https://github.com/Arukado01/AwesomeEngine/blob/9bcd83affce131e10ef0d0a1b2de83ae7b182e70/Tests/CMakeLists.txt)

@@ -226,7 +226,7 @@
   "El envío sigue en proceso. Espera un momento y comprueba el mismo envío.": "Your submission is still being processed. Wait a moment and check the same submission.",
   "El envío todavía no está disponible. No se ha enviado tu mensaje.": "Sending is not yet available. Your message has not been sent.",
   "El formulario configurado utiliza Cloudflare Turnstile para verificar los envíos. El servidor comprueba el origen y los campos, y mantiene registros técnicos temporales con un identificador de intento y una representación de la dirección IP mediante un hash. No guarda el contenido del mensaje en la base de datos de limitación de envíos.": "The configured form uses Cloudflare Turnstile to verify submissions. The server checks the origin and fields, and keeps temporary technical records with an attempt identifier and a hashed representation of the IP address. It does not store message contents in the submission rate-limiting database.",
-  "El guardado no se borra al llamar Clear": "Calling Clear does not delete saved data",
+  "El juego no guarda los cambios": "The game does not save changes",
   "El idioma se indica en la dirección de cada página. No se guarda como un identificador personal.": "The language is indicated in each page's address. It is not stored as a personal identifier.",
   "El juego se pausa al cambiar de ventana": "The game pauses when switching windows",
   "El límite de cuadros permite acotar el trabajo del bucle de renderizado.": "The frame limit bounds the work of the rendering loop.",
@@ -830,6 +830,7 @@
   "Held(), Busy() y Error() distinguen un bloqueo ocupado de un error de E/S.": "Held(), Busy(), and Error() tell a busy lock apart from an I/O error.",
   "C++20 · Win32 · POSIX": "C++20 · Win32 · POSIX",
   "41 actualizaciones": "41 updates",
+  "Caché de recursos": "Resource cache",
   "9bcd83a": "9bcd83a",
   "e51fb60": "e51fb60",
   "0cd7286": "0cd7286"

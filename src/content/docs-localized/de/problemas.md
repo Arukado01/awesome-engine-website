@@ -79,11 +79,20 @@ Die Tastenzuordnung unterscheidet den Hersteller Microsoft und verwendet für an
 
 <span id="el-guardado-no-se-borra-al-llamar-clear" aria-hidden="true"></span>
 
-## Clear löscht den Spielstand nicht
+<span id="clear-löscht-den-spielstand-nicht" aria-hidden="true"></span>
 
-SaveManager leert die Daten im Speicher, schreibt bei seiner Zerstörung aber nur, wenn noch Werte vorhanden sind. `Clear` entfernt deshalb nicht zwangsläufig die vorherige Datei. Sichere vor Tests `Content/Save.json` und prüfe ihren Inhalt bei geschlossener Anwendung.
+<span id="el-juego-no-guarda-los-cambios" aria-hidden="true"></span>
 
-Auch für eine Speicherdatei mit ungültigem JSON ist keine allgemeine Wiederherstellung implementiert.
+## Das Spiel speichert Änderungen nicht
+
+Prüfe das Protokoll und den Status, den `Flush()` oder `LoadResult()` liefern:
+
+- **`InvalidData` oder `IoError` beim Start:** `Save.json` war beschädigt oder ließ sich nicht lesen. SaveManager bewahrt die Datei unverändert auf und speichert nichts in ihr; das Protokoll nennt Datei und Ursache. Repariere die Datei bei geschlossener Anwendung oder lege sie beiseite und starte die Anwendung erneut.
+- **`Busy`:** Ein anderer Schreiber hält `Save.json.lock`, zum Beispiel eine weitere Instanz der Engine, die denselben Ordner nutzt. Schließe sie und versuche es erneut.
+- **`IoError` beim Schreiben:** Die temporäre Datei ließ sich nicht schreiben oder die Datei nicht ersetzen. Unter Windows passiert das zum Beispiel, wenn `Save.json` schreibgeschützt oder in einem anderen Programm geöffnet ist. Der vorherige Spielstand bleibt unverändert, und die Änderung bleibt für den nächsten `Flush()` ausstehend.
+- **`InvalidData` beim Schreiben:** Ein gespeicherter Text ist kein gültiges UTF-8. Es wird nichts geschrieben, und die vorherige Datei bleibt erhalten.
+
+Eine `Save.json.tmp`, die nach einem abrupten Abbruch zurückbleibt, wird nie gelesen; der nächste Speichervorgang ersetzt sie. Sichere vor Tests `Content/Save.json`.
 
 <span id="no-se-guarda-una-captura" aria-hidden="true"></span>
 
@@ -104,4 +113,4 @@ Gib beim Erstellen eines Issues im [Repository](https://github.com/Arukado01/Awe
 - [Build-Konfiguration](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt).
 - [Verhalten von Engine](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp).
 - [Tatsächliches Szenenregister](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp).
-- [Persistenz mit SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/SaveManager.cpp).
+- [Persistenz mit SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Source/Managers/SaveManager.cpp).

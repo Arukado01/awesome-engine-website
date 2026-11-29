@@ -102,7 +102,7 @@ for (const locale of locales.filter((code) => code !== 'es')) {
     await expect(page.locator('#pruebas a.button')).toHaveAttribute('href', '/' + locale + '/docs/pruebas/');
     expect(testingSuites).toBeGreaterThanOrEqual(4);
     await expect(page.locator('#pruebas .test-chip')).toHaveCount(testingSuites);
-    for (const name of ['Guardado y persistencia', 'Configuración del motor'])
+    for (const name of ['Guardado y persistencia', 'Configuración del motor', 'Caché de recursos'])
       await expect(page.locator('#pruebas .test-chip-name')).toContainText([translated(locale, name)]);
     await expect(page.locator('#tecnologias .technology-link')).toHaveCount(8);
     expect(

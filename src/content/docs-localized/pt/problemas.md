@@ -79,11 +79,20 @@ O mapeamento de botões distingue o fabricante Microsoft e usa uma tabela altern
 
 <span id="el-guardado-no-se-borra-al-llamar-clear" aria-hidden="true"></span>
 
-## Os dados salvos não são apagados ao chamar Clear
+<span id="os-dados-salvos-não-são-apagados-ao-chamar-clear" aria-hidden="true"></span>
 
-O SaveManager esvazia os dados na memória, mas só grava ao ser destruído se ainda houver valores. Portanto, `Clear` não remove necessariamente o arquivo anterior. Antes de testar alterações, mantenha uma cópia de `Content/Save.json` e confira seu conteúdo com o aplicativo fechado.
+<span id="el-juego-no-guarda-los-cambios" aria-hidden="true"></span>
 
-Um arquivo de salvamento com JSON inválido também não tem recuperação geral implementada.
+## O jogo não salva as alterações
+
+Verifique o log e o estado retornado por `Flush()` ou `LoadResult()`:
+
+- **`InvalidData` ou `IoError` na inicialização:** o `Save.json` estava danificado ou não podia ser lido. O SaveManager o conserva como está e não salva nada nele; o log indica o arquivo e a causa. Com o aplicativo fechado, repare o arquivo ou mova-o para outro lugar e abra o aplicativo novamente.
+- **`Busy`:** outro escritor tem o `Save.json.lock`, por exemplo outra instância do motor que usa a mesma pasta. Feche-a e tente novamente.
+- **`IoError` ao gravar:** não foi possível gravar o temporário ou substituir o arquivo. No Windows isso acontece, por exemplo, se o `Save.json` for somente leitura ou estiver aberto em outro programa. O salvamento anterior permanece intacto e a alteração continua pendente para o próximo `Flush()`.
+- **`InvalidData` ao gravar:** algum texto salvo não é UTF-8 válido. Nada é gravado e o arquivo anterior é conservado.
+
+Um `Save.json.tmp` deixado por um encerramento abrupto nunca é lido; o próximo salvamento o substitui. Antes de testar alterações, mantenha uma cópia de `Content/Save.json`.
 
 <span id="no-se-guarda-una-captura" aria-hidden="true"></span>
 
@@ -104,4 +113,4 @@ Ao abrir uma issue no [repositório](https://github.com/Arukado01/AwesomeEngine)
 - [Configuração de compilação](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt).
 - [Comportamento do Engine](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp).
 - [Registro real de cenas](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp).
-- [Persistência do SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/SaveManager.cpp).
+- [Persistência do SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Source/Managers/SaveManager.cpp).

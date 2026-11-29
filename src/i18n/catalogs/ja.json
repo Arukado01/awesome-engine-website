@@ -226,7 +226,7 @@
   "El envío sigue en proceso. Espera un momento y comprueba el mismo envío.": "送信はまだ処理中です。少し待って、同じ送信の状態を確認してください。",
   "El envío todavía no está disponible. No se ha enviado tu mensaje.": "送信はまだ利用できません。メッセージは送信されていません。",
   "El formulario configurado utiliza Cloudflare Turnstile para verificar los envíos. El servidor comprueba el origen y los campos, y mantiene registros técnicos temporales con un identificador de intento y una representación de la dirección IP mediante un hash. No guarda el contenido del mensaje en la base de datos de limitación de envíos.": "設定済みのフォームは Cloudflare Turnstile で送信を検証します。サーバーは送信元と入力項目を確認し、試行 ID と IP アドレスのハッシュ表現を含む一時的な技術ログを保持します。送信回数制限用のデータベースにはメッセージ本文を保存しません。",
-  "El guardado no se borra al llamar Clear": "Clear を呼んでも保存データが消えない",
+  "El juego no guarda los cambios": "ゲームが変更を保存しない",
   "El idioma se indica en la dirección de cada página. No se guarda como un identificador personal.": "言語は各ページの URL に示されます。個人識別子としては保存されません。",
   "El juego se pausa al cambiar de ventana": "ウィンドウを切り替えるとゲームが一時停止する",
   "El límite de cuadros permite acotar el trabajo del bucle de renderizado.": "フレーム上限により、描画ループの処理量を抑えられます。",
@@ -830,6 +830,7 @@
   "Held(), Busy() y Error() distinguen un bloqueo ocupado de un error de E/S.": "Held()、Busy()、Error() で、使用中のロックと I/O エラーを区別できます。",
   "C++20 · Win32 · POSIX": "C++20 · Win32 · POSIX",
   "41 actualizaciones": "41件の更新",
+  "Caché de recursos": "リソースキャッシュ",
   "9bcd83a": "9bcd83a",
   "e51fb60": "e51fb60",
   "0cd7286": "0cd7286"
