@@ -18,6 +18,60 @@ const commit = (sha: string) => `https://github.com/Arukado01/AwesomeEngine/comm
 /** Agregar nuevas entradas al principio, conservar la fecha y enlazar la evidencia del cambio. */
 export const updates: Update[] = [
   {
+    id: '9bcd83a',
+    date: '2026-11-28T22:57:47-05:00',
+    title: 'La caché de recursos vuelve a intentar las cargas fallidas',
+    description:
+      'Una textura o fuente que no cargaba dejaba una entrada vacía en la caché, y las siguientes peticiones la recibían sin volver a leer el disco. Ahora cada recurso entra en la caché solo si su carga funciona, así que basta con reparar el archivo para recuperarlo.',
+    category: 'Correcciones',
+    status: 'implemented',
+    added: [
+      'Objetivo ae_resource_manager_tests con cuatro casos de integración: reintento de texturas y fuentes, punteros estables tras muchas cargas y regresión de sonidos.',
+    ],
+    fixed: ['FetchTexture y FetchFont ya no guardan recursos vacíos cuando la carga falla.'],
+    performance: [],
+    architecture: ['ResourceManager · CTest · OpenGL'],
+    source: commit('9bcd83affce131e10ef0d0a1b2de83ae7b182e70'),
+  },
+  {
+    id: 'e51fb60',
+    date: '2026-11-28T22:57:47-05:00',
+    title: 'Guardado atómico con slots versionados',
+    description:
+      'SaveManager escribe un temporal, lo verifica y lo sustituye en un solo paso, con un bloqueo de un único escritor. Un Save.json dañado ya no cierra el juego ni se sobrescribe, y los slots guardan documentos con versión en Content/Slots.',
+    category: 'Arquitectura',
+    status: 'implemented',
+    added: [
+      'Flush() guarda en el momento y LoadResult() informa cómo fue la carga, con estados como Missing, InvalidData, Busy o IoError.',
+      'ReadSlot y WriteSlot: un slot dañado o de una versión más nueva nunca se sobrescribe.',
+      'La suite de guardado pasa a 23 casos, dos de ellos solo en Windows.',
+    ],
+    fixed: [
+      'Borrar la última clave y Clear ya se conservan al reabrir.',
+      'Un JSON dañado ya no lanza una excepción al arrancar: el juego sigue con valores por defecto y conserva el archivo.',
+    ],
+    performance: [],
+    architecture: ['std::filesystem · FileLock · CTest'],
+    source: commit('e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0'),
+  },
+  {
+    id: '0cd7286',
+    date: '2026-11-28T22:57:19-05:00',
+    title: 'Bloqueo de archivos para un único escritor',
+    description:
+      'La utilidad FileLock garantiza que un archivo tenga un solo escritor a la vez. Si el proceso termina de forma inesperada, el sistema operativo libera el bloqueo; en Windows, el archivo .lock desaparece al cerrarse.',
+    category: 'Arquitectura',
+    status: 'implemented',
+    added: [
+      'FileLock en Engine/Utils: CreateFileW sin compartir en Windows y flock en sistemas POSIX.',
+      'Held(), Busy() y Error() distinguen un bloqueo ocupado de un error de E/S.',
+    ],
+    fixed: [],
+    performance: [],
+    architecture: ['C++20 · Win32 · POSIX'],
+    source: commit('0cd7286d246c24730046fd357491fa2dfacdd8e1'),
+  },
+  {
     id: '2cab4bb',
     date: '2026-11-28T08:18:01-05:00',
     title: 'Perfilador de frames opcional',
