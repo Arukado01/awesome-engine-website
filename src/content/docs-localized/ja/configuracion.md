@@ -68,6 +68,8 @@ category: はじめに
 
 `games` でメニューに表示するゲームと順序を指定します。`name` は `SceneFactory` の登録キー、`title` は表示名、`controls` は操作説明です。項目を1つ以上残し、編集後に再起動してください。`name`・`title`・`controls` のいずれかが文字列でない項目はメニューから除外されます。`name` が登録済みのシーンと一致しない場合、ボタンは表示されますが何も起きません。どちらの場合も起動時にログで通知されます。
 
+これらの項目の後ろに、`ae-project` で生成した各プロジェクトのボタンが追加されます。`Config.json` がない場合や無効な場合も同じです。`--hidden` で作成したプロジェクトは名前だけで登録されます。生成されたプロジェクトの `Config.json` では `games` が空です。ボタンは記述子から作られるためです。詳しくは[独自のプロジェクトを作成する](/ja/docs/instalacion/#crear-un-proyecto-propio)を参照してください。
+
 ルールは `Games/Include/Config` にあり、変更後は再ビルドが必要です。`Engine` は `Menu` シーンを開きます。
 
 <span id="preferencias-del-sitio-y-del-motor" aria-hidden="true"></span>
@@ -81,6 +83,6 @@ category: はじめに
 ## 参照ソース
 
 - [Config.json の元の値](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json)。
-- [EngineConfig の読み込み](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp)。
+- [EngineConfig の読み込み](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Source/Core/EngineConfig.cpp)。
 - [起動時のシーン登録](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp)。
 - [デルタ時間の計算](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp)。

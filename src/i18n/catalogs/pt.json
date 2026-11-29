@@ -839,6 +839,7 @@
   "Generador de proyectos": "Gerador de projetos",
   "Publicación de proyectos": "Publicação de projetos",
   "Órdenes de ae-project": "Comandos do ae-project",
+  "Crear un proyecto propio": "Criar um projeto próprio",
   "Proyectos propios con ae-project": "Projetos próprios com o ae-project",
   "El motor pasa a compilarse como biblioteca y el nuevo generador ae-project crea proyectos propios a partir de un perfil: publica la escena y un descriptor en Games/Projects, y CMake compila el proyecto contra el motor con su botón en el menú.": "O motor passa a ser compilado como biblioteca e o novo gerador ae-project cria projetos próprios a partir de um perfil: publica a cena e um descritor em Games/Projects, e o CMake compila o projeto contra o motor com seu botão no menu.",
   "Órdenes list, describe, plan, create, add-part, validate y registry. create publica bajo un bloqueo con diario, recupera un intento interrumpido y nunca sobrescribe un archivo editado.": "Comandos list, describe, plan, create, add-part, validate e registry. create publica sob um bloqueio com diário, recupera uma tentativa interrompida e nunca sobrescreve um arquivo editado.",

@@ -60,6 +60,8 @@ Conserva las claves y los tipos del ejemplo. Un archivo ausente o con JSON invá
 
 La lista `games` define qué juegos muestra el menú y en qué orden. `name` debe coincidir con la clave de `SceneFactory`. `title` es la etiqueta y `controls` es el texto de ayuda. Conserva al menos una entrada y reinicia el motor tras editar el archivo. Una entrada cuyo `name`, `title` o `controls` no sea texto se omite del menú; si `name` no corresponde a ninguna escena registrada, su botón aparece pero no hace nada. El registro avisa de ambos casos al arrancar.
 
+Detrás de esas entradas, el menú añade un botón por cada proyecto generado con `ae-project`, aunque `Config.json` falte o no sea válido; los creados con `--hidden` solo se registran por nombre. El `Config.json` de un proyecto generado deja `games` vacío, porque su botón sale del descriptor. Consulta [Crear un proyecto propio](/docs/instalacion/#crear-un-proyecto-propio).
+
 Las reglas de cada juego están en `Games/Include/Config` y requieren recompilar si cambian. `Engine` inicia la escena `Menu`.
 
 ## Preferencias del sitio y del motor
@@ -69,6 +71,6 @@ El selector claro, oscuro o sistema de este sitio modifica únicamente su interf
 ## Fuentes
 
 - [Valores originales de Config.json](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json).
-- [Lectura de EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp).
+- [Lectura de EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Source/Core/EngineConfig.cpp).
 - [Registro de escenas al arrancar](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
 - [Cálculo del delta time](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp).

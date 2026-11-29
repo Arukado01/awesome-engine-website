@@ -120,6 +120,8 @@ The project uses RAII and standard containers. There is no custom memory manager
 | `Games/Include` | Game classes, types, and configuration constants. |
 | `Games/Source` | Game logic and rendering. |
 | `Content` | Graphics and audio assets, fonts, shaders, theme, and JSON. |
+| `Tools/ProjectGenerator` | The `ae-project` generator: catalog of profiles and modules, templates, and tool code. |
+| `cmake` | `AwesomeEngineProject.cmake`, with the `ae_add_project` function that builds a project against the engine. |
 
 <span id="fuentes" aria-hidden="true"></span>
 

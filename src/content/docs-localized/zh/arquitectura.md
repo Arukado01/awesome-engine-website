@@ -120,6 +120,8 @@ Bloom → Monitor
 | `Games/Include` | 游戏类、类型及配置常量。 |
 | `Games/Source` | 游戏逻辑与渲染。 |
 | `Content` | 图形和音频资源、字体、着色器、主题及 JSON。 |
+| `Tools/ProjectGenerator` | `ae-project` 生成器：配置文件与模块目录、模板及工具代码。 |
+| `cmake` | `AwesomeEngineProject.cmake`，包含基于引擎编译项目的 `ae_add_project` 函数。 |
 
 <span id="fuentes" aria-hidden="true"></span>
 

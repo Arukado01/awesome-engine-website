@@ -33,7 +33,7 @@ Lancez-le depuis la racine, à côté de `Content` :
 .\Build\AwesomeEngine.exe
 ```
 
-Ne vous placez pas d’abord dans le répertoire `Build`. La configuration, les shaders, textures, polices et sons utilisent des chemins relatifs. Vérifiez aussi que les noms correspondent exactement aux fichiers de votre copie.
+Ne vous placez pas d’abord dans le répertoire `Build`. La configuration, les shaders, textures, polices et sons utilisent des chemins relatifs. Vérifiez aussi que les noms correspondent exactement aux fichiers de votre copie. Pour un projet créé avec `ae-project`, c’est l’inverse : lancez-le depuis son dossier `Build`, où CMake copie les ressources de base du moteur et le `Content/` du projet. Consultez [Créer votre propre projet](/fr/docs/instalacion/#crear-un-proyecto-propio).
 
 Sans `Config.json`, ou avec un JSON invalide, le moteur démarre quand même avec les valeurs par défaut et le signale dans le journal ; par exemple, lancé hors de la racine, il affiche `Content/Config.json: cannot open the file; using default settings`. Une clé d’un autre type ou hors de sa plage ne perd que sa propre valeur. Comparez avec le [fichier de référence](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json) et conservez les types attendus.
 

@@ -33,7 +33,7 @@ Execute a partir da raiz, ao lado de `Content`:
 .\Build\AwesomeEngine.exe
 ```
 
-Não entre antes no diretório `Build`. A configuração, os shaders, as texturas, as fontes e os sons usam caminhos relativos. Verifique também se os nomes correspondem exatamente aos arquivos da sua cópia.
+Não entre antes no diretório `Build`. A configuração, os shaders, as texturas, as fontes e os sons usam caminhos relativos. Verifique também se os nomes correspondem exatamente aos arquivos da sua cópia. Em um projeto criado com o `ae-project` é o contrário: execute-o a partir da pasta `Build` dele, onde o CMake copia os recursos base do motor e o `Content/` do projeto. Consulte [Criar um projeto próprio](/pt/docs/instalacion/#crear-un-proyecto-propio).
 
 Sem `Config.json`, ou com um JSON inválido, o motor inicia mesmo assim com valores padrão e indica isso no log; por exemplo, ao executá-lo fora da raiz aparece `Content/Config.json: cannot open the file; using default settings`. Uma chave com outro tipo ou fora do seu intervalo perde apenas o próprio valor. Compare com o [arquivo de referência](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json) e preserve os tipos esperados.
 

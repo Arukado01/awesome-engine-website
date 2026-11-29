@@ -120,6 +120,8 @@ O projeto usa RAII e contêineres padrão. Não há um gerenciador de memória p
 | `Games/Include` | Classes de jogo, tipos e constantes de configuração. |
 | `Games/Source` | Lógica e renderização dos jogos. |
 | `Content` | Recursos gráficos e sonoros, fontes, shaders, tema e JSON. |
+| `Tools/ProjectGenerator` | Gerador `ae-project`: catálogo de perfis e módulos, modelos e código da ferramenta. |
+| `cmake` | `AwesomeEngineProject.cmake`, com a função `ae_add_project`, que compila um projeto contra o motor. |
 
 <span id="fuentes" aria-hidden="true"></span>
 

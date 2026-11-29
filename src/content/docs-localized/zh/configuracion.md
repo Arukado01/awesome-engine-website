@@ -68,6 +68,8 @@ category: 入门
 
 `games` 决定菜单中显示的游戏及其顺序。`name` 必须与 `SceneFactory` 的注册键一致，`title` 是显示名称，`controls` 是操作说明。请至少保留一项，修改后重启引擎。`name`、`title` 或 `controls` 不是文本的条目会从菜单中省略；如果 `name` 与任何已注册场景都不匹配，按钮会显示但不起作用。这两种情况都会在启动时写入日志。
 
+在这些条目之后，菜单会为每个用 `ae-project` 生成的项目添加一个按钮，即使 `Config.json` 缺失或无效也是如此；使用 `--hidden` 创建的项目只按名称注册。生成项目的 `Config.json` 中 `games` 为空，因为它的按钮来自描述符。请参阅[创建自己的项目](/zh/docs/instalacion/#crear-un-proyecto-propio)。
+
 游戏规则位于 `Games/Include/Config`，修改后需要重新编译。`Engine` 启动 `Menu` 场景。
 
 <span id="preferencias-del-sitio-y-del-motor" aria-hidden="true"></span>
@@ -81,6 +83,6 @@ category: 入门
 ## 源码参考
 
 - [Config.json 原始值](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json)。
-- [EngineConfig 读取逻辑](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp)。
+- [EngineConfig 读取逻辑](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Source/Core/EngineConfig.cpp)。
 - [启动时的场景注册](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp)。
 - [时间增量计算](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp)。
