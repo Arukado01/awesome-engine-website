@@ -143,7 +143,7 @@
   "Conecta acción y respuesta.": "アクションと反応をつなぐ。",
   "Configuración": "設定",
   "Configuración de cada juego": "各ゲームの設定",
-  "Configuración de ventana, tiempo y audio en JSON. Persistencia local de puntuaciones y estado.": "ウィンドウ、時間、音声を JSON で設定。スコアと状態をローカルに保存。",
+  "Configuración de ventana, tiempo y audio en JSON. Guardado local atómico de puntuaciones y estado, con slots versionados.": "ウィンドウ、時間、音声を JSON で設定。スコアと状態をローカルにアトミック保存し、バージョン付きスロットにも対応。",
   "Configuración y guardado": "設定と保存",
   "Configuración y persistencia en archivos JSON.": "JSON ファイルによる設定と永続化。",
   "Configuración — Documentación · Awesome Engine": "設定 — ドキュメント · Awesome Engine",
