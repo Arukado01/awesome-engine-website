@@ -85,7 +85,7 @@ ctest --test-dir Build -R '^core[.]save_manager$' --output-on-failure --no-tests
 
 ### エンジンの設定
 
-5ケースが `AE_CONFIG_CASE` 変数で選んだフィクスチャにより `Config.json` の読み込みを確認します。`valid` シナリオは2つのゲームと60 FPS制限を含む完全なファイルをカバーし、`minimal` シナリオは120 FPSや24 pxカーソルなど既定値を確認します。`invalid` は途中で切れたJSONを読み、どこで壊れたかを診断が示し、起動時に例外は投げられません。`types` はフィールドごとに名前と原因を含む診断を出し、妥当な値は保持します。`missing` は `Config.json` なしで起動し、診断がパスを示し、エンジンは既定値を使います。
+5ケースが `AE_CONFIG_CASE` 変数で選んだフィクスチャにより `Config.json` の読み込みを確認します。`valid` シナリオは2つのゲームと60 FPS制限を含む完全なファイルをカバーし、`minimal` シナリオは120 FPSや24 pxカーソルなど既定値を確認します。`invalid` は途中で切れたJSONを読み、どこで壊れたかを診断が示し、起動時に例外は投げられません。`types` はフィールドごとに名前と原因を含む診断を出し、妥当な値は保持します。`missing` は `Config.json` なしで起動し、診断がパスを示し、エンジンは既定値を使います。5ケースとも、生成されたレジストリ（ここでは代替実装の `ProjectRegistryStub.cpp`）が追加する項目は、メニューで `Config.json` の項目の後に並びます。
 
 このスイートだけをビルドして実行するには、`ae_engine_config_tests` ターゲットを使い、名前で絞り込みます。
 
@@ -96,7 +96,7 @@ ctest --test-dir Build -R '^core[.]engine_config[.]' --output-on-failure --no-te
 
 5ケースともウィンドウを開かずに実行されます。各ケースは `Tests/Fixtures/Config` 内の自分のフォルダーにある `Content/Config.json` を読みますが、`missing` だけはそのフォルダーの直下から起動し、そこには `Content/` がありません。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Core/EngineConfigTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/Core/EngineConfigTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
 
 <span id="caché-de-recursos" aria-hidden="true"></span>
 
@@ -116,7 +116,7 @@ cmake --build Build --target ae_resource_manager_tests --parallel
 ctest --test-dir Build -R '^core[.]resource_manager$' --output-on-failure --no-tests=error
 ```
 
-ほかのスイートと異なり、`core.resource_manager` は OpenGL でテクスチャとグリフを作成します。そのため、`headless` ではなく `integration` と `graphics` のラベルが付いています。グラフィックスを必要としないテストだけを実行するには、ラベルで絞り込みます。
+ほかのスイートと異なり、`core.resource_manager` は OpenGL でテクスチャとグリフを作成します。そのため、`headless` ではなく `integration` と `graphics` のラベルが付いています。グラフィックスを必要としない `headless` のテストだけを実行するには、ラベルで絞り込みます。
 
 ```sh
 ctest --test-dir Build -L headless --output-on-failure --no-tests=error
@@ -249,3 +249,71 @@ ctest --test-dir Build -R '^graphics[.]axonometric2d$' --output-on-failure --no-
 `graphics.axonometric2d` はウィンドウを開かずに7ケースを確認します。
 
 [テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Graphics/Axonometric2DTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+<span id="generador-de-proyectos" aria-hidden="true"></span>
+
+### プロジェクトジェネレーター
+
+7つのケース群が、プロジェクトを作らずに `ae-project` の各部品を確認します。
+
+- **ハッシュとテキスト:** FIPS 180-4 の公式ベクターによる SHA-256 と、ASCII リテラルとしてエスケープされ、コンパイル後に元のバイト列を再現するテキスト。
+- **カタログ:** 公開カタログは `minimal@1` を提供し、戦術系のプロファイルを計画中として示します。どのシーンも使っていなくても、壊れた項目は検出されます。
+- **解決:** 各機能は一度だけ、依存先の後に現れ、`--enable` の順序は結果を変えません。競合、存在しないモジュールや計画中のモジュール、計画中のプロファイル、未知のバージョンは拒否されます。
+- **記述子 v1:** 予約済みの ID、デバイス名、大文字小文字だけが異なる ID、ファイル名と一致しない ID は拒否されます。UTF-8 のテキスト、ペア、アセットのパスも検証され、有効な記述子は同じバイト列で書き直されます。
+- **生成されたレジストリ:** 公開シーンと非表示シーン、エスケープされたリテラル、安定したバイト列。
+
+このスイートだけをビルドして実行するには、`ae_project_generator_tests` ターゲットを使い、名前で絞り込みます。
+
+```sh
+cmake --build Build --target ae_project_generator_tests --parallel
+ctest --test-dir Build -R '^tools[.]project_generator$' --output-on-failure --no-tests=error
+```
+
+`tools.project_generator` はウィンドウを開かずにケースを確認し、リンクするのはツールの中核 `ae_project_core` だけで、エンジンはリンクしません。
+
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/GeneratorTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
+
+<span id="publicación-de-proyectos" aria-hidden="true"></span>
+
+### プロジェクトの公開
+
+8つのケース群が、それぞれ専用の一時ディレクトリで実際のプロジェクトを公開します。
+
+- **繰り返しと保持:** `create` を繰り返しても何も変わらず、作者の編集は保たれます。独自の `CMakeLists.txt` を持つルートでは、それが維持されます。
+- **競合:** 同じ ID に別のプロファイルや別のオプションを指定した場合や、要求されたパスに無関係なファイルがある場合は、何も書き込まずに理由付きの競合を返します。
+- **中断:** どの手順の後に中断しても、再試行すれば完全なプロジェクトが1つだけ残ります。記述子より前に書きかけの CPP がビルドに入ることはなく、その間に作者が編集した内容は保持されます。
+- **同時実行:** 2人の作者が同じ ID を同時に作成すると、完全なプロジェクトか理由付きの競合のどちらかになります。`add-part` は同時に書き込む相手を検出し、中断されても回復します。
+- **レジストリ:** `registry` は安定したバイト列を書き込み、`menu.visible` が `false` のプロジェクトはシーンを残したままボタンを隠し、取り下げた記述子の派生ファイルを削除し、無効な集合を公開する前に失敗します。
+- **キャラクターカタログ:** `character-2d` が計画中である間、記述子の参照は拒否されます。
+
+このスイートだけをビルドして実行するには、`ae_project_publish_tests` ターゲットを使い、名前で絞り込みます。
+
+```sh
+cmake --build Build --target ae_project_publish_tests --parallel
+ctest --test-dir Build -R '^tools[.]project_publish$' --output-on-failure --no-tests=error
+```
+
+`tools.project_publish` はウィンドウを開かずにケースを確認します。
+
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/PublishTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
+
+<span id="órdenes-de-ae-project" aria-hidden="true"></span>
+
+### ae-project のコマンド
+
+一連の流れとして、ビルドしたばかりの `ae-project` を別プロセスとして起動します。`list --all`、`describe`、何も書き込まない `plan`、4番目の手順の直後に強制終了され、ロックを保持しないまま記録を残す `create`、中断のない作成と同じバイト列で回復する再試行、続いて `add-part`、`validate --all`、`registry` を確認します。終了コードも確認し、競合ではファイルを変更せずに2を、エンジンと衝突する ID や計画中のプロファイルでは1を返します。
+
+このスイートだけをビルドして実行するには、`ae_project_cli_tests` ターゲットを使い、名前で絞り込みます。
+
+```sh
+cmake --build Build --target ae_project_cli_tests --parallel
+ctest --test-dir Build -R '^tools[.]project_cli$' --output-on-failure --no-tests=error
+```
+
+`tools.project_cli` はプロセスを起動するため、`headless` ではなく `integration` のラベルが付いています。中断はテスト専用の変数 `AE_PROJECT_FAIL_AFTER_STEP` で起こします。ジェネレーターの3つのスイートをまとめて実行するには、次のようにします。
+
+```sh
+ctest --test-dir Build -R '^tools[.]' --output-on-failure --no-tests=error
+```
+
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/CliTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)

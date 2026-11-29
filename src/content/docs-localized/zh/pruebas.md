@@ -85,7 +85,7 @@ ctest --test-dir Build -R '^core[.]save_manager$' --output-on-failure --no-tests
 
 ### 引擎配置
 
-五个用例通过 `AE_CONFIG_CASE` 变量选择的夹具检查 `Config.json` 的加载：`valid` 场景覆盖包含两个游戏和 60 FPS 限制的完整文件；`minimal` 场景确认默认值，包括 120 FPS 和 24 px 光标；`invalid` 读取被截断的 JSON，诊断会指出损坏位置，启动时不抛出异常；`types` 为每个字段生成带名称和原因的诊断，并保留有效内容；`missing` 在没有 `Config.json` 时启动，诊断会给出路径，引擎使用默认值。
+五个用例通过 `AE_CONFIG_CASE` 变量选择的夹具检查 `Config.json` 的加载：`valid` 场景覆盖包含两个游戏和 60 FPS 限制的完整文件；`minimal` 场景确认默认值，包括 120 FPS 和 24 px 光标；`invalid` 读取被截断的 JSON，诊断会指出损坏位置，启动时不抛出异常；`types` 为每个字段生成带名称和原因的诊断，并保留有效内容；`missing` 在没有 `Config.json` 时启动，诊断会给出路径，引擎使用默认值。五个用例中，生成的注册表（这里是替身 `ProjectRegistryStub.cpp`）添加的条目都排在菜单中 `Config.json` 条目之后。
 
 若只编译并运行此套件，请使用 `ae_engine_config_tests` 目标并按名称筛选。
 
@@ -96,7 +96,7 @@ ctest --test-dir Build -R '^core[.]engine_config[.]' --output-on-failure --no-te
 
 五个用例均无需打开窗口。每个用例读取 `Tests/Fixtures/Config` 中自己文件夹里的 `Content/Config.json`，只有 `missing` 从该文件夹的根目录启动，那里没有 `Content/`。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Core/EngineConfigTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/Core/EngineConfigTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
 
 <span id="caché-de-recursos" aria-hidden="true"></span>
 
@@ -116,7 +116,7 @@ cmake --build Build --target ae_resource_manager_tests --parallel
 ctest --test-dir Build -R '^core[.]resource_manager$' --output-on-failure --no-tests=error
 ```
 
-与其他套件不同，`core.resource_manager` 使用 OpenGL 创建纹理和字形。因此它带有 `integration` 和 `graphics` 标签，而不是 `headless`。若只运行不需要图形的测试，请按标签筛选：
+与其他套件不同，`core.resource_manager` 使用 OpenGL 创建纹理和字形。因此它带有 `integration` 和 `graphics` 标签，而不是 `headless`。若只运行不需要图形的 `headless` 测试，请按标签筛选：
 
 ```sh
 ctest --test-dir Build -L headless --output-on-failure --no-tests=error
@@ -249,3 +249,71 @@ ctest --test-dir Build -R '^graphics[.]axonometric2d$' --output-on-failure --no-
 `graphics.axonometric2d` 无需打开窗口即可检查七个用例。
 
 [测试源码](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Graphics/Axonometric2DTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+<span id="generador-de-proyectos" aria-hidden="true"></span>
+
+### 项目生成器
+
+七组用例在不创建项目的情况下检查 `ae-project` 的各个部件：
+
+- **哈希与文本：** 使用 FIPS 180-4 官方向量的 SHA-256，以及转义为 ASCII 字面量、编译后能还原原始字节的文本。
+- **目录：** 已发布的目录提供 `minimal@1`，并将战术类配置文件标记为计划中；即使没有场景使用，损坏的条目也会被检测出来。
+- **解析：** 每项能力只出现一次，并排在其依赖之后；`--enable` 的顺序不影响结果；冲突、缺失或计划中的模块、计划中的配置文件以及未知版本都会被拒绝。
+- **描述符 v1：** 保留的 ID、设备名、大小写变体以及与文件名不一致的 ID 都会被拒绝；UTF-8 文本、文件对和资源路径同样会被校验，有效的描述符会以相同字节重新写出。
+- **生成的注册表：** 公开和隐藏的场景、转义后的字面量以及稳定的字节。
+
+若只编译并运行此套件，请使用 `ae_project_generator_tests` 目标并按名称筛选。
+
+```sh
+cmake --build Build --target ae_project_generator_tests --parallel
+ctest --test-dir Build -R '^tools[.]project_generator$' --output-on-failure --no-tests=error
+```
+
+`tools.project_generator` 无需打开窗口即可检查这些用例，只链接工具核心 `ae_project_core`，从不链接引擎。
+
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/GeneratorTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
+
+<span id="publicación-de-proyectos" aria-hidden="true"></span>
+
+### 项目发布
+
+八组用例在各自的临时目录中发布真实项目：
+
+- **重复与保留：** 重复执行 `create` 不会改变任何内容，并保留作者的修改；自带 `CMakeLists.txt` 的根目录会保留该文件。
+- **冲突：** 同一 ID 使用其他配置文件或其他选项，或被占用的路径上存在无关文件时，会返回附带说明的冲突，且不写入任何内容。
+- **中断：** 在任一步骤后中断，重试后都只会留下一个完整的项目；在描述符写入之前，任何写到一半的 CPP 都不会进入构建，作者在此期间的修改也会保留。
+- **并发：** 两位作者同时创建同一 ID 时，结果要么是一个完整项目，要么是附带说明的冲突；`add-part` 能检测并发写入者，被打断后也能恢复。
+- **注册表：** `registry` 写出稳定的字节；`menu.visible` 为 `false` 时会隐藏项目按钮但保留其场景；会删除已撤回描述符的派生文件；并在发布无效集合之前失败。
+- **角色目录：** 只要 `character-2d` 仍处于计划中，描述符中的引用就会被拒绝。
+
+若只编译并运行此套件，请使用 `ae_project_publish_tests` 目标并按名称筛选。
+
+```sh
+cmake --build Build --target ae_project_publish_tests --parallel
+ctest --test-dir Build -R '^tools[.]project_publish$' --output-on-failure --no-tests=error
+```
+
+`tools.project_publish` 无需打开窗口即可检查这些用例。
+
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/PublishTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
+
+<span id="órdenes-de-ae-project" aria-hidden="true"></span>
+
+### ae-project 命令
+
+一次完整流程把刚编译好的 `ae-project` 作为独立进程启动：`list --all`、`describe` 以及不写入任何内容的 `plan`；在第四步后被强行终止的 `create`，它留下发布记录但不持有锁；重试会以与未中断创建相同的字节完成恢复；随后是 `add-part`、`validate --all` 和 `registry`。它还检查退出码：发生冲突时返回 2 且文件保持不变；ID 与引擎冲突或使用计划中的配置文件时返回 1。
+
+若只编译并运行此套件，请使用 `ae_project_cli_tests` 目标并按名称筛选。
+
+```sh
+cmake --build Build --target ae_project_cli_tests --parallel
+ctest --test-dir Build -R '^tools[.]project_cli$' --output-on-failure --no-tests=error
+```
+
+`tools.project_cli` 会启动进程，因此带有 `integration` 标签而不是 `headless`。中断由仅供测试使用的变量 `AE_PROJECT_FAIL_AFTER_STEP` 触发。要一次运行生成器的三个套件：
+
+```sh
+ctest --test-dir Build -R '^tools[.]' --output-on-failure --no-tests=error
+```
+
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/CliTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)

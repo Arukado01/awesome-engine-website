@@ -18,6 +18,25 @@ const commit = (sha: string) => `https://github.com/Arukado01/AwesomeEngine/comm
 /** Agregar nuevas entradas al principio, conservar la fecha y enlazar la evidencia del cambio. */
 export const updates: Update[] = [
   {
+    id: '5a74e22',
+    date: '2026-11-29T14:07:25-05:00',
+    title: 'Proyectos propios con ae-project',
+    description:
+      'El motor pasa a compilarse como biblioteca y el nuevo generador ae-project crea proyectos propios a partir de un perfil: publica la escena y un descriptor en Games/Projects, y CMake compila el proyecto contra el motor con su botón en el menú.',
+    category: 'Arquitectura',
+    status: 'implemented',
+    added: [
+      'Órdenes list, describe, plan, create, add-part, validate y registry. create publica bajo un bloqueo con diario, recupera un intento interrumpido y nunca sobrescribe un archivo editado.',
+      'ae_add_project() compila el proyecto contra un checkout del motor o un tag fijo y copia la base de Content/ del motor junto al ejecutable.',
+      'El menú pasa al motor y añade los proyectos generados después de las entradas de Config.json.',
+      'Tres suites nuevas para el generador: tools.project_generator, tools.project_publish y tools.project_cli. CTest suma 20 pruebas.',
+    ],
+    fixed: [],
+    performance: [],
+    architecture: ['AwesomeEngine::Engine · ae-project · CMake'],
+    source: commit('5a74e229e179b52c433e2e18289c1ec772835285'),
+  },
+  {
     id: '6eee54f',
     date: '2026-11-29T11:43:53-05:00',
     title: 'Cambiar de pantalla pide confirmación',
