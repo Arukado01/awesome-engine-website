@@ -28,20 +28,23 @@ Texturas, buffers de som e fontes são armazenados em mapas indexados pelo nome 
 
 ```cpp
 sf::Texture *ResourceManager::FetchTexture(const std::string &filename) {
-  if (!textures_.contains(filename)) {
-    if (!textures_[filename].loadFromFile("Content/Textures/" + filename)) {
-      LOG_ERROR("Failed to load texture: {}", filename);
-      return nullptr;
-    }
+  if (const auto cached = textures_.find(filename); cached != textures_.end()) {
+    return &cached->second;
   }
 
-  return &textures_.at(filename);
+  sf::Texture texture;
+  if (!texture.loadFromFile("Content/Textures/" + filename)) {
+    LOG_ERROR("Failed to load texture: {}", filename);
+    return nullptr;
+  }
+
+  return &textures_.emplace(filename, std::move(texture)).first->second;
 }
 ```
 
 O manager mantém a propriedade desses objetos. Os consumidores não devem excluir os ponteiros que recebem. Também não existe uma operação pública para descarregar recursos, invalidar o cache ou recarregar automaticamente.
 
-Verifique o resultado antes de usar. Texturas e fontes inserem uma entrada antes da carga, portanto uma falha pode exigir reinício para tentar novamente. `AcquireSound` insere o buffer somente após o carregamento e permite nova tentativa.
+Verifique o resultado antes de usar. Se uma carga falhar, você recebe `nullptr` e o cache não guarda nada, então a próxima solicitação volta a ler o disco: basta reparar o arquivo para recuperá-lo, sem reiniciar. Texturas, fontes e sons cumprem esse contrato. Os ponteiros entregues continuam válidos mesmo quando o cache cresce.
 
 <span id="música-y-sonido" aria-hidden="true"></span>
 
@@ -57,14 +60,52 @@ Nem todos os carregamentos do projeto passam pelo manager. O fundo do RenderMana
 
 ## Salvamento em JSON
 
-O SaveManager lê `Content/Save.json` ao ser construído; se o arquivo não existir, começa com um objeto vazio. Sua interface oferece `Set`, `Get`, `Has`, `Erase` e `Clear`.
+O SaveManager lê `Save.json` da sua pasta raiz ao ser construído. A raiz padrão é `Content`, e o construtor aceita outra pasta. Se o arquivo não existir ou estiver vazio, começa com um objeto vazio. Sua interface oferece `Set`, `Get`, `Has`, `Erase` e `Clear`.
 
-Ao ser destruído, grava os valores se o objeto não estiver vazio. Isso permite persistir dados simples do jogo, mas não é um sistema transacional nem de salvamento na nuvem.
+`Set`, `Erase` e `Clear` deixam alterações pendentes. `Flush()` as grava no momento, e o destrutor o chama ao sair; sem alterações pendentes, não toca no disco. Apagar a última chave ou esvaziar tudo com `Clear` também é salvo.
 
-Duas limitações que vale conhecer:
+Cada gravação segue três passos:
 
-- Um JSON existente, mas inválido, não tem recuperação geral implementada.
-- `Clear()` esvazia os valores na memória, mas o destrutor não sobrescreve o arquivo quando o objeto fica vazio. Isso não equivale necessariamente a apagar os dados salvos em disco.
+1. Obtém o bloqueio `Save.json.lock`, que admite um único escritor.
+2. Grava `Save.json.tmp` na mesma pasta e o lê de novo para conferi-lo.
+3. Renomeia o temporário sobre `Save.json` em um único passo.
+
+Se algo falhar, o arquivo anterior permanece intacto e a alteração continua pendente para o próximo `Flush()`. O formato não muda: JSON com recuo de quatro espaços. Continua sendo armazenamento local, sem salvamento na nuvem.
+
+`Flush()`, `LoadResult()` e as operações de slots informam o resultado com um `SaveResult`: um estado e uma mensagem com o arquivo e a causa.
+
+| Estado | Significado |
+| --- | --- |
+| `Ok` | A operação terminou bem. |
+| `Missing` | Não há documento: não existe ou está vazio. |
+| `InvalidData` | O conteúdo está danificado ou não tem a forma esperada. |
+| `FutureVersion` | Foi gravado por uma versão mais nova; não é alterado. |
+| `Busy` | Outro escritor tem o bloqueio. |
+| `IoError` | Não foi possível ler, gravar ou substituir o arquivo. |
+| `InvalidArgument` | O nome do slot ou a versão não são válidos. |
+
+Se o `Save.json` estiver danificado, não contiver um objeto ou não puder ser lido, o jogo continua com os valores padrão. `LoadResult()` descreve o problema, o log o registra e o arquivo é conservado como está: nada é salvo nele até que você o repare e abra o jogo novamente.
+
+<span id="slots-con-versión" aria-hidden="true"></span>
+
+### Slots com versão
+
+Os slots guardam documentos independentes das chaves do `Save.json`, um arquivo por slot em `<raiz>/Slots/<nome>.json`. Cada arquivo envolve os dados do jogo, que o motor não interpreta, junto com a versão do seu formato:
+
+```json
+{
+    "data": {
+        "turn": 12
+    },
+    "schemaVersion": 2
+}
+```
+
+- `WriteSlot(name, version, data)` grava com os mesmos passos do `Save.json` e um bloqueio próprio para cada slot.
+- `ReadSlot(name, supportedVersion)` retorna um `SlotDocument` com o resultado, a versão e os dados.
+- Os nomes aceitam letras minúsculas, dígitos, `-` e `_`, até 64 caracteres. As versões começam em 1.
+- Uma versão antiga é entregue como está; migrá-la cabe ao jogo. Uma versão mais nova retorna `FutureVersion` sem dados.
+- `WriteSlot` nunca substitui um slot danificado ou de uma versão mais nova.
 
 Para testar alterações na persistência, mantenha uma cópia dos seus dados antes de modificar o arquivo.
 
@@ -80,7 +121,9 @@ O nome contém a data e a hora com milissegundos. O resultado é registrado, e u
 
 ## Fontes
 
-- [Carregamento e cache de recursos](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/ResourceManager.cpp).
+- [Carregamento e cache de recursos](https://github.com/Arukado01/AwesomeEngine/blob/9bcd83affce131e10ef0d0a1b2de83ae7b182e70/Engine/Source/Managers/ResourceManager.cpp).
 - [API do ResourceManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Managers/ResourceManager.h).
-- [Persistência do SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/SaveManager.cpp).
+- [Persistência do SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Source/Managers/SaveManager.cpp).
+- [API do SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Include/Managers/SaveManager.h).
+- [Bloqueio de escritor único](https://github.com/Arukado01/AwesomeEngine/blob/0cd7286d246c24730046fd357491fa2dfacdd8e1/Engine/Source/Utils/FileLock.cpp).
 - [Capturas PNG](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/ScreenshotManager.cpp).

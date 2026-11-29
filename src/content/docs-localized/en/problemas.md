@@ -79,11 +79,20 @@ Button mapping distinguishes Microsoft's vendor ID and uses an alternative table
 
 <span id="el-guardado-no-se-borra-al-llamar-clear" aria-hidden="true"></span>
 
-## Calling Clear does not delete saved data
+<span id="calling-clear-does-not-delete-saved-data" aria-hidden="true"></span>
 
-SaveManager empties the data in memory, but writes on destruction only if it retains values. Therefore, `Clear` does not necessarily remove the previous file. Before testing changes, keep a copy of `Content/Save.json` and check its contents while the application is closed.
+<span id="el-juego-no-guarda-los-cambios" aria-hidden="true"></span>
 
-There is also no general recovery mechanism for a save file containing invalid JSON.
+## The game does not save changes
+
+Check the log and the status returned by `Flush()` or `LoadResult()`:
+
+- **`InvalidData` or `IoError` at startup:** `Save.json` was damaged or could not be read. SaveManager keeps it as is and saves nothing to it; the log shows the file and the cause. With the application closed, repair the file or move it aside, then reopen the application.
+- **`Busy`:** another writer holds `Save.json.lock`, for example another engine instance using the same folder. Close it and try again.
+- **`IoError` while writing:** the temporary file could not be written or the file could not be replaced. On Windows this happens, for example, when `Save.json` is read-only or open in another program. The previous save stays intact and the change remains pending for the next `Flush()`.
+- **`InvalidData` while writing:** some saved text is not valid UTF-8. Nothing is written and the previous file is preserved.
+
+A `Save.json.tmp` left after an abrupt shutdown is never read; the next save replaces it. Before testing changes, keep a copy of `Content/Save.json`.
 
 <span id="no-se-guarda-una-captura" aria-hidden="true"></span>
 
@@ -104,4 +113,4 @@ When opening an issue in the [repository](https://github.com/Arukado01/AwesomeEn
 - [Build configuration](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt).
 - [Engine behavior](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp).
 - [Actual scene registry](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp).
-- [SaveManager persistence](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/SaveManager.cpp).
+- [SaveManager persistence](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Source/Managers/SaveManager.cpp).

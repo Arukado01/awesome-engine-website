@@ -79,11 +79,20 @@ Windows 的常见配置可能允许这种差异，其他系统则可能拒绝。
 
 <span id="el-guardado-no-se-borra-al-llamar-clear" aria-hidden="true"></span>
 
-## 调用 Clear 后存档未删除
+<span id="调用-clear-后存档未删除" aria-hidden="true"></span>
 
-SaveManager 会清空内存数据，但只有析构时仍有数据才会写入。因此，`Clear` 不一定删除之前的文件。测试改动前，请备份 `Content/Save.json`，并在应用关闭时检查内容。
+<span id="el-juego-no-guarda-los-cambios" aria-hidden="true"></span>
 
-对于 JSON 无效的存档文件，也没有通用恢复机制。
+## 游戏没有保存更改
+
+请检查日志以及 `Flush()` 或 `LoadResult()` 返回的状态：
+
+- **启动时的 `InvalidData` 或 `IoError`**：`Save.json` 已损坏或无法读取。SaveManager 会原样保留它，不向其中保存任何内容；日志会注明文件和原因。请在应用关闭时修复该文件或将其移到别处，然后重新打开应用。
+- **`Busy`**：另一个写入方持有 `Save.json.lock`，例如使用同一文件夹的另一个引擎实例。关闭它后再试一次。
+- **写入时的 `IoError`**：无法写入临时文件或无法替换文件。在 Windows 上，例如 `Save.json` 为只读或被其他程序打开时就会发生。之前的存档保持不变，更改仍会等待下一次 `Flush()`。
+- **写入时的 `InvalidData`**：某段保存的文本不是有效的 UTF-8。不会写入任何内容，之前的文件会被保留。
+
+异常关闭后留下的 `Save.json.tmp` 永远不会被读取，下一次保存会替换它。测试改动前，请备份 `Content/Save.json`。
 
 <span id="no-se-guarda-una-captura" aria-hidden="true"></span>
 
@@ -104,4 +113,4 @@ F12 将截图保存在 `Content/Screenshots`。请检查写入权限和可用空
 - [构建配置](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt)。
 - [Engine 行为](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp)。
 - [实际场景注册](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp)。
-- [SaveManager 持久化](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/SaveManager.cpp)。
+- [SaveManager 持久化](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Source/Managers/SaveManager.cpp)。

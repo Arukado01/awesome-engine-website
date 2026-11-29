@@ -79,11 +79,20 @@ La correspondance des boutons distingue le fabricant Microsoft et utilise une ta
 
 <span id="el-guardado-no-se-borra-al-llamar-clear" aria-hidden="true"></span>
 
-## La sauvegarde n’est pas effacée par Clear
+<span id="la-sauvegarde-nest-pas-effacée-par-clear" aria-hidden="true"></span>
 
-SaveManager vide les données en mémoire, mais n’écrit lors de sa destruction que s’il conserve des valeurs. `Clear` ne supprime donc pas nécessairement le fichier précédent. Avant de tester des changements, copiez `Content/Save.json` et vérifiez son contenu avec l’application fermée.
+<span id="el-juego-no-guarda-los-cambios" aria-hidden="true"></span>
 
-Aucune récupération générale n’est non plus implémentée pour une sauvegarde contenant un JSON invalide.
+## Le jeu n'enregistre pas les changements
+
+Consultez le journal et l'état renvoyé par `Flush()` ou `LoadResult()` :
+
+- **`InvalidData` ou `IoError` au démarrage :** `Save.json` était endommagé ou illisible. SaveManager le conserve tel quel et n'y enregistre rien ; le journal indique le fichier et la cause. Application fermée, réparez le fichier ou mettez-le de côté, puis relancez l'application.
+- **`Busy` :** un autre écrivain détient `Save.json.lock`, par exemple une autre instance du moteur qui utilise le même dossier. Fermez-la et réessayez.
+- **`IoError` à l'écriture :** le fichier temporaire n'a pas pu être écrit ou le fichier n'a pas pu être remplacé. Sous Windows, cela arrive par exemple si `Save.json` est en lecture seule ou ouvert dans un autre programme. La sauvegarde précédente reste intacte et le changement reste en attente pour le prochain `Flush()`.
+- **`InvalidData` à l'écriture :** un texte enregistré n'est pas en UTF-8 valide. Rien n'est écrit et le fichier précédent est conservé.
+
+Un `Save.json.tmp` laissé par un arrêt brutal n'est jamais lu ; la sauvegarde suivante le remplace. Avant de tester des changements, copiez `Content/Save.json`.
 
 <span id="no-se-guarda-una-captura" aria-hidden="true"></span>
 
@@ -104,4 +113,4 @@ Lors de l’ouverture d’un ticket dans le [dépôt](https://github.com/Arukado
 - [Configuration de compilation](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt).
 - [Comportement d’Engine](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp).
 - [Registre réel des scènes](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp).
-- [Persistance de SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/SaveManager.cpp).
+- [Persistance de SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Source/Managers/SaveManager.cpp).

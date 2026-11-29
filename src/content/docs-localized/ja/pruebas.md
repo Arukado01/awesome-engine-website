@@ -61,7 +61,14 @@ ctest --test-dir Build -R '^core[.]sprite_animator$' --output-on-failure --no-te
 
 ### セーブと永続化
 
-7ケースが一時ディレクトリで SaveManager を特徴づけます。ファイルがない空オブジェクト、`Set` 後のデストラクタで `Save.json` を作成、変更時に他のキーを保持、複数キーからの1キー削除、既知の2つの不具合（最後のキーの削除と `Clear` は永続化されない）、そして壊れた JSON がパース例外を伝播することを確認します。
+23ケースが SaveManager を確認します。各ケースは専用の一時ディレクトリで動作します。
+
+- **キー**：ファイルがない状態や空のファイルからの起動、変更時のキーの保持、複数キーからの削除。最後のキーの削除と `Clear` は、開き直した後も保持されています。
+- **書き込み**：`Flush` はその場で書き込み、保留中の変更がなければディスクに触れません。以前の形式の `Save.json` は、1バイトも変わらずに書き戻されます。
+- **障害**：破損した `Save.json`、途中で切れた `Save.json`、オブジェクトを含まない `Save.json` は上書きされずに保持され、強制終了で残った一時ファイルは読み込まれません。一時ファイルを書き込めない場合やロックが使用中の場合も、以前のセーブは変わりません。UTF-8 ではないテキストは、プログラムを終了させずにエラーを返します。
+- **スロット**：`Save.json` とは別のバージョン付きドキュメント、古いバージョンと新しいバージョン、破損したスロット、スロットごとのロック、受け付けない名前。最後のケースは、別のルートフォルダーを指定すると、すべてがそのフォルダー内に保存されることを確認します。
+
+2つのケースは Windows でのみコンパイルされます。ファイルが読み取り専用、または別のプログラムで開かれているために置き換えが失敗するケースと、`Save.json` が存在するのに読み込めないケースです。どちらでも以前のファイルは保持されます。
 
 このスイートだけをビルドして実行するには、`ae_save_manager_tests` ターゲットを使い、名前で絞り込みます。
 
@@ -70,9 +77,9 @@ cmake --build Build --target ae_save_manager_tests --parallel
 ctest --test-dir Build -R '^core[.]save_manager$' --output-on-failure --no-tests=error
 ```
 
-`core.save_manager` はウィンドウを開かずに7ケースを確認します。各ケースは専用の一時ディレクトリで動作するため、実際の `Content/Save.json` には触れません。
+`core.save_manager` はウィンドウを開かずにこれらのケースを確認し、実際の `Content/Save.json` には触れません。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/c72ae6fef8a324b4cfd5e73e2e4928d2201a81b3/Tests/Core/SaveManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/c72ae6fef8a324b4cfd5e73e2e4928d2201a81b3/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Tests/Core/SaveManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Tests/CMakeLists.txt)
 
 <span id="configuración-del-motor" aria-hidden="true"></span>
 
@@ -90,3 +97,29 @@ ctest --test-dir Build -R '^core[.]engine_config[.]' --output-on-failure --no-te
 `core.engine_config.valid` と `core.engine_config.minimal` の各ケースはウィンドウを開かず、`Tests/Fixtures/Config` のそれぞれのフィクスチャから実行されます。
 
 [テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/d20cf006b765bbc7c9f09c2726d99e5f34746610/Tests/Core/EngineConfigTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/d20cf006b765bbc7c9f09c2726d99e5f34746610/Tests/CMakeLists.txt)
+
+<span id="caché-de-recursos" aria-hidden="true"></span>
+
+### リソースキャッシュ
+
+4ケースが、一時ディレクトリに用意したファイルで ResourceManager を確認します。
+
+- 存在しないテクスチャや破損したテクスチャは毎回 `nullptr` を返し、ファイルを修復するとすぐに読み込まれます。
+- 同じ名前には、数十枚のテクスチャを追加した後でも常に同じポインターが返され、キャッシュ済みのテクスチャはディスクを読み直しません。
+- フォントも同じ契約に従い、キャッシュに入った後もグリフを生成し続けます。
+- 以前から失敗した読み込みを再試行できたサウンドは、回帰テストとして確認され続けます。
+
+このスイートだけをビルドして実行するには、`ae_resource_manager_tests` ターゲットを使い、名前で絞り込みます。
+
+```sh
+cmake --build Build --target ae_resource_manager_tests --parallel
+ctest --test-dir Build -R '^core[.]resource_manager$' --output-on-failure --no-tests=error
+```
+
+ほかのスイートと異なり、`core.resource_manager` は OpenGL でテクスチャとグリフを作成します。そのため、`headless` ではなく `integration` と `graphics` のラベルが付いています。グラフィックスを必要としないテストだけを実行するには、ラベルで絞り込みます。
+
+```sh
+ctest --test-dir Build -L headless --output-on-failure --no-tests=error
+```
+
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/9bcd83affce131e10ef0d0a1b2de83ae7b182e70/Tests/Core/ResourceManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/9bcd83affce131e10ef0d0a1b2de83ae7b182e70/Tests/CMakeLists.txt)

@@ -226,7 +226,7 @@
   "El envío sigue en proceso. Espera un momento y comprueba el mismo envío.": "Der Versand läuft noch. Warte kurz und prüfe denselben Versand erneut.",
   "El envío todavía no está disponible. No se ha enviado tu mensaje.": "Der Versand ist noch nicht verfügbar. Deine Nachricht wurde nicht gesendet.",
   "El formulario configurado utiliza Cloudflare Turnstile para verificar los envíos. El servidor comprueba el origen y los campos, y mantiene registros técnicos temporales con un identificador de intento y una representación de la dirección IP mediante un hash. No guarda el contenido del mensaje en la base de datos de limitación de envíos.": "Das konfigurierte Formular verwendet Cloudflare Turnstile zur Prüfung der Einsendungen. Der Server prüft Herkunft und Felder und führt vorübergehende technische Protokolle mit einer Versuchskennung und einem Hash der IP-Adresse. Der Nachrichteninhalt wird nicht in der Datenbank zur Versandbegrenzung gespeichert.",
-  "El guardado no se borra al llamar Clear": "Clear löscht den Spielstand nicht",
+  "El juego no guarda los cambios": "Das Spiel speichert Änderungen nicht",
   "El idioma se indica en la dirección de cada página. No se guarda como un identificador personal.": "Die Sprache steht in der Adresse jeder Seite. Sie wird nicht als persönliche Kennung gespeichert.",
   "El juego se pausa al cambiar de ventana": "Das Spiel pausiert beim Fensterwechsel",
   "El límite de cuadros permite acotar el trabajo del bucle de renderizado.": "Die Bildratenbegrenzung begrenzt die Arbeit der Rendering-Schleife.",
@@ -830,6 +830,7 @@
   "Held(), Busy() y Error() distinguen un bloqueo ocupado de un error de E/S.": "Held(), Busy() und Error() unterscheiden eine belegte Sperre von einem E/A-Fehler.",
   "C++20 · Win32 · POSIX": "C++20 · Win32 · POSIX",
   "41 actualizaciones": "41 Aktualisierungen",
+  "Caché de recursos": "Ressourcen-Cache",
   "9bcd83a": "9bcd83a",
   "e51fb60": "e51fb60",
   "0cd7286": "0cd7286"

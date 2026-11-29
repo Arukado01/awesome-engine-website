@@ -226,7 +226,7 @@
   "El envío sigue en proceso. Espera un momento y comprueba el mismo envío.": "发送仍在处理中。请稍候，再检查同一次提交。",
   "El envío todavía no está disponible. No se ha enviado tu mensaje.": "发送功能暂不可用。你的留言尚未发送。",
   "El formulario configurado utiliza Cloudflare Turnstile para verificar los envíos. El servidor comprueba el origen y los campos, y mantiene registros técnicos temporales con un identificador de intento y una representación de la dirección IP mediante un hash. No guarda el contenido del mensaje en la base de datos de limitación de envíos.": "配置的表单使用 Cloudflare Turnstile 验证提交。服务器检查来源和字段，并保留包含尝试标识符及 IP 地址哈希表示的临时技术记录。限流数据库不保存留言内容。",
-  "El guardado no se borra al llamar Clear": "调用 Clear 后存档未删除",
+  "El juego no guarda los cambios": "游戏没有保存更改",
   "El idioma se indica en la dirección de cada página. No se guarda como un identificador personal.": "语言包含在各页面的地址中，不会作为个人标识符保存。",
   "El juego se pausa al cambiar de ventana": "切换窗口时游戏暂停",
   "El límite de cuadros permite acotar el trabajo del bucle de renderizado.": "帧率上限可以限制渲染循环的工作量。",
@@ -830,6 +830,7 @@
   "Held(), Busy() y Error() distinguen un bloqueo ocupado de un error de E/S.": "Held()、Busy() 和 Error() 可区分锁被占用与 I/O 错误。",
   "C++20 · Win32 · POSIX": "C++20 · Win32 · POSIX",
   "41 actualizaciones": "41 条更新",
+  "Caché de recursos": "资源缓存",
   "9bcd83a": "9bcd83a",
   "e51fb60": "e51fb60",
   "0cd7286": "0cd7286"
