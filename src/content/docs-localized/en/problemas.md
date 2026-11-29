@@ -33,7 +33,7 @@ Run from the root, next to `Content`:
 .\Build\AwesomeEngine.exe
 ```
 
-Do not switch to the `Build` directory first. Configuration, shaders, textures, fonts, and sounds use relative paths. Also check that names exactly match the files in your copy.
+Do not switch to the `Build` directory first. Configuration, shaders, textures, fonts, and sounds use relative paths. Also check that names exactly match the files in your copy. A project created with `ae-project` is the other way round: run it from its `Build` folder, where CMake copies the engine’s base resources and the project’s `Content/`. See [Create your own project](/en/docs/instalacion/#crear-un-proyecto-propio).
 
 Without `Config.json`, or with invalid JSON, the engine still starts with default values and reports it in the log; for example, running it outside the root shows `Content/Config.json: cannot open the file; using default settings`. A key with another type or outside its range only loses its own value. Compare with the [reference file](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json) and preserve the expected types.
 

@@ -33,7 +33,7 @@ CMake 使用 FetchContent 下载依赖项。连接、代理或 Git 错误可能�
 .\Build\AwesomeEngine.exe
 ```
 
-不要先切换到 `Build` 目录。配置、着色器、纹理、字体和音效都使用相对路径。还要确认名称与当前副本中的文件完全一致。
+不要先切换到 `Build` 目录。配置、着色器、纹理、字体和音效都使用相对路径。还要确认名称与当前副本中的文件完全一致。用 `ae-project` 创建的项目则相反：请在其 `Build` 文件夹中运行，CMake 会把引擎的基础资源和项目的 `Content/` 复制到那里。请参阅[创建自己的项目](/zh/docs/instalacion/#crear-un-proyecto-propio)。
 
 缺少 `Config.json` 或 JSON 无效时，引擎仍会以默认值启动，并在日志中说明；例如在根目录之外运行时会出现 `Content/Config.json: cannot open the file; using default settings`。类型不同或超出范围的键只会失去自身的值。请对照[参考文件](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json)，并保持预期的数据类型。
 

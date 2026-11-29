@@ -52,7 +52,7 @@ public:
 
 ## ゲームの登録
 
-`SceneFactory::Scenes` は、名前と `unique_ptr<Scene>` を対応付ける `unordered_map` です。9本のゲームとメニューシーンを登録します。
+`SceneFactory::Scenes` は、名前と `unique_ptr<Scene>` を対応付ける `unordered_map` です。9本のゲームとメニューシーンを登録し、最後に `Games/Projects/*.json` に記述されたプロジェクトのシーンを登録します。
 
 ```cpp
 scenes.emplace("Bounce", std::make_unique<Bounce::Game>(context));
@@ -65,9 +65,10 @@ scenes.emplace("Tetris", std::make_unique<Tetris::Game>(context));
 scenes.emplace("Pong", std::make_unique<Pong::Game>(context));
 scenes.emplace("Breakout", std::make_unique<Breakout::Game>(context));
 scenes.emplace("Menu", std::make_unique<Menu::Game>(context));
+GeneratedProjects::RegisterScenes(scenes, context);
 ```
 
-`Engine` は `Menu` から起動し、`Content/Config.json` の `games` から項目を読み込みます。登録済みの Bounce も追加できます。
+`Engine` は `Menu` から起動し、`Content/Config.json` の `games` から項目を読み込みます。登録済みの Bounce も追加できます。それらの項目の後ろに、生成された各プロジェクトのボタンが追加されます。ただし、`--hidden` で作成したものは除きます。
 
 <span id="transición-diferida" aria-hidden="true"></span>
 
@@ -101,7 +102,7 @@ ChangeScene(名前)
 
 [Bounce](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Games/Source/Bounce.cpp) は、ゲームクラスがコンテキストを受け取り、パドルと統計値を準備し、効果音と音楽を要求して、シーンのコールバックを利用する方法を示しています。
 
-自分のコピーにシーンを追加するには、既存の分離方法に従います。宣言は `Games/Include`、実装は `Games/Source`、明示的な登録は `SceneFactory.cpp` に置きます。CMake は `GLOB_RECURSE CONFIGURE_DEPENDS` でこれらのフォルダーの `.cpp` を検出します。実行時に読み込むシーンプラグインはありません。
+自分のコピーにシーンを追加するには、既存の分離方法に従います。宣言は `Games/Include`、実装は `Games/Source`、明示的な登録は `SceneFactory.cpp` に置きます。ルートの `CMakeLists.txt` はこれらの `.cpp` を1つずつ列挙しているため、追加したファイルもリストに加えます。エンジンに手を加えたくない場合は、`ae-project` で[独自のプロジェクトを作成](/ja/docs/instalacion/#crear-un-proyecto-propio)できます。そのシーンは、ビルドのたびに記述子から登録されます。実行時に読み込むシーンプラグインはありません。
 
 <span id="limitación-del-acceso-al-menú" aria-hidden="true"></span>
 
@@ -118,6 +119,7 @@ ChangeScene(名前)
 ## 参照ソース
 
 - [Scene の契約](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Scene/Scene.h)。
-- [SceneFactory の登録](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp)。
+- [SceneFactory の登録](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Source/Scene/SceneFactory.cpp)。
+- [生成されたプロジェクトのレジストリ](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Include/Scene/ProjectRegistry.h)。
 - [SceneManager の要求](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/SceneManager.cpp)。
 - [Engine の遷移処理](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp)。

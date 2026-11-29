@@ -50,7 +50,7 @@ O construtor e `Start` não são equivalentes. As instâncias permanecem no regi
 
 ## Registro de jogos
 
-`SceneFactory::Scenes` é um `unordered_map` que associa nomes a `unique_ptr<Scene>`. A fábrica registra nove jogos e a cena do menu.
+`SceneFactory::Scenes` é um `unordered_map` que associa nomes a `unique_ptr<Scene>`. A fábrica registra nove jogos, a cena do menu e, por último, as cenas dos projetos descritos em `Games/Projects/*.json`.
 
 ```cpp
 scenes.emplace("Bounce", std::make_unique<Bounce::Game>(context));
@@ -63,9 +63,10 @@ scenes.emplace("Tetris", std::make_unique<Tetris::Game>(context));
 scenes.emplace("Pong", std::make_unique<Pong::Game>(context));
 scenes.emplace("Breakout", std::make_unique<Breakout::Game>(context));
 scenes.emplace("Menu", std::make_unique<Menu::Game>(context));
+GeneratedProjects::RegisterScenes(scenes, context);
 ```
 
-O `Engine` inicia em `Menu`. O menu lê `games` de `Content/Config.json`. Bounce está registrado e pode ser adicionado à lista.
+O `Engine` inicia em `Menu`. O menu lê `games` de `Content/Config.json`. Bounce está registrado e pode ser adicionado à lista. Depois dessas entradas, o menu acrescenta um botão para cada projeto gerado, exceto os criados com `--hidden`.
 
 <span id="transición-diferida" aria-hidden="true"></span>
 
@@ -99,7 +100,7 @@ Sincronização da pausa
 
 [Bounce](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Games/Source/Bounce.cpp) mostra como uma classe de jogo recebe o contexto, prepara sua raquete e estatísticas, solicita som e música e usa os callbacks da cena.
 
-Para adicionar uma cena à sua própria cópia, siga a separação existente: declaração em `Games/Include`, implementação em `Games/Source` e registro explícito em `SceneFactory.cpp`. O CMake descobre os arquivos `.cpp` dessas pastas com `GLOB_RECURSE CONFIGURE_DEPENDS`; não existe plugin de cenas carregado em tempo de execução.
+Para adicionar uma cena à sua própria cópia, siga a separação existente: declaração em `Games/Include`, implementação em `Games/Source` e registro explícito em `SceneFactory.cpp`. O `CMakeLists.txt` da raiz lista esses arquivos `.cpp` um a um, então adicione o seu à lista. Se preferir não mexer no motor, [crie um projeto próprio](/pt/docs/instalacion/#crear-un-proyecto-propio) com o `ae-project`: a cena dele é registrada a partir do descritor a cada build. Não existe plugin de cenas carregado em tempo de execução.
 
 <span id="limitación-del-acceso-al-menú" aria-hidden="true"></span>
 
@@ -116,6 +117,7 @@ Durante a partida, volte ao menu com **Menu** no painel de pausa, **M** ou **Sel
 ## Fontes
 
 - [Contrato Scene](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Scene/Scene.h).
-- [Registro SceneFactory](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp).
+- [Registro SceneFactory](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Source/Scene/SceneFactory.cpp).
+- [Registro de projetos gerados](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Include/Scene/ProjectRegistry.h).
 - [Solicitações do SceneManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/SceneManager.cpp).
 - [Transições no Engine](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp).

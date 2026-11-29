@@ -68,6 +68,8 @@ Keep the keys and types shown in the example. A missing file or invalid JSON doe
 
 The `games` list defines which games the menu shows and in what order. `name` must match the `SceneFactory` key. `title` is the label and `controls` is the help text. Keep at least one entry and restart the engine after editing the file. An entry whose `name`, `title` or `controls` is not text is left out of the menu; if `name` does not match any registered scene, its button appears but does nothing. The log reports both cases at startup.
 
+After those entries, the menu adds a button for each project generated with `ae-project`, even if `Config.json` is missing or invalid; those created with `--hidden` are registered by name only. A generated project’s `Config.json` leaves `games` empty, because its button comes from the descriptor. See [Create your own project](/en/docs/instalacion/#crear-un-proyecto-propio).
+
 Game rules live in `Games/Include/Config` and require a rebuild when changed. `Engine` starts the `Menu` scene.
 
 <span id="preferencias-del-sitio-y-del-motor" aria-hidden="true"></span>
@@ -81,6 +83,6 @@ This site's light, dark, or system selector changes only its web interface. The 
 ## Sources
 
 - [Original Config.json values](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json).
-- [EngineConfig loading](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp).
+- [EngineConfig loading](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Source/Core/EngineConfig.cpp).
 - [Scene registration at startup](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
 - [Delta time calculation](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp).

@@ -839,6 +839,7 @@
   "Generador de proyectos": "项目生成器",
   "Publicación de proyectos": "项目发布",
   "Órdenes de ae-project": "ae-project 命令",
+  "Crear un proyecto propio": "创建自己的项目",
   "Proyectos propios con ae-project": "用 ae-project 创建自己的项目",
   "El motor pasa a compilarse como biblioteca y el nuevo generador ae-project crea proyectos propios a partir de un perfil: publica la escena y un descriptor en Games/Projects, y CMake compila el proyecto contra el motor con su botón en el menú.": "引擎改为以库的形式编译，新的生成器 ae-project 可根据配置文件创建自己的项目：它把场景和描述符发布到 Games/Projects，CMake 再结合引擎编译项目，并在菜单中加入其按钮。",
   "Órdenes list, describe, plan, create, add-part, validate y registry. create publica bajo un bloqueo con diario, recupera un intento interrumpido y nunca sobrescribe un archivo editado.": "提供 list、describe、plan、create、add-part、validate 和 registry 命令。create 在锁和发布记录的保护下发布，能恢复被中断的尝试，且绝不覆盖已编辑的文件。",

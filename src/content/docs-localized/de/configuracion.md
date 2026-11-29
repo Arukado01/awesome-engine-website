@@ -68,6 +68,8 @@ Behalte die Schlüssel und Typen des Beispiels bei. Eine fehlende Datei oder ung
 
 Die Liste `games` bestimmt die Spiele im Menü und ihre Reihenfolge. `name` muss dem Schlüssel in `SceneFactory` entsprechen. `title` ist die Beschriftung und `controls` der Hilfetext. Lass mindestens einen Eintrag in der Liste und starte die Engine nach Änderungen neu. Ein Eintrag, dessen `name`, `title` oder `controls` kein Text ist, wird im Menü ausgelassen; entspricht `name` keiner registrierten Szene, erscheint die Schaltfläche, bewirkt aber nichts. Das Protokoll meldet beide Fälle beim Start.
 
+Nach diesen Einträgen fügt das Menü für jedes mit `ae-project` generierte Projekt eine Schaltfläche hinzu, auch wenn `Config.json` fehlt oder ungültig ist; mit `--hidden` erstellte Projekte werden nur über ihren Namen registriert. Die `Config.json` eines generierten Projekts lässt `games` leer, weil seine Schaltfläche aus dem Deskriptor stammt. Siehe [Ein eigenes Projekt erstellen](/de/docs/instalacion/#crear-un-proyecto-propio).
+
 Die Regeln liegen in `Games/Include/Config`. Änderungen erfordern eine Neukompilierung. `Engine` startet die Szene `Menu`.
 
 <span id="preferencias-del-sitio-y-del-motor" aria-hidden="true"></span>
@@ -81,6 +83,6 @@ Die Auswahl zwischen hellem, dunklem und System-Design auf dieser Website verän
 ## Quellen
 
 - [Originalwerte von Config.json](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json).
-- [Einlesen von EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp).
+- [Einlesen von EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Source/Core/EngineConfig.cpp).
 - [Registrierung der Szenen beim Start](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
 - [Berechnung der Delta-Zeit](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp).

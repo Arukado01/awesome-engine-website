@@ -47,7 +47,7 @@ cmake -S . -B Build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build Build --parallel
 ```
 
-CMake 将 `Engine/Source` 和 `Games/Source` 中的 `.cpp` 文件构建为名为 `AwesomeEngine` 的单一可执行文件。依赖项通过 `FetchContent` 获取：
+自提交 `5a74e22` 起，CMake 将 `Engine/Source` 编译为静态库，并与 `Games/Source` 中的九个游戏链接成可执行文件 `AwesomeEngine`。同一次构建还会生成项目生成器 `ae-project`。依赖项通过 `FetchContent` 获取：
 
 - SFML 3.1.0。
 - nlohmann/json 3.12.0。
@@ -84,6 +84,37 @@ cmake --build BuildRelease --parallel
 
 工作目录很重要。配置、着色器、字体及其他资源通过 `Content/Config.json` 等相对路径加载。从 `Build` 目录启动可能导致引擎找不到资源。
 
+<span id="crear-un-proyecto-propio" aria-hidden="true"></span>
+
+## 创建自己的项目
+
+`ae-project` 自提交 `5a74e22` 起提供，它根据目录中的配置文件，在引擎之外的独立文件夹中创建项目。目前唯一可用的配置文件是 `minimal@1`：一个可操作的 2D 场景，可从菜单进入、暂停、重新开始并返回菜单。在引擎根目录中，`list` 显示目录，`plan` 在不写入任何内容的情况下列出将要发布的文件，`create` 则发布这些文件：
+
+```sh
+./Build/ae-project list
+./Build/ae-project plan --id IslaDemo --profile minimal@1 --root ../IslaDemo
+./Build/ae-project create --id IslaDemo --profile minimal@1 --root ../IslaDemo
+```
+
+`create` 会发布 `CMakeLists.txt`、`Content/Config.json` 以及 `Games/Include` 和 `Games/Source` 中的场景文件，最后写入描述符 `Games/Projects/IslaDemo.json`，它标志着项目已完整。使用相同选项重复执行该命令不会改变任何内容，`create` 也绝不会覆盖你编辑过的文件。要修改项目，请编辑描述符，而不是重复执行 `create`。`add-part` 为项目添加一对 `.h`/`.cpp` 文件，`validate --all` 检查其描述符和文件。
+
+基于你的引擎副本编译项目，并在其 `Build` 文件夹中运行。CMake 会把引擎 `Content/` 中的基础资源和项目的 `Content/` 复制到那里：
+
+```sh
+cd ../IslaDemo
+cmake -S . -B Build -G Ninja -DCMAKE_BUILD_TYPE=Debug "-DAE_ENGINE_DIR=../AwesomeEngine"
+cmake --build Build --parallel
+```
+
+```powershell
+cd Build
+.\IslaDemo.exe
+```
+
+引擎菜单会显示该项目的按钮。在 PowerShell 中，请保留 `-DAE_ENGINE_DIR` 两侧的引号：没有引号时，该变量传给 CMake 时为空。若要在没有本地副本的情况下进行可复现的构建，请通过 `-DAE_ENGINE_GIT_REPOSITORY` 传入引擎的 URL，并通过 `-DAE_ENGINE_GIT_TAG` 传入固定的标签或提交；`main`、`master`、`develop` 和 `HEAD` 会随时间变化，因此会被拒绝。
+
+`ae-project` 的退出码：成功为 0，输入无效为 1，发生冲突为 2（不会改动你的文件），文件系统错误为 3。
+
 <span id="trabajo-con-vs-code" aria-hidden="true"></span>
 
 ## 使用 VS Code
@@ -102,6 +133,9 @@ cmake --build BuildRelease --parallel
 
 ## 源码参考
 
-- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt)。
+- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/CMakeLists.txt)。
 - [构建任务](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/.vscode/tasks.json)。
 - [调试与工作目录](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/.vscode/launch.json)。
+- [ae-project 命令](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tools/ProjectGenerator/Source/Cli.cpp)。
+- [`ae_add_project` 函数](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/cmake/AwesomeEngineProject.cmake)。
+- [项目的 CMake 模板](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tools/ProjectGenerator/Templates/scene-basic@1/CMakeLists.txt.in)。

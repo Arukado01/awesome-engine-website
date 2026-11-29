@@ -120,6 +120,8 @@ Le projet utilise RAII et les conteneurs standard. Il n’existe ni gestionnaire
 | `Games/Include` | Classes de jeu, types et constantes de configuration. |
 | `Games/Source` | Logique et rendu des jeux. |
 | `Content` | Ressources graphiques et sonores, polices, shaders, thème et JSON. |
+| `Tools/ProjectGenerator` | Générateur `ae-project` : catalogue de profils et de modules, modèles et code de l’outil. |
+| `cmake` | `AwesomeEngineProject.cmake`, avec la fonction `ae_add_project`, qui compile un projet avec le moteur. |
 
 <span id="fuentes" aria-hidden="true"></span>
 

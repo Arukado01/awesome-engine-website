@@ -120,6 +120,8 @@ Bloom → Monitor
 | `Games/Include` | ゲームクラス、型、設定定数。 |
 | `Games/Source` | ゲームのロジックと描画。 |
 | `Content` | 画像、音声、フォント、シェーダー、テーマ、JSON。 |
+| `Tools/ProjectGenerator` | ジェネレーター `ae-project`。プロファイルとモジュールのカタログ、テンプレート、ツールのコード。 |
+| `cmake` | `AwesomeEngineProject.cmake`。プロジェクトをエンジンに対してビルドする関数 `ae_add_project` を含みます。 |
 
 <span id="fuentes" aria-hidden="true"></span>
 

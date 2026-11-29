@@ -52,7 +52,7 @@ The constructor and `Start` are not equivalent. Instances remain in the registry
 
 ## Game registration
 
-`SceneFactory::Scenes` is an `unordered_map` that associates names with `unique_ptr<Scene>`. The factory registers nine games and the menu scene.
+`SceneFactory::Scenes` is an `unordered_map` that associates names with `unique_ptr<Scene>`. The factory registers nine games and the menu scene, followed by the scenes of the projects described in `Games/Projects/*.json`.
 
 ```cpp
 scenes.emplace("Bounce", std::make_unique<Bounce::Game>(context));
@@ -65,9 +65,10 @@ scenes.emplace("Tetris", std::make_unique<Tetris::Game>(context));
 scenes.emplace("Pong", std::make_unique<Pong::Game>(context));
 scenes.emplace("Breakout", std::make_unique<Breakout::Game>(context));
 scenes.emplace("Menu", std::make_unique<Menu::Game>(context));
+GeneratedProjects::RegisterScenes(scenes, context);
 ```
 
-`Engine` starts in `Menu`. The menu reads `games` from `Content/Config.json`. Bounce is registered and can be added to the list.
+`Engine` starts in `Menu`. The menu reads `games` from `Content/Config.json`. Bounce is registered and can be added to the list. After those entries, the menu adds a button for each generated project, except those created with `--hidden`.
 
 <span id="transición-diferida" aria-hidden="true"></span>
 
@@ -101,7 +102,7 @@ Synchronize pause state
 
 [Bounce](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Games/Source/Bounce.cpp) shows how a game class receives the context, prepares its paddle and statistics, requests sound and music, and uses scene callbacks.
 
-To add a scene in your own copy, follow the existing separation: declaration in `Games/Include`, implementation in `Games/Source`, and explicit registration in `SceneFactory.cpp`. CMake discovers `.cpp` files in these folders with `GLOB_RECURSE CONFIGURE_DEPENDS`; there is no scene plugin loaded at runtime.
+To add a scene in your own copy, follow the existing separation: declaration in `Games/Include`, implementation in `Games/Source`, and explicit registration in `SceneFactory.cpp`. The root `CMakeLists.txt` lists those `.cpp` files one by one, so add yours to the list. If you would rather not touch the engine, [create your own project](/en/docs/instalacion/#crear-un-proyecto-propio) with `ae-project`: its scene is registered from the descriptor on every build. There is no scene plugin loaded at runtime.
 
 <span id="limitación-del-acceso-al-menú" aria-hidden="true"></span>
 
@@ -118,6 +119,7 @@ While playing, return to the menu with **Menu** on the pause panel, **M**, or co
 ## Sources
 
 - [Scene contract](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Scene/Scene.h).
-- [SceneFactory registry](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp).
+- [SceneFactory registry](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Source/Scene/SceneFactory.cpp).
+- [Generated project registry](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Include/Scene/ProjectRegistry.h).
 - [SceneManager requests](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/SceneManager.cpp).
 - [Engine transitions](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp).

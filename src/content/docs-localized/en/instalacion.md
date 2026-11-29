@@ -47,7 +47,7 @@ cmake -S . -B Build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build Build --parallel
 ```
 
-CMake collects the `.cpp` files from `Engine/Source` and `Games/Source` into a single executable named `AwesomeEngine`. Dependencies are fetched through `FetchContent`:
+Since commit `5a74e22`, CMake builds `Engine/Source` as a static library and links it with the nine games in `Games/Source` into the `AwesomeEngine` executable. The same build produces `ae-project`, the project generator. Dependencies are fetched through `FetchContent`:
 
 - SFML 3.1.0.
 - nlohmann/json 3.12.0.
@@ -84,6 +84,37 @@ The engine starts in the main menu. Left-click or press the controller’s South
 
 The working directory matters. Configuration, shaders, the font, and other resources are loaded through relative paths such as `Content/Config.json`. Running from `Build` may prevent the engine from finding them.
 
+<span id="crear-un-proyecto-propio" aria-hidden="true"></span>
+
+## Create your own project
+
+`ae-project` exists since commit `5a74e22` and creates a project in its own folder, outside the engine, from a catalog profile. For now, the only available profile is `minimal@1`: a navigable 2D scene that opens from the menu, pauses, restarts, and returns to the menu. From the engine root, `list` shows the catalog, `plan` shows the files it would publish without writing anything, and `create` publishes them:
+
+```sh
+./Build/ae-project list
+./Build/ae-project plan --id IslaDemo --profile minimal@1 --root ../IslaDemo
+./Build/ae-project create --id IslaDemo --profile minimal@1 --root ../IslaDemo
+```
+
+`create` publishes `CMakeLists.txt`, `Content/Config.json`, and the scene files in `Games/Include` and `Games/Source`; last comes the descriptor `Games/Projects/IslaDemo.json`, which marks the project as complete. Repeating the command with the same options changes nothing, and `create` never overwrites a file you have edited. To change the project, edit the descriptor instead of repeating `create`. `add-part` adds a `.h`/`.cpp` pair to the project, and `validate --all` checks its descriptors and files.
+
+Build the project against your engine copy and run it from its `Build` folder, where CMake copies the engine’s base resources from `Content/` and the project’s `Content/`:
+
+```sh
+cd ../IslaDemo
+cmake -S . -B Build -G Ninja -DCMAKE_BUILD_TYPE=Debug "-DAE_ENGINE_DIR=../AwesomeEngine"
+cmake --build Build --parallel
+```
+
+```powershell
+cd Build
+.\IslaDemo.exe
+```
+
+The engine menu shows the project’s button. In PowerShell, keep the quotes around `-DAE_ENGINE_DIR`: without them, the variable reaches CMake empty. For a reproducible build without a local copy, pass `-DAE_ENGINE_GIT_REPOSITORY` with the engine URL and `-DAE_ENGINE_GIT_TAG` with a fixed tag or commit; `main`, `master`, `develop`, and `HEAD` are rejected because they move.
+
+`ae-project` exits with 0 on success, 1 for invalid input, 2 for a conflict, leaving your files untouched, and 3 for a file system error.
+
 <span id="trabajo-con-vs-code" aria-hidden="true"></span>
 
 ## Work with VS Code
@@ -102,6 +133,9 @@ See [Troubleshooting](/en/docs/problemas/), which separates tool, dependency dow
 
 ## Sources
 
-- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt).
+- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/CMakeLists.txt).
 - [Build tasks](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/.vscode/tasks.json).
 - [Debugging and working directory](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/.vscode/launch.json).
+- [ae-project commands](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tools/ProjectGenerator/Source/Cli.cpp).
+- [The `ae_add_project` function](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/cmake/AwesomeEngineProject.cmake).
+- [Project CMake template](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tools/ProjectGenerator/Templates/scene-basic@1/CMakeLists.txt.in).

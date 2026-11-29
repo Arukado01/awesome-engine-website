@@ -33,7 +33,7 @@ CMake は FetchContent を使用して依存関係をダウンロードします
 .\Build\AwesomeEngine.exe
 ```
 
-先に `Build` ディレクトリへ移動しないでください。設定、シェーダー、テクスチャ、フォント、音声は相対パスを使います。名前がローカルのファイルと完全に一致するかも確認します。
+先に `Build` ディレクトリへ移動しないでください。設定、シェーダー、テクスチャ、フォント、音声は相対パスを使います。名前がローカルのファイルと完全に一致するかも確認します。`ae-project` で作成したプロジェクトでは逆に、その `Build` フォルダーから実行します。CMake はそこにエンジンの基本リソースとプロジェクトの `Content/` をコピーします。詳しくは[独自のプロジェクトを作成する](/ja/docs/instalacion/#crear-un-proyecto-propio)を参照してください。
 
 `Config.json` がない場合や JSON が不正な場合でも、エンジンは既定値で起動し、そのことをログに記録します。たとえばルート以外から実行すると `Content/Config.json: cannot open the file; using default settings` と表示されます。型が違うキーや範囲外のキーは、そのキーの値だけが失われます。[基準ファイル](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json)と比較し、想定される型を保ってください。
 

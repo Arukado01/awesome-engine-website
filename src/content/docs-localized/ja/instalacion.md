@@ -47,7 +47,7 @@ cmake -S . -B Build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build Build --parallel
 ```
 
-CMake は `Engine/Source` と `Games/Source` の `.cpp` ファイルをまとめ、`AwesomeEngine` という単一の実行ファイルを作ります。依存ライブラリは `FetchContent` で取得します。
+コミット `5a74e22` 以降、CMake は `Engine/Source` を静的ライブラリとしてビルドし、`Games/Source` の9本のゲームとリンクして実行ファイル `AwesomeEngine` を作ります。同じビルドで、プロジェクトジェネレーター `ae-project` も生成されます。依存ライブラリは `FetchContent` で取得します。
 
 - SFML 3.1.0。
 - nlohmann/json 3.12.0。
@@ -84,6 +84,37 @@ cmake --build BuildRelease --parallel
 
 作業ディレクトリは重要です。設定、シェーダー、フォントなどのリソースは `Content/Config.json` のような相対パスで読み込まれます。`Build` から起動すると、エンジンがそれらを見つけられないことがあります。
 
+<span id="crear-un-proyecto-propio" aria-hidden="true"></span>
+
+## 独自のプロジェクトを作成する
+
+`ae-project` はコミット `5a74e22` から使えるツールで、カタログのプロファイルをもとに、エンジンの外にある専用フォルダーへプロジェクトを作成します。現在利用できるプロファイルは `minimal@1` だけです。メニューから入り、一時停止やリスタートができ、メニューへ戻れる、操作可能な2Dシーンです。エンジンのルートで、`list` はカタログを表示し、`plan` は何も書き込まずに公開予定のファイルを示し、`create` がそれらを公開します。
+
+```sh
+./Build/ae-project list
+./Build/ae-project plan --id IslaDemo --profile minimal@1 --root ../IslaDemo
+./Build/ae-project create --id IslaDemo --profile minimal@1 --root ../IslaDemo
+```
+
+`create` は `CMakeLists.txt`、`Content/Config.json`、`Games/Include` と `Games/Source` のシーンのファイルを公開し、最後に記述子 `Games/Projects/IslaDemo.json` を書き込みます。この記述子がプロジェクトの完成を示します。同じオプションでコマンドを繰り返しても何も変わらず、`create` が編集済みのファイルを上書きすることはありません。プロジェクトを変更するときは、`create` を繰り返さずに記述子を編集します。`add-part` はプロジェクトに `.h`/`.cpp` のペアを追加し、`validate --all` は記述子とファイルを確認します。
+
+エンジンのコピーに対してプロジェクトをビルドし、その `Build` フォルダーから実行します。CMake はそこに、エンジンの `Content/` にある基本リソースとプロジェクトの `Content/` をコピーします。
+
+```sh
+cd ../IslaDemo
+cmake -S . -B Build -G Ninja -DCMAKE_BUILD_TYPE=Debug "-DAE_ENGINE_DIR=../AwesomeEngine"
+cmake --build Build --parallel
+```
+
+```powershell
+cd Build
+.\IslaDemo.exe
+```
+
+エンジンのメニューにプロジェクトのボタンが表示されます。PowerShell では `-DAE_ENGINE_DIR` を囲む引用符を残してください。引用符がないと、変数が空のまま CMake に渡ります。ローカルのコピーを使わずに再現可能なビルドを行うには、`-DAE_ENGINE_GIT_REPOSITORY` にエンジンの URL を、`-DAE_ENGINE_GIT_TAG` に固定のタグかコミットを指定します。`main`、`master`、`develop`、`HEAD` は変化するため拒否されます。
+
+`ae-project` の終了コードは、成功で0、無効な入力で1、競合で2（ファイルは変更されません）、ファイルシステムのエラーで3です。
+
 <span id="trabajo-con-vs-code" aria-hidden="true"></span>
 
 ## VS Code での作業
@@ -102,6 +133,9 @@ cmake --build BuildRelease --parallel
 
 ## 参照ソース
 
-- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt)。
+- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/CMakeLists.txt)。
 - [ビルドタスク](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/.vscode/tasks.json)。
 - [デバッグと作業ディレクトリ](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/.vscode/launch.json)。
+- [ae-project のコマンド](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tools/ProjectGenerator/Source/Cli.cpp)。
+- [`ae_add_project` 関数](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/cmake/AwesomeEngineProject.cmake)。
+- [プロジェクトの CMake テンプレート](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tools/ProjectGenerator/Templates/scene-basic@1/CMakeLists.txt.in)。

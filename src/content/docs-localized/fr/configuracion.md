@@ -68,6 +68,8 @@ Conservez les clés et les types de l’exemple. Un fichier absent ou un JSON in
 
 La liste `games` définit les jeux du menu et leur ordre. `name` doit correspondre à la clé de `SceneFactory`. `title` est le libellé et `controls` le texte d’aide. Conservez au moins une entrée et redémarrez le moteur après modification. Une entrée dont `name`, `title` ou `controls` n’est pas du texte est retirée du menu ; si `name` ne correspond à aucune scène enregistrée, son bouton apparaît mais ne fait rien. Le journal signale les deux cas au démarrage.
 
+Après ces entrées, le menu ajoute un bouton pour chaque projet généré avec `ae-project`, même si `Config.json` est absent ou invalide ; ceux créés avec `--hidden` sont enregistrés seulement par leur nom. Le `Config.json` d’un projet généré laisse `games` vide, car son bouton vient du descripteur. Consultez [Créer votre propre projet](/fr/docs/instalacion/#crear-un-proyecto-propio).
+
 Les règles de chaque jeu se trouvent dans `Games/Include/Config`. Toute modification exige une recompilation. `Engine` lance la scène `Menu`.
 
 <span id="preferencias-del-sitio-y-del-motor" aria-hidden="true"></span>
@@ -81,6 +83,6 @@ Le sélecteur clair, sombre ou système de ce site ne modifie que son interface 
 ## Sources
 
 - [Valeurs d’origine de Config.json](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json).
-- [Lecture d’EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp).
+- [Lecture d’EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Source/Core/EngineConfig.cpp).
 - [Enregistrement des scènes au démarrage](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
 - [Calcul du delta time](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp).
