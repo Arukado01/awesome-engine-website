@@ -250,17 +250,67 @@ ctest --test-dir Build -R '^graphics[.]axonometric2d$' --output-on-failure --no-
 
 [テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Graphics/Axonometric2DTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
 
+<span id="rejilla-del-menú" aria-hidden="true"></span>
+
+### メニューのグリッド
+
+5つのケースが、メニューのボタンを配置する `LayoutButtons` を確認します。ゲームがなければ列もゼロ除算もない空のグリッドを返し、1本なら 800 × 800 のウィンドウで (400, 432) を中心とする1列になります。8本なら2列4行で、5番目のボタン（デモのメニューでは Runner）が (213.3, 510.2) に来ます。9本なら5行目が加わり、最後のボタンは1列目に置かれます。1〜20本では、1280 × 720 のウィンドウでも、すべての値が有限で、ウィンドウに収まり、ヘッダーの下に位置します。各ボタンは、少なくとも `CARD_PADDING` の余白を保ってカードの内側に収まります。
+
+このスイートだけをビルドして実行するには、`ae_menu_layout_tests` ターゲットを使い、名前で絞り込みます。
+
+```sh
+cmake --build Build --target ae_menu_layout_tests --parallel
+ctest --test-dir Build -R '^core[.]menu_layout$' --output-on-failure --no-tests=error
+```
+
+`core.menu_layout` はウィンドウを開かずに5つのケースを確認します。
+
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/Core/MenuLayoutTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
+
+<span id="registro-de-proyectos" aria-hidden="true"></span>
+
+### プロジェクトのレジストリ
+
+2つのケースが、生成されたテーブルの代わりに代替実装を使い、エンジンと `ae-project` が生成するレジストリの橋渡しを確認します。同じ名前を2回登録すると、その名前を示すエラーで失敗し、登録済みのシーンは保たれます。`projectId` によるカタログの検索は完全一致で大文字と小文字を区別し、行がなければプロジェクトにカタログがないことを示します。
+
+このスイートだけをビルドして実行するには、`ae_project_registry_tests` ターゲットを使い、名前で絞り込みます。
+
+```sh
+cmake --build Build --target ae_project_registry_tests --parallel
+ctest --test-dir Build -R '^core[.]project_registry$' --output-on-failure --no-tests=error
+```
+
+`core.project_registry` はエンジンのライブラリをリンクし、ウィンドウを開かずに2つのケースを確認します。
+
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/Core/ProjectRegistryTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
+
+<span id="frontera-del-motor" aria-hidden="true"></span>
+
+### エンジンの境界
+
+CMake スクリプトが、エンジンに再びゲームが入っていないことを確認します。`Games/` にファイルが1つでもある場合、`Content/` にエンジンの基本部分（設定、フォント、テーマ、シェーダー、アイコン、背景、メニューの音楽、スクリーンショットの効果音、README の画像）以外のものがある場合、`Engine/` のソースが9本のゲームのいずれかのヘッダーをインクルードしている場合に失敗します。`Save.json`、スクリーンショット、スロットはユーザーのローカルファイルなので無視されます。
+
+ビルドするものはありません。チェックは `cmake -P` で実行されるため、名前で絞り込むだけで済みます。
+
+```sh
+ctest --test-dir Build -R '^engine[.]boundary' --output-on-failure --no-tests=error
+```
+
+`engine.boundary` はエンジンのツリーを確認します。`engine.boundary.detects_failure` は `Games/` にファイルを置いたフィクスチャで同じスクリプトを実行し、失敗することを確かめます。これにより、チェックが誤って成功することを防ぎます。
+
+[チェックのスクリプト](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/Boundary/CheckEngineBoundary.cmake) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
+
 <span id="generador-de-proyectos" aria-hidden="true"></span>
 
 ### プロジェクトジェネレーター
 
 7つのケース群が、プロジェクトを作らずに `ae-project` の各部品を確認します。
 
-- **ハッシュとテキスト:** FIPS 180-4 の公式ベクターによる SHA-256 と、ASCII リテラルとしてエスケープされ、コンパイル後に元のバイト列を再現するテキスト。
-- **カタログ:** 公開カタログは `minimal@1` を提供し、戦術系のプロファイルを計画中として示します。どのシーンも使っていなくても、壊れた項目は検出されます。
+- **ハッシュとテキスト:** FIPS 180-4 の公式ベクターによる SHA-256 と、ASCII リテラルとしてエスケープされ、コンパイル後に元のバイト列を再現するテキスト。CMake のターゲットとして使える名前（`demos` など）も判定します。
+- **カタログ:** 公開カタログは `minimal@1` を提供し、戦術系のプロファイルを計画中として示し、デモの名前はもう予約しません（カタログで従来のシーンを宣言することは引き続き可能です）。どのシーンも使っていなくても、壊れた項目は検出されます。
 - **解決:** 各機能は一度だけ、依存先の後に現れ、`--enable` の順序は結果を変えません。競合、存在しないモジュールや計画中のモジュール、計画中のプロファイル、未知のバージョンは拒否されます。
-- **記述子 v1:** 予約済みの ID、デバイス名、大文字小文字だけが異なる ID、ファイル名と一致しない ID は拒否されます。UTF-8 のテキスト、ペア、アセットのパスも検証され、有効な記述子は同じバイト列で書き直されます。
-- **生成されたレジストリ:** 公開シーンと非表示シーン、エスケープされたリテラル、安定したバイト列。
+- **記述子 v1:** 予約済みの ID、デバイス名、大文字小文字だけが異なる ID、ファイル名と一致しない ID は拒否されます。UTF-8 のテキスト、ペア、アセットのパス、`visible` と `title` の間に書かれる1〜999の整数 `menu.order` も検証され、有効な記述子は同じバイト列で書き直されます。
+- **生成されたレジストリ:** 公開シーンと非表示シーン、エスケープされたリテラル、安定したバイト列、`menu.order` の順に並び、残りは ID 順で非表示のものを含まないボタン。
 
 このスイートだけをビルドして実行するには、`ae_project_generator_tests` ターゲットを使い、名前で絞り込みます。
 
@@ -271,15 +321,16 @@ ctest --test-dir Build -R '^tools[.]project_generator$' --output-on-failure --no
 
 `tools.project_generator` はウィンドウを開かずにケースを確認し、リンクするのはツールの中核 `ae_project_core` だけで、エンジンはリンクしません。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/GeneratorTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/ProjectGenerator/GeneratorTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
 
 <span id="publicación-de-proyectos" aria-hidden="true"></span>
 
 ### プロジェクトの公開
 
-8つのケース群が、それぞれ専用の一時ディレクトリで実際のプロジェクトを公開します。
+9つのケース群が、それぞれ専用の一時ディレクトリで実際のプロジェクトを公開します。
 
 - **繰り返しと保持:** `create` を繰り返しても何も変わらず、作者の編集は保たれます。独自の `CMakeLists.txt` を持つルートでは、それが維持されます。
+- **名前と順序:** `--project` は新しいルートの CMake プロジェクトと実行ファイルに名前を付け、`--order` はボタンの位置を固定します。重複した位置は書き込み前に競合となり、手で編集した重複は `validate` と `registry` が検出します。CMake、エンジン、Windows が予約している名前は拒否されます。
 - **競合:** 同じ ID に別のプロファイルや別のオプションを指定した場合や、要求されたパスに無関係なファイルがある場合は、何も書き込まずに理由付きの競合を返します。
 - **中断:** どの手順の後に中断しても、再試行すれば完全なプロジェクトが1つだけ残ります。記述子より前に書きかけの CPP がビルドに入ることはなく、その間に作者が編集した内容は保持されます。
 - **同時実行:** 2人の作者が同じ ID を同時に作成すると、完全なプロジェクトか理由付きの競合のどちらかになります。`add-part` は同時に書き込む相手を検出し、中断されても回復します。
@@ -295,13 +346,13 @@ ctest --test-dir Build -R '^tools[.]project_publish$' --output-on-failure --no-t
 
 `tools.project_publish` はウィンドウを開かずにケースを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/PublishTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/ProjectGenerator/PublishTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
 
 <span id="órdenes-de-ae-project" aria-hidden="true"></span>
 
 ### ae-project のコマンド
 
-一連の流れとして、ビルドしたばかりの `ae-project` を別プロセスとして起動します。`list --all`、`describe`、何も書き込まない `plan`、4番目の手順の直後に強制終了され、ロックを保持しないまま記録を残す `create`、中断のない作成と同じバイト列で回復する再試行、続いて `add-part`、`validate --all`、`registry` を確認します。終了コードも確認し、競合ではファイルを変更せずに2を、エンジンと衝突する ID や計画中のプロファイルでは1を返します。
+一連の流れとして、ビルドしたばかりの `ae-project` を別プロセスとして起動します。`list --all`、`describe`、何も書き込まず `--order` と `--project` で決まる位置とプロジェクトを示す `plan`、4番目の手順の直後に強制終了され、ロックを保持しないまま記録を残す `create`、中断のない作成と同じバイト列で回復する再試行、続いて `add-part`、`validate --all`、`registry` を確認します。終了コードも確認し、競合ではファイルを変更せずに2を、エンジンと衝突する ID、計画中のプロファイル、数値でない `--order` では1を返します。
 
 このスイートだけをビルドして実行するには、`ae_project_cli_tests` ターゲットを使い、名前で絞り込みます。
 
@@ -316,4 +367,4 @@ ctest --test-dir Build -R '^tools[.]project_cli$' --output-on-failure --no-tests
 ctest --test-dir Build -R '^tools[.]' --output-on-failure --no-tests=error
 ```
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/CliTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/ProjectGenerator/CliTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)

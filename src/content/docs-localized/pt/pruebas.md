@@ -250,17 +250,67 @@ ctest --test-dir Build -R '^graphics[.]axonometric2d$' --output-on-failure --no-
 
 [Código dos testes](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Graphics/Axonometric2DTests.cpp) · [Registro no CTest](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
 
+<span id="rejilla-del-menú" aria-hidden="true"></span>
+
+### Grade do menu
+
+Cinco casos verificam `LayoutButtons`, que distribui os botões do menu: sem jogos devolve uma grade vazia, sem colunas nem divisões por zero; um jogo ocupa uma única coluna centralizada, em (400, 432) na janela de 800 × 800; oito jogos formam duas colunas e quatro linhas, com o quinto botão —Runner no menu das demos— em (213.3, 510.2); nove acrescentam uma quinta linha com o último botão na primeira coluna; e de 1 a 20 jogos, também com uma janela de 1280 × 720, tudo é finito, cabe na janela e fica abaixo do cabeçalho. Cada botão fica dentro do cartão com pelo menos `CARD_PADDING` de margem.
+
+Para compilar e executar apenas esta suíte, use o alvo `ae_menu_layout_tests` e filtre pelo nome.
+
+```sh
+cmake --build Build --target ae_menu_layout_tests --parallel
+ctest --test-dir Build -R '^core[.]menu_layout$' --output-on-failure --no-tests=error
+```
+
+`core.menu_layout` verifica os cinco casos sem abrir uma janela.
+
+[Código dos testes](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/Core/MenuLayoutTests.cpp) · [Registro no CTest](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
+
+<span id="registro-de-proyectos" aria-hidden="true"></span>
+
+### Registro de projetos
+
+Dois casos verificam a ponte entre o motor e o registro que o `ae-project` gera, com um dublê no lugar da tabela gerada: registrar duas vezes o mesmo nome falha com um erro que o nomeia e conserva a cena já registrada; e a busca de catálogo por `projectId` é exata, diferencia maiúsculas e, sem linha, indica que o projeto não tem catálogo.
+
+Para compilar e executar apenas esta suíte, use o alvo `ae_project_registry_tests` e filtre pelo nome.
+
+```sh
+cmake --build Build --target ae_project_registry_tests --parallel
+ctest --test-dir Build -R '^core[.]project_registry$' --output-on-failure --no-tests=error
+```
+
+`core.project_registry` vincula a biblioteca do motor e verifica os dois casos sem abrir uma janela.
+
+[Código dos testes](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/Core/ProjectRegistryTests.cpp) · [Registro no CTest](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
+
+<span id="frontera-del-motor" aria-hidden="true"></span>
+
+### Fronteira do motor
+
+Um script do CMake verifica que o motor não volta a conter jogos: falha se houver qualquer arquivo em `Games/`, se `Content/` guardar algo fora da base do motor —configuração, fonte, tema, shaders, ícone, fundo, música do menu, som de captura e imagens do README— ou se uma fonte de `Engine/` incluir o cabeçalho de um dos nove jogos. `Save.json`, as capturas e os slots são ignorados porque são arquivos locais do usuário.
+
+Não há nada para compilar: a verificação é executada com `cmake -P`, então basta filtrar pelo nome.
+
+```sh
+ctest --test-dir Build -R '^engine[.]boundary' --output-on-failure --no-tests=error
+```
+
+`engine.boundary` revisa a árvore do motor. `engine.boundary.detects_failure` executa o mesmo script sobre um fixture com um arquivo em `Games/` e verifica que ele falha, para que a verificação não possa dar um falso verde.
+
+[Script da verificação](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/Boundary/CheckEngineBoundary.cmake) · [Registro no CTest](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
+
 <span id="generador-de-proyectos" aria-hidden="true"></span>
 
 ### Gerador de projetos
 
 Sete grupos de casos verificam as peças do `ae-project` sem criar projetos:
 
-- **Hashes e textos:** SHA-256 com os vetores oficiais do FIPS 180-4, e textos escapados como literais ASCII que, depois de compilados, reproduzem os bytes originais.
-- **Catálogo:** o publicado oferece `minimal@1` e marca os perfis táticos como planejados, e uma ficha quebrada é detectada mesmo que nenhuma cena a use.
+- **Hashes e textos:** SHA-256 com os vetores oficiais do FIPS 180-4, e textos escapados como literais ASCII que, depois de compilados, reproduzem os bytes originais. Também se reconhecem os nomes que servem de target do CMake, como `demos`.
+- **Catálogo:** o publicado oferece `minimal@1`, marca os perfis táticos como planejados e já não reserva os nomes das demos, embora um catálogo ainda possa declarar cenas herdadas; uma ficha quebrada é detectada mesmo que nenhuma cena a use.
 - **Resolução:** cada capacidade aparece uma só vez e depois das suas dependências, a ordem de `--enable` não muda o resultado, e são rejeitados conflitos, módulos ausentes ou planejados, perfis planejados e versões desconhecidas.
-- **Descritor v1:** são rejeitados IDs reservados, nomes de dispositivo, variações de maiúsculas e IDs que não coincidem com o seu arquivo; também são validados os textos UTF-8, os pares e os caminhos de assets, e um descritor válido é reescrito com os mesmos bytes.
-- **Registro gerado:** cenas públicas e ocultas, literais escapados e bytes estáveis.
+- **Descritor v1:** são rejeitados IDs reservados, nomes de dispositivo, variações de maiúsculas e IDs que não coincidem com o seu arquivo; também são validados os textos UTF-8, os pares, os caminhos de assets e `menu.order`, um inteiro de 1 a 999 escrito entre `visible` e `title`, e um descritor válido é reescrito com os mesmos bytes.
+- **Registro gerado:** cenas públicas e ocultas, literais escapados, bytes estáveis e botões na ordem de `menu.order`, com o restante depois por ID e sem os ocultos.
 
 Para compilar e executar apenas esta suíte, use o alvo `ae_project_generator_tests` e filtre pelo nome.
 
@@ -271,15 +321,16 @@ ctest --test-dir Build -R '^tools[.]project_generator$' --output-on-failure --no
 
 `tools.project_generator` verifica os casos sem abrir uma janela e só vincula o núcleo da ferramenta, `ae_project_core`; nunca o motor.
 
-[Código dos testes](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/GeneratorTests.cpp) · [Registro no CTest](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
+[Código dos testes](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/ProjectGenerator/GeneratorTests.cpp) · [Registro no CTest](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
 
 <span id="publicación-de-proyectos" aria-hidden="true"></span>
 
 ### Publicação de projetos
 
-Oito grupos de casos publicam projetos reais, cada um em seu próprio diretório temporário:
+Nove grupos de casos publicam projetos reais, cada um em seu próprio diretório temporário:
 
 - **Repetir e conservar:** repetir `create` não muda nada e respeita as edições do autor, e uma raiz com seu próprio `CMakeLists.txt` o mantém.
+- **Nome e ordem:** `--project` nomeia o projeto CMake e o executável de uma raiz nova, e `--order` fixa a posição do botão; uma posição repetida é um conflito antes de escrever, a editada à mão é detectada por `validate` e `registry`, e são rejeitados os nomes que o CMake, o motor ou o Windows reservam.
 - **Conflitos:** o mesmo ID com outro perfil ou outras opções, ou um arquivo alheio em um caminho reivindicado, retorna um conflito explicado sem escrever nada.
 - **Interrupções:** um corte após qualquer passo deixa, ao tentar de novo, um único projeto completo; antes do descritor nenhum CPP pela metade entra no build, e o que o autor editou nesse meio-tempo é conservado.
 - **Concorrência:** dois autores que criam o mesmo ID ao mesmo tempo obtêm um projeto completo ou um conflito explicado, e `add-part` detecta escritores concorrentes e se recupera se for interrompido.
@@ -295,13 +346,13 @@ ctest --test-dir Build -R '^tools[.]project_publish$' --output-on-failure --no-t
 
 `tools.project_publish` verifica os casos sem abrir uma janela.
 
-[Código dos testes](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/PublishTests.cpp) · [Registro no CTest](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
+[Código dos testes](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/ProjectGenerator/PublishTests.cpp) · [Registro no CTest](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
 
 <span id="órdenes-de-ae-project" aria-hidden="true"></span>
 
 ### Comandos do ae-project
 
-Um percurso completo inicia o `ae-project` recém-compilado como um processo à parte: `list --all`, `describe` e `plan`, que não escreve nada; um `create` interrompido de forma abrupta após o quarto passo, que deixa o diário sem reter o bloqueio; a nova tentativa, que o recupera com os mesmos bytes de uma criação sem cortes; e depois `add-part`, `validate --all` e `registry`. Também verifica os códigos de saída: 2 diante de um conflito, com os arquivos intactos, e 1 para um ID que colide com o motor ou um perfil planejado.
+Um percurso completo inicia o `ae-project` recém-compilado como um processo à parte: `list --all`, `describe` e `plan`, que não escreve nada e mostra a posição e o projeto definidos por `--order` e `--project`; um `create` interrompido de forma abrupta após o quarto passo, que deixa o diário sem reter o bloqueio; a nova tentativa, que o recupera com os mesmos bytes de uma criação sem cortes; e depois `add-part`, `validate --all` e `registry`. Também verifica os códigos de saída: 2 diante de um conflito, com os arquivos intactos, e 1 para um ID que colide com o motor, um perfil planejado ou um `--order` que não é um número.
 
 Para compilar e executar apenas esta suíte, use o alvo `ae_project_cli_tests` e filtre pelo nome.
 
@@ -316,4 +367,4 @@ ctest --test-dir Build -R '^tools[.]project_cli$' --output-on-failure --no-tests
 ctest --test-dir Build -R '^tools[.]' --output-on-failure --no-tests=error
 ```
 
-[Código dos testes](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/CliTests.cpp) · [Registro no CTest](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
+[Código dos testes](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/ProjectGenerator/CliTests.cpp) · [Registro no CTest](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
