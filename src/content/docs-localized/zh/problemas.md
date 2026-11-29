@@ -53,7 +53,7 @@ Windows 的常见配置可能允许这种差异，其他系统则可能拒绝。
 
 ## 菜单中看不到某款游戏
 
-检查 `Content/Config.json` 的 `games` 至少有一项，并确认 `name`、`title` 和 `controls` 都是文本：类型不同的条目会被跳过，日志会指出是哪一项。保存后重启引擎。
+自提交 `865759c` 起，引擎不再自带游戏：没有项目时，菜单显示“Sin juegos disponibles”。生成项目的按钮来自其描述符：请确认它不是用 `--hidden` 创建的，并用 `ae-project validate --all` 检查。如果游戏来自 `Content/Config.json` 的 `games`，请确认 `name`、`title` 和 `controls` 都是文本：类型不同的条目会被跳过，日志会指出是哪一项。保存后重启引擎。
 
 如果游戏出现了但按钮不起作用，说明 `name` 与 `SceneFactory` 的注册键不完全一致；引擎会在启动时在日志中发出警告。
 

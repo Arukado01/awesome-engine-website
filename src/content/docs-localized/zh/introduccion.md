@@ -11,7 +11,7 @@ category: 入门
 
 Awesome Engine 是使用 **C++20** 编写、基于 SFML 构建的游戏引擎。其核心把场景与渲染、资源、输入、音频、界面和持久化服务连接起来。仓库中的游戏展示了如何通过 C++ 代码使用这些服务。
 
-本文档以公开修订 [提交 `61a3244`](https://github.com/Arukado01/AwesomeEngine/tree/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2) 为参考。
+本文档以公开修订 [提交 `61a3244`](https://github.com/Arukado01/AwesomeEngine/tree/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2) 为参考。自提交 `865759c` 起，这九个游戏不再属于引擎，而是组成基于引擎编译的 AwesomeDemos 项目。
 
 <span id="lo-que-encontrarás" aria-hidden="true"></span>
 
@@ -63,3 +63,4 @@ Awesome Engine 是使用 **C++20** 编写、基于 SFML 构建的游戏引擎。
 - [依赖项与编译选项](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt)。
 - [场景注册](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp)。
 - [EngineContext 服务](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Core/EngineContext.h)。
+- [移除演示游戏](https://github.com/Arukado01/AwesomeEngine/commit/865759cad90155619a36c4e16a507fd6630a9e4f)。

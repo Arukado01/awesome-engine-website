@@ -103,8 +103,8 @@ El proyecto emplea RAII y contenedores estándar. No hay un gestor de memoria pe
 | --- | --- |
 | `Engine/Include` | Contratos y tipos del núcleo, managers, escenas, efectos y utilidades. |
 | `Engine/Source` | Implementaciones y punto de entrada. |
-| `Games/Include` | Clases de juego, tipos y constantes de configuración. |
-| `Games/Source` | Lógica y renderizado de los juegos. |
+| `Games/Include` | Clases de juego, tipos y constantes de configuración. Desde el commit `865759c` están en cada proyecto, no en el motor. |
+| `Games/Source` | Lógica y renderizado de los juegos, también en cada proyecto. |
 | `Content` | Recursos gráficos y sonoros, fuentes, shaders, tema y JSON. |
 | `Tools/ProjectGenerator` | Generador `ae-project`: catálogo de perfiles y módulos, plantillas y código de la herramienta. |
 | `cmake` | `AwesomeEngineProject.cmake`, con la función `ae_add_project`, que compila un proyecto contra el motor. |

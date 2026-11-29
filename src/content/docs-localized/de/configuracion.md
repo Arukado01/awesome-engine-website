@@ -9,7 +9,7 @@ category: Erste Schritte
 
 ## Die Konfigurationsdatei
 
-Die Engine liest `Content/Config.json` beim Start. Das Beispiel zeigt einen Eintrag in `games`.
+Die Engine liest `Content/Config.json` beim Start. Das Beispiel zeigt einen Eintrag in `games`. Seit Commit `865759c` lässt die Datei der Engine diese Liste leer.
 
 ```json
 {
@@ -66,11 +66,11 @@ Behalte die Schlüssel und Typen des Beispiels bei. Eine fehlende Datei oder ung
 
 ## Konfiguration der einzelnen Spiele
 
-Die Liste `games` bestimmt die Spiele im Menü und ihre Reihenfolge. `name` muss dem Schlüssel in `SceneFactory` entsprechen. `title` ist die Beschriftung und `controls` der Hilfetext. Lass mindestens einen Eintrag in der Liste und starte die Engine nach Änderungen neu. Ein Eintrag, dessen `name`, `title` oder `controls` kein Text ist, wird im Menü ausgelassen; entspricht `name` keiner registrierten Szene, erscheint die Schaltfläche, bewirkt aber nichts. Das Protokoll meldet beide Fälle beim Start.
+Die Liste `games` bestimmt die Spiele im Menü und ihre Reihenfolge. `name` muss dem Schlüssel in `SceneFactory` entsprechen. `title` ist die Beschriftung und `controls` der Hilfetext. Starte die Engine nach Änderungen neu. Ein Eintrag, dessen `name`, `title` oder `controls` kein Text ist, wird im Menü ausgelassen; entspricht `name` keiner registrierten Szene, erscheint die Schaltfläche, bewirkt aber nichts. Das Protokoll meldet beide Fälle beim Start.
 
-Nach diesen Einträgen fügt das Menü für jedes mit `ae-project` generierte Projekt eine Schaltfläche hinzu, auch wenn `Config.json` fehlt oder ungültig ist; mit `--hidden` erstellte Projekte werden nur über ihren Namen registriert. Die `Config.json` eines generierten Projekts lässt `games` leer, weil seine Schaltfläche aus dem Deskriptor stammt. Siehe [Ein eigenes Projekt erstellen](/de/docs/instalacion/#crear-un-proyecto-propio).
+Nach diesen Einträgen fügt das Menü für jedes mit `ae-project` generierte Projekt eine Schaltfläche hinzu, auch wenn `Config.json` fehlt oder ungültig ist; mit `--hidden` erstellte Projekte werden nur über ihren Namen registriert. Projekte mit `menu.order` kommen zuerst, aufsteigend, die übrigen danach nach ID; ganz ohne Schaltflächen zeigt das Menü „Sin juegos disponibles“. Die `Config.json` der Engine und die jedes generierten Projekts lassen `games` leer, weil die Schaltflächen aus den Deskriptoren stammen. Siehe [Ein eigenes Projekt erstellen](/de/docs/instalacion/#crear-un-proyecto-propio).
 
-Die Regeln liegen in `Games/Include/Config`. Änderungen erfordern eine Neukompilierung. `Engine` startet die Szene `Menu`.
+Die Regeln liegen im `Games/Include/Config` des jeweiligen Projekts. Änderungen erfordern eine Neukompilierung. `Engine` startet die Szene `Menu`.
 
 <span id="preferencias-del-sitio-y-del-motor" aria-hidden="true"></span>
 
@@ -83,6 +83,8 @@ Die Auswahl zwischen hellem, dunklem und System-Design auf dieser Website verän
 ## Quellen
 
 - [Originalwerte von Config.json](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json).
+- [Config.json ohne Spiele](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Content/Config.json).
 - [Einlesen von EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Source/Core/EngineConfig.cpp).
+- [Reihenfolge der generierten Schaltflächen](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tools/ProjectGenerator/Source/Registry.cpp).
 - [Registrierung der Szenen beim Start](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
 - [Berechnung der Delta-Zeit](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp).

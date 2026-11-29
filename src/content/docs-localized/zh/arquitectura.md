@@ -117,8 +117,8 @@ Bloom → Monitor
 | --- | --- |
 | `Engine/Include` | 核心、管理器、场景、效果和工具的接口约定与类型。 |
 | `Engine/Source` | 实现及程序入口。 |
-| `Games/Include` | 游戏类、类型及配置常量。 |
-| `Games/Source` | 游戏逻辑与渲染。 |
+| `Games/Include` | 游戏类、类型及配置常量。自提交 `865759c` 起位于各个项目中，而不在引擎中。 |
+| `Games/Source` | 游戏逻辑与渲染，同样位于各个项目中。 |
 | `Content` | 图形和音频资源、字体、着色器、主题及 JSON。 |
 | `Tools/ProjectGenerator` | `ae-project` 生成器：配置文件与模块目录、模板及工具代码。 |
 | `cmake` | `AwesomeEngineProject.cmake`，包含基于引擎编译项目的 `ae_add_project` 函数。 |

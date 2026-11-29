@@ -53,7 +53,7 @@ Windows peut tolérer ces différences dans sa configuration habituelle. D’aut
 
 ## Un jeu manque dans le menu
 
-Vérifiez que `games` contient au moins une entrée dans `Content/Config.json` et que `name`, `title` et `controls` sont du texte : une entrée d’un autre type est ignorée et le journal indique laquelle. Redémarrez le moteur après enregistrement.
+Depuis le commit `865759c`, le moteur ne contient aucun jeu : sans projets, le menu affiche « Sin juegos disponibles ». Le bouton d’un projet généré vient de son descripteur : vérifiez qu’il n’a pas été créé avec `--hidden` et contrôlez-le avec `ae-project validate --all`. Si le jeu vient de `games` dans `Content/Config.json`, vérifiez que `name`, `title` et `controls` sont du texte : une entrée d’un autre type est ignorée et le journal indique laquelle. Redémarrez le moteur après enregistrement.
 
 Si le jeu apparaît mais que son bouton ne fait rien, `name` ne correspond pas exactement à la clé de `SceneFactory` ; le journal le signale au démarrage.
 
