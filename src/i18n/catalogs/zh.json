@@ -143,7 +143,7 @@
   "Conecta acción y respuesta.": "连接动作与响应。",
   "Configuración": "配置",
   "Configuración de cada juego": "各个游戏的配置",
-  "Configuración de ventana, tiempo y audio en JSON. Persistencia local de puntuaciones y estado.": "通过 JSON 配置窗口、时间和音频。本地持久化得分与状态。",
+  "Configuración de ventana, tiempo y audio en JSON. Guardado local atómico de puntuaciones y estado, con slots versionados.": "通过 JSON 配置窗口、时间和音频。以原子方式在本地保存得分与状态，并支持带版本的存档槽。",
   "Configuración y guardado": "配置与存档",
   "Configuración y persistencia en archivos JSON.": "JSON 文件配置与持久化。",
   "Configuración — Documentación · Awesome Engine": "配置 — 文档 · Awesome Engine",

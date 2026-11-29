@@ -143,7 +143,7 @@
   "Conecta acción y respuesta.": "Verbinde Aktion und Reaktion.",
   "Configuración": "Konfiguration",
   "Configuración de cada juego": "Konfiguration der einzelnen Spiele",
-  "Configuración de ventana, tiempo y audio en JSON. Persistencia local de puntuaciones y estado.": "Fenster-, Zeit- und Audiokonfiguration in JSON. Lokale Speicherung von Punkteständen und Zustand.",
+  "Configuración de ventana, tiempo y audio en JSON. Guardado local atómico de puntuaciones y estado, con slots versionados.": "Fenster-, Zeit- und Audiokonfiguration in JSON. Atomare lokale Speicherung von Punkteständen und Zustand, mit versionierten Slots.",
   "Configuración y guardado": "Konfiguration und Speicherung",
   "Configuración y persistencia en archivos JSON.": "Konfiguration und Persistenz in JSON-Dateien.",
   "Configuración — Documentación · Awesome Engine": "Konfiguration — Dokumentation · Awesome Engine",
