@@ -85,7 +85,7 @@ ctest --test-dir Build -R '^core[.]save_manager$' --output-on-failure --no-tests
 
 ### Konfiguration der Engine
 
-Fünf Fälle prüfen das Laden von `Config.json` über Fixtures, die mit der Variable `AE_CONFIG_CASE` gewählt werden: das Szenario `valid` deckt eine vollständige Datei mit zwei Spielen und einem 60-FPS-Limit ab; das Szenario `minimal` bestätigt die Standardwerte, darunter 120 FPS und einen 24-px-Cursor; `invalid` liest einen abgeschnittenen JSON: Die Diagnose zeigt, wo er bricht, und der Start wirft keine Ausnahme; `types` erzeugt eine Diagnose pro Feld mit Name und Ursache und behält das Gültige; und `missing` startet ohne `Config.json`: Eine Diagnose nennt den Pfad, und die Engine verwendet die Standardwerte.
+Fünf Fälle prüfen das Laden von `Config.json` über Fixtures, die mit der Variable `AE_CONFIG_CASE` gewählt werden: das Szenario `valid` deckt eine vollständige Datei mit zwei Spielen und einem 60-FPS-Limit ab; das Szenario `minimal` bestätigt die Standardwerte, darunter 120 FPS und einen 24-px-Cursor; `invalid` liest einen abgeschnittenen JSON: Die Diagnose zeigt, wo er bricht, und der Start wirft keine Ausnahme; `types` erzeugt eine Diagnose pro Feld mit Name und Ursache und behält das Gültige; und `missing` startet ohne `Config.json`: Eine Diagnose nennt den Pfad, und die Engine verwendet die Standardwerte. In allen fünf steht der Eintrag des generierten Registers —hier ein Double, `ProjectRegistryStub.cpp`— im Menü hinter denen aus `Config.json`.
 
 Um nur diese Suite zu bauen und auszuführen, nutze das Ziel `ae_engine_config_tests` und filtere nach Namen.
 
@@ -96,7 +96,7 @@ ctest --test-dir Build -R '^core[.]engine_config[.]' --output-on-failure --no-te
 
 Alle fünf Fälle laufen ohne Fenster. Jeder liest die `Content/Config.json` seines Ordners in `Tests/Fixtures/Config`, außer `missing`, das im Stamm dieses Ordners startet, wo es kein `Content/` gibt.
 
-[Testquellcode](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Core/EngineConfigTests.cpp) · [Registrierung in CTest](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+[Testquellcode](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/Core/EngineConfigTests.cpp) · [Registrierung in CTest](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
 
 <span id="caché-de-recursos" aria-hidden="true"></span>
 
@@ -116,7 +116,7 @@ cmake --build Build --target ae_resource_manager_tests --parallel
 ctest --test-dir Build -R '^core[.]resource_manager$' --output-on-failure --no-tests=error
 ```
 
-Anders als die übrigen Suiten erzeugt `core.resource_manager` Texturen und Glyphen mit OpenGL. Deshalb trägt sie die Labels `integration` und `graphics` statt `headless`. Um nur die Tests auszuführen, die keine Grafik brauchen, filtere nach Label:
+Anders als die übrigen Suiten erzeugt `core.resource_manager` Texturen und Glyphen mit OpenGL. Deshalb trägt sie die Labels `integration` und `graphics` statt `headless`. Um nur die `headless`-Tests auszuführen, die keine Grafik brauchen, filtere nach Label:
 
 ```sh
 ctest --test-dir Build -L headless --output-on-failure --no-tests=error
@@ -249,3 +249,71 @@ ctest --test-dir Build -R '^graphics[.]axonometric2d$' --output-on-failure --no-
 `graphics.axonometric2d` prüft die sieben Fälle ohne Fenster.
 
 [Testquellcode](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Graphics/Axonometric2DTests.cpp) · [Registrierung in CTest](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+<span id="generador-de-proyectos" aria-hidden="true"></span>
+
+### Projektgenerator
+
+Sieben Gruppen von Fällen prüfen die Bausteine von `ae-project`, ohne Projekte anzulegen:
+
+- **Hashes und Texte:** SHA-256 mit den offiziellen Vektoren aus FIPS 180-4 sowie als ASCII-Literale maskierte Texte, die kompiliert die ursprünglichen Bytes wiedergeben.
+- **Katalog:** Der veröffentlichte bietet `minimal@1` an und markiert die taktischen Profile als geplant, und ein defekter Eintrag wird erkannt, auch wenn ihn keine Szene nutzt.
+- **Auflösung:** Jede Fähigkeit erscheint nur einmal und nach ihren Abhängigkeiten, die Reihenfolge von `--enable` ändert das Ergebnis nicht, und Konflikte, fehlende oder geplante Module, geplante Profile und unbekannte Versionen werden abgelehnt.
+- **Deskriptor v1:** Reservierte IDs, Gerätenamen, abweichende Groß- und Kleinschreibung und IDs, die nicht zu ihrer Datei passen, werden abgelehnt; geprüft werden auch UTF-8-Texte, Paare und Asset-Pfade, und ein gültiger Deskriptor wird mit denselben Bytes neu geschrieben.
+- **Generiertes Register:** öffentliche und verborgene Szenen, maskierte Literale und stabile Bytes.
+
+Um nur diese Suite zu bauen und auszuführen, nutze das Ziel `ae_project_generator_tests` und filtere nach Namen.
+
+```sh
+cmake --build Build --target ae_project_generator_tests --parallel
+ctest --test-dir Build -R '^tools[.]project_generator$' --output-on-failure --no-tests=error
+```
+
+`tools.project_generator` prüft die Fälle ohne Fenster und bindet nur den Kern des Werkzeugs ein, `ae_project_core`, nie die Engine.
+
+[Testquellcode](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/GeneratorTests.cpp) · [Registrierung in CTest](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
+
+<span id="publicación-de-proyectos" aria-hidden="true"></span>
+
+### Veröffentlichung von Projekten
+
+Acht Gruppen von Fällen veröffentlichen echte Projekte, jedes in seinem eigenen temporären Verzeichnis:
+
+- **Wiederholen und bewahren:** Ein erneutes `create` ändert nichts und respektiert die Änderungen des Autors, und ein Stammverzeichnis mit eigener `CMakeLists.txt` behält sie.
+- **Konflikte:** Dieselbe ID mit anderem Profil oder anderen Optionen oder eine fremde Datei auf einem beanspruchten Pfad liefert einen erklärten Konflikt, ohne etwas zu schreiben.
+- **Unterbrechungen:** Ein Abbruch nach einem beliebigen Schritt hinterlässt beim erneuten Versuch genau ein vollständiges Projekt; vor dem Deskriptor gelangt keine halbfertige CPP-Datei in den Build, und was der Autor zwischendurch bearbeitet hat, bleibt erhalten.
+- **Nebenläufigkeit:** Zwei Autoren, die gleichzeitig dieselbe ID anlegen, erhalten ein vollständiges Projekt oder einen erklärten Konflikt, und `add-part` erkennt gleichzeitige Schreiber und erholt sich nach einem Abbruch.
+- **Register:** `registry` schreibt stabile Bytes, blendet die Schaltfläche eines Projekts bei `menu.visible` mit `false` aus, ohne seine Szene zu entfernen, löscht die abgeleiteten Dateien eines zurückgezogenen Deskriptors und scheitert, bevor eine ungültige Menge veröffentlicht wird.
+- **Charakterkatalog:** Der Verweis im Deskriptor wird abgelehnt, solange `character-2d` geplant bleibt.
+
+Um nur diese Suite zu bauen und auszuführen, nutze das Ziel `ae_project_publish_tests` und filtere nach Namen.
+
+```sh
+cmake --build Build --target ae_project_publish_tests --parallel
+ctest --test-dir Build -R '^tools[.]project_publish$' --output-on-failure --no-tests=error
+```
+
+`tools.project_publish` prüft die Fälle ohne Fenster.
+
+[Testquellcode](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/PublishTests.cpp) · [Registrierung in CTest](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
+
+<span id="órdenes-de-ae-project" aria-hidden="true"></span>
+
+### Befehle von ae-project
+
+Ein vollständiger Durchlauf startet das frisch kompilierte `ae-project` als eigenen Prozess: `list --all`, `describe` und `plan`, das nichts schreibt; ein `create`, das nach seinem vierten Schritt hart abgebrochen wird und sein Journal hinterlässt, ohne die Sperre zu halten; den erneuten Versuch, der es mit denselben Bytes wie eine ununterbrochene Erstellung wiederherstellt; und danach `add-part`, `validate --all` und `registry`. Außerdem prüft er die Exitcodes: 2 bei einem Konflikt, mit unveränderten Dateien, und 1 bei einer ID, die mit der Engine kollidiert, oder einem geplanten Profil.
+
+Um nur diese Suite zu bauen und auszuführen, nutze das Ziel `ae_project_cli_tests` und filtere nach Namen.
+
+```sh
+cmake --build Build --target ae_project_cli_tests --parallel
+ctest --test-dir Build -R '^tools[.]project_cli$' --output-on-failure --no-tests=error
+```
+
+`tools.project_cli` startet Prozesse und trägt deshalb das Label `integration` statt `headless`. Der Abbruch wird über die Variable `AE_PROJECT_FAIL_AFTER_STEP` ausgelöst, die es nur für die Tests gibt. Um die drei Generator-Suiten auf einmal auszuführen:
+
+```sh
+ctest --test-dir Build -R '^tools[.]' --output-on-failure --no-tests=error
+```
+
+[Testquellcode](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/CliTests.cpp) · [Registrierung in CTest](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
