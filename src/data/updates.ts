@@ -42,7 +42,7 @@ export const updates: Update[] = [
     category: 'Arquitectura',
     status: 'implemented',
     added: [
-      'Flush() guarda en el momento y LoadResult() informa cómo fue la carga, con estados como Missing, InvalidData, Busy o IoError.',
+      'Flush() guarda en el momento y LoadResult() informa cómo fue la carga. Los resultados distinguen estados como Missing, InvalidData, Busy o IoError.',
       'ReadSlot y WriteSlot: un slot dañado o de una versión más nueva nunca se sobrescribe.',
       'La suite de guardado pasa a 23 casos, dos de ellos solo en Windows.',
     ],
