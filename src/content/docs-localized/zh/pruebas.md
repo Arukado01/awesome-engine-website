@@ -250,17 +250,67 @@ ctest --test-dir Build -R '^graphics[.]axonometric2d$' --output-on-failure --no-
 
 [测试源码](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Graphics/Axonometric2DTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
 
+<span id="rejilla-del-menú" aria-hidden="true"></span>
+
+### 菜单网格
+
+五个用例检查负责排布菜单按钮的 `LayoutButtons`：没有游戏时返回空网格，没有列，也不会除以零；一个游戏时占据居中的单列，在 800 × 800 的窗口中位于 (400, 432)；八个游戏时排成两列四行，第五个按钮（演示游戏菜单中的 Runner）位于 (213.3, 510.2)；九个游戏时增加第五行，最后一个按钮位于第一列；1 到 20 个游戏时，即使在 1280 × 720 的窗口中，所有数值都是有限的，按钮都在窗口内且位于页眉下方。每个按钮都留有至少 `CARD_PADDING` 的边距，位于卡片之内。
+
+若只编译并运行此套件，请使用 `ae_menu_layout_tests` 目标并按名称筛选。
+
+```sh
+cmake --build Build --target ae_menu_layout_tests --parallel
+ctest --test-dir Build -R '^core[.]menu_layout$' --output-on-failure --no-tests=error
+```
+
+`core.menu_layout` 无需打开窗口即可检查这五个用例。
+
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/Core/MenuLayoutTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
+
+<span id="registro-de-proyectos" aria-hidden="true"></span>
+
+### 项目注册表
+
+两个用例使用替身代替生成的表，检查引擎与 `ae-project` 所生成注册表之间的桥接：同一名称注册两次会失败，错误信息会指出该名称，已注册的场景保持不变；按 `projectId` 查找目录是精确匹配并区分大小写，没有对应行时表示该项目没有目录。
+
+若只编译并运行此套件，请使用 `ae_project_registry_tests` 目标并按名称筛选。
+
+```sh
+cmake --build Build --target ae_project_registry_tests --parallel
+ctest --test-dir Build -R '^core[.]project_registry$' --output-on-failure --no-tests=error
+```
+
+`core.project_registry` 链接引擎库，无需打开窗口即可检查这两个用例。
+
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/Core/ProjectRegistryTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
+
+<span id="frontera-del-motor" aria-hidden="true"></span>
+
+### 引擎边界
+
+一个 CMake 脚本检查引擎不再包含游戏：如果 `Games/` 中有任何文件、`Content/` 中存放了引擎基础内容（配置、字体、主题、着色器、图标、背景、菜单音乐、截图音效和 README 图片）之外的东西，或 `Engine/` 的源文件包含了九个游戏之一的头文件，它就会失败。`Save.json`、截图和存档槽是用户的本地文件，因此会被忽略。
+
+无需编译：检查通过 `cmake -P` 运行，因此按名称筛选即可。
+
+```sh
+ctest --test-dir Build -R '^engine[.]boundary' --output-on-failure --no-tests=error
+```
+
+`engine.boundary` 检查引擎的目录树。`engine.boundary.detects_failure` 在一个 `Games/` 中放有文件的夹具上运行同一脚本，并确认它会失败，以免检查给出虚假的通过结果。
+
+[检查脚本](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/Boundary/CheckEngineBoundary.cmake) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
+
 <span id="generador-de-proyectos" aria-hidden="true"></span>
 
 ### 项目生成器
 
 七组用例在不创建项目的情况下检查 `ae-project` 的各个部件：
 
-- **哈希与文本：** 使用 FIPS 180-4 官方向量的 SHA-256，以及转义为 ASCII 字面量、编译后能还原原始字节的文本。
-- **目录：** 已发布的目录提供 `minimal@1`，并将战术类配置文件标记为计划中；即使没有场景使用，损坏的条目也会被检测出来。
+- **哈希与文本：** 使用 FIPS 180-4 官方向量的 SHA-256，以及转义为 ASCII 字面量、编译后能还原原始字节的文本。还会识别可用作 CMake 目标的名称，例如 `demos`。
+- **目录：** 已发布的目录提供 `minimal@1`，将战术类配置文件标记为计划中，且不再保留演示游戏的名称（目录仍可声明旧有场景）；即使没有场景使用，损坏的条目也会被检测出来。
 - **解析：** 每项能力只出现一次，并排在其依赖之后；`--enable` 的顺序不影响结果；冲突、缺失或计划中的模块、计划中的配置文件以及未知版本都会被拒绝。
-- **描述符 v1：** 保留的 ID、设备名、大小写变体以及与文件名不一致的 ID 都会被拒绝；UTF-8 文本、文件对和资源路径同样会被校验，有效的描述符会以相同字节重新写出。
-- **生成的注册表：** 公开和隐藏的场景、转义后的字面量以及稳定的字节。
+- **描述符 v1：** 保留的 ID、设备名、大小写变体以及与文件名不一致的 ID 都会被拒绝；UTF-8 文本、文件对、资源路径以及写在 `visible` 和 `title` 之间、取值 1 到 999 的整数 `menu.order` 同样会被校验，有效的描述符会以相同字节重新写出。
+- **生成的注册表：** 公开和隐藏的场景、转义后的字面量、稳定的字节，以及按 `menu.order` 排列、其余按 ID 排在后面且不含隐藏项目的按钮。
 
 若只编译并运行此套件，请使用 `ae_project_generator_tests` 目标并按名称筛选。
 
@@ -271,15 +321,16 @@ ctest --test-dir Build -R '^tools[.]project_generator$' --output-on-failure --no
 
 `tools.project_generator` 无需打开窗口即可检查这些用例，只链接工具核心 `ae_project_core`，从不链接引擎。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/GeneratorTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/ProjectGenerator/GeneratorTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
 
 <span id="publicación-de-proyectos" aria-hidden="true"></span>
 
 ### 项目发布
 
-八组用例在各自的临时目录中发布真实项目：
+九组用例在各自的临时目录中发布真实项目：
 
 - **重复与保留：** 重复执行 `create` 不会改变任何内容，并保留作者的修改；自带 `CMakeLists.txt` 的根目录会保留该文件。
+- **名称与顺序：** `--project` 为新根目录的 CMake 项目和可执行文件命名，`--order` 固定按钮位置；重复的位置在写入前即为冲突，手动编辑造成的重复由 `validate` 和 `registry` 检测，CMake、引擎或 Windows 保留的名称会被拒绝。
 - **冲突：** 同一 ID 使用其他配置文件或其他选项，或被占用的路径上存在无关文件时，会返回附带说明的冲突，且不写入任何内容。
 - **中断：** 在任一步骤后中断，重试后都只会留下一个完整的项目；在描述符写入之前，任何写到一半的 CPP 都不会进入构建，作者在此期间的修改也会保留。
 - **并发：** 两位作者同时创建同一 ID 时，结果要么是一个完整项目，要么是附带说明的冲突；`add-part` 能检测并发写入者，被打断后也能恢复。
@@ -295,13 +346,13 @@ ctest --test-dir Build -R '^tools[.]project_publish$' --output-on-failure --no-t
 
 `tools.project_publish` 无需打开窗口即可检查这些用例。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/PublishTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/ProjectGenerator/PublishTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)
 
 <span id="órdenes-de-ae-project" aria-hidden="true"></span>
 
 ### ae-project 命令
 
-一次完整流程把刚编译好的 `ae-project` 作为独立进程启动：`list --all`、`describe` 以及不写入任何内容的 `plan`；在第四步后被强行终止的 `create`，它留下发布记录但不持有锁；重试会以与未中断创建相同的字节完成恢复；随后是 `add-part`、`validate --all` 和 `registry`。它还检查退出码：发生冲突时返回 2 且文件保持不变；ID 与引擎冲突或使用计划中的配置文件时返回 1。
+一次完整流程把刚编译好的 `ae-project` 作为独立进程启动：`list --all`、`describe` 以及不写入任何内容、并显示 `--order` 和 `--project` 所定位置与项目的 `plan`；在第四步后被强行终止的 `create`，它留下发布记录但不持有锁；重试会以与未中断创建相同的字节完成恢复；随后是 `add-part`、`validate --all` 和 `registry`。它还检查退出码：发生冲突时返回 2 且文件保持不变；ID 与引擎冲突、使用计划中的配置文件或 `--order` 不是数字时返回 1。
 
 若只编译并运行此套件，请使用 `ae_project_cli_tests` 目标并按名称筛选。
 
@@ -316,4 +367,4 @@ ctest --test-dir Build -R '^tools[.]project_cli$' --output-on-failure --no-tests
 ctest --test-dir Build -R '^tools[.]' --output-on-failure --no-tests=error
 ```
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/ProjectGenerator/CliTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/ProjectGenerator/CliTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/CMakeLists.txt)

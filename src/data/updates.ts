@@ -18,6 +18,75 @@ const commit = (sha: string) => `https://github.com/Arukado01/AwesomeEngine/comm
 /** Agregar nuevas entradas al principio, conservar la fecha y enlazar la evidencia del cambio. */
 export const updates: Update[] = [
   {
+    id: '3d86934',
+    date: '2026-11-29T15:58:49-05:00',
+    title: 'Orden del menú y pruebas de proyecto',
+    description:
+      'Un proyecto de ae-project puede fijar la posición de su botón con menu.order y dar nombre a su ejecutable con --project, y ae_add_project_test compila pruebas contra las escenas del proyecto sin el main del runner.',
+    category: 'Arquitectura',
+    status: 'implemented',
+    added: [
+      'menu.order fija la posición del botón, de 1 a 999: primero van los ordenados y después el resto, por ID. Dos botones visibles en la misma posición son un conflicto que create avisa antes de escribir y que validate y registry detectan.',
+      '--project da nombre al proyecto CMake y al ejecutable de una raíz nueva; se rechazan los nombres que CMake, el motor o Windows reservan.',
+      'ae_add_project compila las escenas y el registro en una biblioteca de objetos que comparten el ejecutable y ae_add_project_test, cuyas pruebas se ejecutan desde el directorio de ejecución del proyecto.',
+      'El catálogo deja de reservar los nombres de las demos, que ya no están en el motor.',
+      'CTest registra core.menu_layout, core.project_registry, engine.boundary y engine.boundary.detects_failure: 24 pruebas en total.',
+    ],
+    fixed: [],
+    performance: [],
+    architecture: ['menu.order · --project · ae_add_project_test'],
+    source: commit('3d86934586accd4507f6a69722c175ea38eac19a'),
+  },
+  {
+    id: '409886c',
+    date: '2026-11-29T15:58:47-05:00',
+    title: 'El motor comprueba que no contiene juegos',
+    description:
+      'Un script de CMake falla si el árbol del motor tiene archivos en Games/, si Content/ guarda algo fuera de la base del motor o si una fuente de Engine/ incluye la cabecera de un juego.',
+    category: 'Pruebas',
+    status: 'implemented',
+    added: [
+      'Tests/Boundary/CheckEngineBoundary.cmake se ejecuta con cmake -P, y un fixture con un archivo en Games/ comprueba que la verificación falla cuando debe. Su registro en CTest llegó con 3d86934.',
+    ],
+    fixed: [],
+    performance: [],
+    architecture: ['CMake · Tests/Boundary'],
+    source: commit('409886c24eb3bc0ced1ec70bb4fbae99b1c58898'),
+  },
+  {
+    id: '865759c',
+    date: '2026-11-29T15:58:46-05:00',
+    title: 'Las demos salen del motor',
+    description:
+      'Los nueve juegos de ejemplo y sus recursos dejan el repositorio del motor y pasan al proyecto AwesomeDemos, generado con ae-project. AwesomeEngine queda como un ejecutable mínimo: sin proyectos, su menú muestra «Sin juegos disponibles».',
+    category: 'Arquitectura',
+    status: 'implemented',
+    added: [],
+    fixed: [],
+    performance: [],
+    architecture: [
+      'Se eliminan Games/, SceneFactory.cpp y las texturas, músicas y sonidos de los juegos; Content/ conserva la base del motor.',
+      'Content/Config.json deja games vacío: los botones del menú salen de los descriptores de cada proyecto.',
+    ],
+    source: commit('865759cad90155619a36c4e16a507fd6630a9e4f'),
+  },
+  {
+    id: 'e8d1396',
+    date: '2026-11-29T15:58:46-05:00',
+    title: 'La rejilla del menú se puede probar',
+    description:
+      'La geometría del menú principal pasa a MenuLayout: LayoutButtons reparte los botones en hasta dos columnas entre el encabezado y el pie y, sin juegos, devuelve una rejilla vacía sin dividir entre cero.',
+    category: 'Arquitectura',
+    status: 'implemented',
+    added: [
+      'Tests/Core/MenuLayoutTests.cpp comprueba la rejilla sin ventana con 0, 1, 8, 9 y de 1 a 20 juegos; su registro en CTest llegó con 3d86934.',
+    ],
+    fixed: [],
+    performance: [],
+    architecture: ['Menu · MenuLayout'],
+    source: commit('e8d13961e16ba4ff94ff7c6c87ecb18d39ccd933'),
+  },
+  {
     id: '5a74e22',
     date: '2026-11-29T14:07:25-05:00',
     title: 'Proyectos propios con ae-project',
