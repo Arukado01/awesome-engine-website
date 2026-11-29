@@ -117,8 +117,8 @@ Das Projekt verwendet RAII und Standardcontainer. Es gibt weder eine eigene Spei
 | --- | --- |
 | `Engine/Include` | Verträge und Typen für Kern, Manager, Szenen, Effekte und Hilfsfunktionen. |
 | `Engine/Source` | Implementierungen und Einstiegspunkt. |
-| `Games/Include` | Spielklassen, Typen und Konfigurationskonstanten. |
-| `Games/Source` | Spiellogik und Rendering. |
+| `Games/Include` | Spielklassen, Typen und Konfigurationskonstanten. Seit Commit `865759c` liegen sie in jedem Projekt, nicht in der Engine. |
+| `Games/Source` | Spiellogik und Rendering, ebenfalls in jedem Projekt. |
 | `Content` | Grafik- und Audioressourcen, Schriften, Shader, Theme und JSON. |
 | `Tools/ProjectGenerator` | Generator `ae-project`: Katalog der Profile und Module, Vorlagen und Code des Werkzeugs. |
 | `cmake` | `AwesomeEngineProject.cmake` mit der Funktion `ae_add_project`, die ein Projekt gegen die Engine baut. |

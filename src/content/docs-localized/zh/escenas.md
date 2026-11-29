@@ -52,23 +52,14 @@ public:
 
 ## 游戏注册
 
-`SceneFactory::Scenes` 是将名称与 `unique_ptr<Scene>` 关联的 `unordered_map`。工厂注册了九个游戏和一个菜单场景，最后注册 `Games/Projects/*.json` 中所描述项目的场景。
+`SceneFactory::Scenes` 是将名称与 `unique_ptr<Scene>` 关联的 `unordered_map`。自提交 `865759c` 起，引擎的工厂只注册菜单场景，随后注册 `Games/Projects/*.json` 中所描述项目的场景；九个游戏在 AwesomeDemos 项目中注册。
 
 ```cpp
-scenes.emplace("Bounce", std::make_unique<Bounce::Game>(context));
-scenes.emplace("Clicker", std::make_unique<Clicker::Game>(context));
-scenes.emplace("MemoryCard", std::make_unique<MemoryCard::Game>(context));
-scenes.emplace("TicTacToe", std::make_unique<TicTacToe::Game>(context));
-scenes.emplace("MineSweeper", std::make_unique<MineSweeper::Game>(context));
-scenes.emplace("Runner", std::make_unique<Runner::Game>(context));
-scenes.emplace("Tetris", std::make_unique<Tetris::Game>(context));
-scenes.emplace("Pong", std::make_unique<Pong::Game>(context));
-scenes.emplace("Breakout", std::make_unique<Breakout::Game>(context));
 scenes.emplace("Menu", std::make_unique<Menu::Game>(context));
 GeneratedProjects::RegisterScenes(scenes, context);
 ```
 
-`Engine` 从 `Menu` 启动。菜单读取 `Content/Config.json` 中的 `games` 列表。已注册的 Bounce 可以加入列表。在这些条目之后，菜单会为每个生成的项目添加一个按钮，使用 `--hidden` 创建的项目除外。
+`Engine` 从 `Menu` 启动。菜单读取 `Content/Config.json` 中的 `games` 列表。自提交 `865759c` 起，引擎中的该列表为空；在其条目之后，菜单会为每个生成的项目添加一个按钮（使用 `--hidden` 创建的除外）：先按从小到大排列设置了 `menu.order` 的项目，其余按 ID 排在后面。没有按钮时，菜单显示“Sin juegos disponibles”。
 
 <span id="transición-diferida" aria-hidden="true"></span>
 
@@ -102,7 +93,7 @@ ChangeScene(名称)
 
 [Bounce](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Games/Source/Bounce.cpp) 展示了游戏类如何接收上下文、准备挡板和统计信息、请求音效与音乐，以及使用场景回调。
 
-要在自己的副本中添加场景，请遵循现有分工：在 `Games/Include` 中声明，在 `Games/Source` 中实现，并在 `SceneFactory.cpp` 中显式注册。根目录的 `CMakeLists.txt` 会逐一列出这些 `.cpp` 文件，因此也要把你的文件加入列表。如果不想改动引擎，可以用 `ae-project` [创建自己的项目](/zh/docs/instalacion/#crear-un-proyecto-propio)：每次构建时都会根据描述符注册它的场景。系统不存在运行时加载的场景插件。
+自提交 `865759c` 起，引擎自身的目录树中不再接受游戏场景：只要 `Games/` 中出现任何文件，`engine.boundary` 测试就会失败。要添加场景，请用 `ae-project` [创建自己的项目](/zh/docs/instalacion/#crear-un-proyecto-propio)：在项目的 `Games/Include` 中声明，在其 `Games/Source` 中实现，生成的注册表会在每次构建时根据描述符注册它。系统不存在运行时加载的场景插件。
 
 <span id="limitación-del-acceso-al-menú" aria-hidden="true"></span>
 
@@ -119,7 +110,8 @@ ChangeScene(名称)
 ## 源码参考
 
 - [Scene 接口约定](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Scene/Scene.h)。
-- [SceneFactory 注册](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Source/Scene/SceneFactory.cpp)。
+- [场景工厂](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Engine/Source/Scene/ProjectSceneFactory.cpp)。
 - [生成项目的注册表](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Include/Scene/ProjectRegistry.h)。
+- [边界检查](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tests/Boundary/CheckEngineBoundary.cmake)。
 - [SceneManager 请求](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/SceneManager.cpp)。
 - [Engine 中的切换](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp)。

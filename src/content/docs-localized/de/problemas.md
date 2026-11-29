@@ -53,7 +53,7 @@ Windows kann diese Unterschiede in seiner üblichen Konfiguration tolerieren. An
 
 ## Ein Spiel fehlt im Menü
 
-Prüfe, ob `games` mindestens einen Eintrag in `Content/Config.json` enthält und `name`, `title` und `controls` Text sind: Ein Eintrag mit anderem Typ wird übersprungen, und das Protokoll nennt ihn. Starte die Engine nach dem Speichern neu.
+Seit Commit `865759c` bringt die Engine keine Spiele mit: Ohne Projekte zeigt das Menü „Sin juegos disponibles“. Die Schaltfläche eines generierten Projekts stammt aus seinem Deskriptor: Prüfe, dass es nicht mit `--hidden` erstellt wurde, und kontrolliere es mit `ae-project validate --all`. Stammt das Spiel aus `games` in `Content/Config.json`, prüfe, ob `name`, `title` und `controls` Text sind: Ein Eintrag mit anderem Typ wird übersprungen, und das Protokoll nennt ihn. Starte die Engine nach dem Speichern neu.
 
 Erscheint das Spiel, aber seine Schaltfläche bewirkt nichts, stimmt `name` nicht genau mit dem Schlüssel in `SceneFactory` überein; das Protokoll warnt beim Start davor.
 

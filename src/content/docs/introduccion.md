@@ -9,7 +9,7 @@ category: Primeros pasos
 
 Awesome Engine es un motor de videojuegos escrito en **C++20**, construido sobre SFML. El núcleo conecta escenas con servicios de renderizado, recursos, entrada, audio, interfaces y persistencia. Los juegos del repositorio muestran cómo utilizar esos servicios desde código C++.
 
-La documentación toma como referencia el [commit `61a3244`](https://github.com/Arukado01/AwesomeEngine/tree/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2). Describe los sistemas incluidos en esa revisión pública.
+La documentación toma como referencia el [commit `61a3244`](https://github.com/Arukado01/AwesomeEngine/tree/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2). Describe los sistemas incluidos en esa revisión pública. Desde el commit `865759c`, los nueve juegos ya no forman parte del motor: son el proyecto AwesomeDemos, que se compila contra él.
 
 ## Lo que encontrarás
 
@@ -51,3 +51,4 @@ El código del motor tiene [licencia MIT](https://github.com/Arukado01/AwesomeEn
 - [Dependencias y opciones de compilación](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt).
 - [Registro de escenas](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp).
 - [Servicios de EngineContext](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Core/EngineContext.h).
+- [Retirada de las demos](https://github.com/Arukado01/AwesomeEngine/commit/865759cad90155619a36c4e16a507fd6630a9e4f).

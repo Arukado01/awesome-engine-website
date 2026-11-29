@@ -53,7 +53,7 @@ Windows may tolerate these differences in its usual configuration. Other systems
 
 ## A game is missing from the menu
 
-Check that `games` has at least one entry in `Content/Config.json` and that `name`, `title` and `controls` are text: an entry with another type is skipped and the log says which one. Restart the engine after saving.
+Since commit `865759c`, the engine ships no games: without projects, the menu shows “Sin juegos disponibles”. A generated project’s button comes from its descriptor: check that it was not created with `--hidden` and review it with `ae-project validate --all`. If the game comes from `games` in `Content/Config.json`, check that `name`, `title` and `controls` are text: an entry with another type is skipped and the log says which one. Restart the engine after saving.
 
 If the game appears but its button does nothing, `name` does not match the exact `SceneFactory` key; the log warns about it at startup.
 

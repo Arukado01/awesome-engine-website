@@ -41,7 +41,7 @@ Windows puede tolerar estas diferencias en su configuración habitual. Otros sis
 
 ## El menú no muestra un juego
 
-Comprueba que `games` tenga al menos una entrada en `Content/Config.json` y que `name`, `title` y `controls` sean textos: una entrada con otro tipo se omite y el registro indica cuál. Reinicia el motor después de guardar.
+Desde el commit `865759c`, el motor no trae juegos: sin proyectos, el menú muestra «Sin juegos disponibles». El botón de un proyecto generado sale de su descriptor: comprueba que no se creó con `--hidden` y revísalo con `ae-project validate --all`. Si el juego viene de `games` en `Content/Config.json`, comprueba que `name`, `title` y `controls` sean textos: una entrada con otro tipo se omite y el registro indica cuál. Reinicia el motor después de guardar.
 
 Si el juego aparece pero su botón no hace nada, `name` no coincide con la clave exacta de `SceneFactory`; el registro lo avisa al arrancar.
 

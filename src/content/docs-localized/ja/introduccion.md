@@ -11,7 +11,7 @@ category: はじめに
 
 Awesome Engine は、SFML を基盤とする **C++20** 製のゲームエンジンです。コアはシーンと、描画、リソース、入力、音声、UI、永続化のサービスを結び付けます。リポジトリ内のゲームは、それらのサービスを C++ コードから利用する方法を示しています。
 
-このドキュメントは公開リビジョン [コミット `61a3244`](https://github.com/Arukado01/AwesomeEngine/tree/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2) を基準としています。
+このドキュメントは公開リビジョン [コミット `61a3244`](https://github.com/Arukado01/AwesomeEngine/tree/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2) を基準としています。コミット `865759c` 以降、9本のゲームはエンジンに含まれず、エンジンに対してビルドされる AwesomeDemos プロジェクトになっています。
 
 <span id="lo-que-encontrarás" aria-hidden="true"></span>
 
@@ -63,3 +63,4 @@ Awesome Engine は、SFML を基盤とする **C++20** 製のゲームエンジ�
 - [依存関係とビルドオプション](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt)。
 - [シーンの登録](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp)。
 - [EngineContext のサービス](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Core/EngineContext.h)。
+- [デモの削除](https://github.com/Arukado01/AwesomeEngine/commit/865759cad90155619a36c4e16a507fd6630a9e4f)。

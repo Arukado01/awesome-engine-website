@@ -47,7 +47,7 @@ cmake -S . -B Build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build Build --parallel
 ```
 
-コミット `5a74e22` 以降、CMake は `Engine/Source` を静的ライブラリとしてビルドし、`Games/Source` の9本のゲームとリンクして実行ファイル `AwesomeEngine` を作ります。同じビルドで、プロジェクトジェネレーター `ae-project` も生成されます。依存ライブラリは `FetchContent` で取得します。
+コミット `5a74e22` 以降、CMake は `Engine/Source` を静的ライブラリとしてビルドし、同じビルドでプロジェクトジェネレーター `ae-project` も生成されます。`865759c` 以降、ゲームはエンジンに含まれず、`AwesomeEngine` はメニューだけを持つ最小限の実行ファイルです。依存ライブラリは `FetchContent` で取得します。
 
 - SFML 3.1.0。
 - nlohmann/json 3.12.0。
@@ -80,7 +80,7 @@ cmake --build BuildRelease --parallel
 .\Build\AwesomeEngine.exe
 ```
 
-起動するとメインメニューが開きます。左クリックまたはコントローラーの南ボタンでカーソル下のゲームを起動します。右クリックまたは西ボタンで操作方法を表示します。
+起動するとメインメニューが開きます。コミット `865759c` 以降、エンジンにはゲームが含まれないため、プロジェクトがなければメニューに「Sin juegos disponibles」と表示されます。プロジェクトがゲームを提供する場合は、左クリックまたはコントローラーの南ボタンでカーソル下のゲームを起動し、右クリックまたは西ボタンで操作方法を表示します。
 
 作業ディレクトリは重要です。設定、シェーダー、フォントなどのリソースは `Content/Config.json` のような相対パスで読み込まれます。`Build` から起動すると、エンジンがそれらを見つけられないことがあります。
 
@@ -98,6 +98,8 @@ cmake --build BuildRelease --parallel
 
 `create` は `CMakeLists.txt`、`Content/Config.json`、`Games/Include` と `Games/Source` のシーンのファイルを公開し、最後に記述子 `Games/Projects/IslaDemo.json` を書き込みます。この記述子がプロジェクトの完成を示します。同じオプションでコマンドを繰り返しても何も変わらず、`create` が編集済みのファイルを上書きすることはありません。プロジェクトを変更するときは、`create` を繰り返さずに記述子を編集します。`add-part` はプロジェクトに `.h`/`.cpp` のペアを追加し、`validate --all` は記述子とファイルを確認します。
 
+`create` の2つのオプションで、プロジェクトの表示方法が決まります。`--order` はメニューでのボタンの位置を1〜999で固定し、位置のないプロジェクトはその後ろに ID 順で並びます。`--project` は、ルートにまだ `CMakeLists.txt` がない場合に CMake プロジェクトと実行ファイルに名前を付け、指定しなければ ID が使われます。9本のデモもこの方法で作られており、`865759c` 以降は AwesomeDemos プロジェクトになっています。
+
 エンジンのコピーに対してプロジェクトをビルドし、その `Build` フォルダーから実行します。CMake はそこに、エンジンの `Content/` にある基本リソースとプロジェクトの `Content/` をコピーします。
 
 ```sh
@@ -112,6 +114,8 @@ cd Build
 ```
 
 エンジンのメニューにプロジェクトのボタンが表示されます。PowerShell では `-DAE_ENGINE_DIR` を囲む引用符を残してください。引用符がないと、変数が空のまま CMake に渡ります。ローカルのコピーを使わずに再現可能なビルドを行うには、`-DAE_ENGINE_GIT_REPOSITORY` にエンジンの URL を、`-DAE_ENGINE_GIT_TAG` に固定のタグかコミットを指定します。`main`、`master`、`develop`、`HEAD` は変化するため拒否されます。
+
+プロジェクトをテストするには、`ae_add_project_test(<name> PROJECT <target> SOURCES <cpp>... [LABELS <label>...])` を使います。ランナーの `main` を含めずにシーンとレジストリに対してテストをビルドし、実行ディレクトリから動くように CTest に登録します。
 
 `ae-project` の終了コードは、成功で0、無効な入力で1、競合で2（ファイルは変更されません）、ファイルシステムのエラーで3です。
 
@@ -133,9 +137,10 @@ cd Build
 
 ## 参照ソース
 
-- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/CMakeLists.txt)。
+- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/CMakeLists.txt)。
 - [ビルドタスク](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/.vscode/tasks.json)。
 - [デバッグと作業ディレクトリ](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/.vscode/launch.json)。
-- [ae-project のコマンド](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tools/ProjectGenerator/Source/Cli.cpp)。
-- [`ae_add_project` 関数](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/cmake/AwesomeEngineProject.cmake)。
+- [ae-project のコマンド](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tools/ProjectGenerator/Source/Cli.cpp)。
+- [`ae_add_project` 関数](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/cmake/AwesomeEngineProject.cmake)。
 - [プロジェクトの CMake テンプレート](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tools/ProjectGenerator/Templates/scene-basic@1/CMakeLists.txt.in)。
+- [ゲームがないときのメニューの文言](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Engine/Include/Scene/Menu/MenuConfig.h)。

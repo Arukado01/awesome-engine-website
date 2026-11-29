@@ -9,7 +9,7 @@ category: Primeiros passos
 
 ## O arquivo de configuração
 
-O motor lê `Content/Config.json` ao iniciar. O exemplo mostra uma única entrada de `games`.
+O motor lê `Content/Config.json` ao iniciar. O exemplo mostra uma única entrada de `games`. Desde o commit `865759c`, o arquivo do motor deixa essa lista vazia.
 
 ```json
 {
@@ -66,11 +66,11 @@ Preserve as chaves e os tipos do exemplo. Um arquivo ausente ou com JSON inváli
 
 ## Configuração de cada jogo
 
-A lista `games` define os jogos do menu e sua ordem. `name` deve corresponder à chave em `SceneFactory`. `title` é o rótulo e `controls` é o texto de ajuda. Mantenha ao menos uma entrada e reinicie o motor após editar o arquivo. Uma entrada cujo `name`, `title` ou `controls` não seja texto fica fora do menu; se `name` não corresponde a nenhuma cena registrada, o botão aparece, mas não faz nada. O log avisa dos dois casos ao iniciar.
+A lista `games` define os jogos do menu e sua ordem. `name` deve corresponder à chave em `SceneFactory`. `title` é o rótulo e `controls` é o texto de ajuda. Reinicie o motor após editar o arquivo. Uma entrada cujo `name`, `title` ou `controls` não seja texto fica fora do menu; se `name` não corresponde a nenhuma cena registrada, o botão aparece, mas não faz nada. O log avisa dos dois casos ao iniciar.
 
-Depois dessas entradas, o menu acrescenta um botão para cada projeto gerado com o `ae-project`, mesmo que o `Config.json` esteja ausente ou seja inválido; os criados com `--hidden` são registrados apenas pelo nome. O `Config.json` de um projeto gerado deixa `games` vazio, porque o botão vem do descritor. Consulte [Criar um projeto próprio](/pt/docs/instalacion/#crear-un-proyecto-propio).
+Depois dessas entradas, o menu acrescenta um botão para cada projeto gerado com o `ae-project`, mesmo que o `Config.json` esteja ausente ou seja inválido; os criados com `--hidden` são registrados apenas pelo nome. Os que fixam `menu.order` vêm primeiro, do menor para o maior, e o restante depois, por ID; sem nenhum botão, o menu mostra “Sin juegos disponibles”. O `Config.json` do motor e o de cada projeto gerado deixam `games` vazio, porque os botões vêm dos descritores. Consulte [Criar um projeto próprio](/pt/docs/instalacion/#crear-un-proyecto-propio).
 
-As regras de cada jogo ficam em `Games/Include/Config` e exigem recompilação após mudanças. O `Engine` inicia a cena `Menu`.
+As regras de cada jogo ficam no `Games/Include/Config` do seu projeto e exigem recompilação após mudanças. O `Engine` inicia a cena `Menu`.
 
 <span id="preferencias-del-sitio-y-del-motor" aria-hidden="true"></span>
 
@@ -83,6 +83,8 @@ O seletor claro, escuro ou sistema deste site altera apenas sua interface web. O
 ## Fontes
 
 - [Valores originais de Config.json](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json).
+- [Config.json sem jogos](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Content/Config.json).
 - [Leitura do EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Source/Core/EngineConfig.cpp).
+- [Ordem dos botões gerados](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tools/ProjectGenerator/Source/Registry.cpp).
 - [Registro de cenas na inicialização](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
 - [Cálculo do delta time](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp).
