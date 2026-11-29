@@ -85,7 +85,7 @@ ctest --test-dir Build -R '^core[.]save_manager$' --output-on-failure --no-tests
 
 ### 引擎配置
 
-两个用例通过 `AE_CONFIG_CASE` 变量选择的夹具检查 `Config.json` 的加载：`valid` 场景覆盖包含两个游戏和 60 FPS 限制的完整文件；`minimal` 场景确认默认值，包括 120 FPS 和 24 px 光标。
+五个用例通过 `AE_CONFIG_CASE` 变量选择的夹具检查 `Config.json` 的加载：`valid` 场景覆盖包含两个游戏和 60 FPS 限制的完整文件；`minimal` 场景确认默认值，包括 120 FPS 和 24 px 光标；`invalid` 读取被截断的 JSON，诊断会指出损坏位置，启动时不抛出异常；`types` 为每个字段生成带名称和原因的诊断，并保留有效内容；`missing` 在没有 `Config.json` 时启动，诊断会给出路径，引擎使用默认值。
 
 若只编译并运行此套件，请使用 `ae_engine_config_tests` 目标并按名称筛选。
 
@@ -94,9 +94,9 @@ cmake --build Build --target ae_engine_config_tests --parallel
 ctest --test-dir Build -R '^core[.]engine_config[.]' --output-on-failure --no-tests=error
 ```
 
-`core.engine_config.valid` 和 `core.engine_config.minimal` 用例无需打开窗口，各自从 `Tests/Fixtures/Config` 中的夹具运行。
+五个用例均无需打开窗口。每个用例读取 `Tests/Fixtures/Config` 中自己文件夹里的 `Content/Config.json`，只有 `missing` 从该文件夹的根目录启动，那里没有 `Content/`。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/d20cf006b765bbc7c9f09c2726d99e5f34746610/Tests/Core/EngineConfigTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/d20cf006b765bbc7c9f09c2726d99e5f34746610/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Core/EngineConfigTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
 
 <span id="caché-de-recursos" aria-hidden="true"></span>
 
@@ -123,3 +123,129 @@ ctest --test-dir Build -L headless --output-on-failure --no-tests=error
 ```
 
 [测试源码](https://github.com/Arukado01/AwesomeEngine/blob/9bcd83affce131e10ef0d0a1b2de83ae7b182e70/Tests/Core/ResourceManagerTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/9bcd83affce131e10ef0d0a1b2de83ae7b182e70/Tests/CMakeLists.txt)
+
+<span id="entrada-y-flancos" aria-hidden="true"></span>
+
+### 输入与边沿
+
+十九个用例无需打开窗口即可检查 InputManager：
+
+- **边沿：** `Pressed` 仍表示任何已绑定输入的当前电平；按住只触发一次边沿，松开触发输出边沿，跨两帧的按下与松开也会被观察到。同一帧内的多次按下只发出一次动作，绑定两个按键时，只要第一个仍被按住，第二个就不会重复边沿。
+- **设备：** 鼠标和手柄与键盘一样，随事件生成边沿；按钮按住时断开手柄会释放动作，轴在双向越过阈值时生成边沿。
+- **滚轮：** 帧内的滚轮滚动累加，纵向与横向分开处理，下一帧全部归零。
+- **暂停：** 菜单打开或无焦点时一切呈中性，到达的输入不被保存；恢复后新的按下是边沿，而暂停期间的松开永远不会是。以相同值重复 `SetPaused` 不会清除任何内容。
+- **绑定：** 绑定已按下的输入不会产生假边沿，未绑定的输入不激活任何动作，`Clear` 清除绑定、边沿和滚轮，让下一场景干净开始。边沿不会在场景未更新的帧中存活。
+- **相对鼠标：** 移动量在帧内累加，下一帧归零，暂停期间为中性。默认构造函数无需窗口即可读取真实硬件。
+
+若只编译并运行此套件，请使用 `ae_input_manager_tests` 目标并按名称筛选。
+
+```sh
+cmake --build Build --target ae_input_manager_tests --parallel
+ctest --test-dir Build -R '^core[.]input_manager$' --output-on-failure --no-tests=error
+```
+
+`core.input_manager` 无需打开窗口即可检查十九个用例。
+
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Core/InputManagerTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+<span id="cambio-de-escenas" aria-hidden="true"></span>
+
+### 场景切换
+
+四个用例检查 SceneManager 的名称验证：无注册表时接受任何名称，与之前一样，且帧内第一次切换获胜；有注册表时，未知名称会被拒绝，且不会阻止同一帧内的有效切换；名称区分大小写，`runner` 不是 `Runner`；在第一个场景之前重置不会安排空名称。
+
+若只编译并运行此套件，请使用 `ae_scene_manager_tests` 目标并按名称筛选。
+
+```sh
+cmake --build Build --target ae_scene_manager_tests --parallel
+ctest --test-dir Build -R '^core[.]scene_manager$' --output-on-failure --no-tests=error
+```
+
+`core.scene_manager` 无需打开窗口即可检查四个用例。
+
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Core/SceneManagerTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+<span id="confirmación-de-pantalla" aria-hidden="true"></span>
+
+### 屏幕模式确认
+
+八个用例检查带确认的显示模式切换：在期限前确认会保留新模式且无任何挂起；取消会恢复上一个模式，让期限到期也同样恢复，不过期限之前什么都不会发生。游戏暂停时只有真实时钟在走，因此期限照样到期。确认前的第二次请求保留最后确认的模式，无挂起时确认、取消或到期都不返回任何内容。模式保存在 `Save.json` 中：格式可以往返，已有存档中的格式可被读取，而其他格式的值不会被解释，引擎保持窗口模式。
+
+若只编译并运行此套件，请使用 `ae_display_settings_tests` 目标并按名称筛选。
+
+```sh
+cmake --build Build --target ae_display_settings_tests --parallel
+ctest --test-dir Build -R '^core[.]display_settings$' --output-on-failure --no-tests=error
+```
+
+`core.display_settings` 无需打开窗口即可检查八个用例。
+
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Core/DisplaySettingsTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+<span id="ajuste-de-la-vista" aria-hidden="true"></span>
+
+### 视图适配
+
+六个用例检查内容在窗口中的适配方式：无整数缩放时，任何尺寸下适配结果都与之前相同；整数缩放时，内容尺寸为设计尺寸的精确倍数，并从整数像素开始；设计在缩放 1 时也放不下则使用惯常的分数缩放，最小化的窗口返回默认视图而不会除以零。两种模式下拾取都有效——内容的四角和中心即设计坐标——非正方形设计遵循较短的轴。
+
+若只编译并运行此套件，请使用 `ae_view_fit_tests` 目标并按名称筛选。
+
+```sh
+cmake --build Build --target ae_view_fit_tests --parallel
+ctest --test-dir Build -R '^graphics[.]view_fit$' --output-on-failure --no-tests=error
+```
+
+`graphics.view_fit` 无需打开窗口即可检查六个用例。
+
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Graphics/ViewFitTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+<span id="rejilla-hexagonal" aria-hidden="true"></span>
+
+### 六边形网格
+
+六个用例检查六边形网格工具：立方距离与自身相距为零、对称且等于期望值；邻居按历史顺序排列，彼此不同且相距一步；一次旋转把每个方向移到顺序中的下一个，六次旋转回到起点，负数旋转方向相反，到原点的距离不变。连续位置的旋转与格子旋转一致，格子按 `q` 再按 `r` 排序，这也是搜索的平局判定。
+
+若只编译并运行此套件，请使用 `ae_hex_grid_tests` 目标并按名称筛选。
+
+```sh
+cmake --build Build --target ae_hex_grid_tests --parallel
+ctest --test-dir Build -R '^navigation[.]hex_grid$' --output-on-failure --no-tests=error
+```
+
+`navigation.hex_grid` 无需打开窗口即可检查六个用例。
+
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Navigation/HexGridTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+<span id="búsqueda-ponderada" aria-hidden="true"></span>
+
+### 加权搜索
+
+十二个用例检查网格上带成本的搜索：两条路径的平局由历史顺序决定，两次执行结果相同；每个可达格子都有一条连续路径，其成本与记录一致；被阻挡的格子迫使绕行且路径绝不踩上它，而孤立的格子存在但不可达，因此无法到达的目标会被拒绝。半径为零只返回起点格子且成本为零；预算不足时，成本为 3 的目标在预算 2 时不可达、在 3 时可达；按单位计的成本让步兵在森林中变慢而骑兵不受影响，各自选择自己的路径。允许成本为零并结束搜索；负成本按阻挡处理，不会出现负距离；有洞的不规则地图被绕过且保持一致；巨大的成本不会使整数溢出，用不完整的数据重建也不会凭空造出路径。
+
+若只编译并运行此套件，请使用 `ae_weighted_search_tests` 目标并按名称筛选。
+
+```sh
+cmake --build Build --target ae_weighted_search_tests --parallel
+ctest --test-dir Build -R '^navigation[.]weighted_search$' --output-on-failure --no-tests=error
+```
+
+`navigation.weighted_search` 无需打开窗口即可检查十二个用例。
+
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Navigation/WeightedSearchTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+<span id="proyección-axonométrica" aria-hidden="true"></span>
+
+### 轴测投影
+
+七个用例检查轴测投影：使用历史基底时结果与 Plaguefront 的公式一致；六个方向加缩放的往返以小于一个像素的误差恢复该点，六次旋转精确返回初始基底。逆变换与 Plaguefront 的一致——`q = x / 30`，`r = (y + 6h - 14q) / 28`——且依赖高度：假设不同的高度，同一像素会落在另一点。无法求逆的基底会以正确的原因被拒绝，而非常扁平但有效的基底会被接受，高度也可能不移动任何东西，例如俯视图。
+
+若只编译并运行此套件，请使用 `ae_axonometric_tests` 目标并按名称筛选。
+
+```sh
+cmake --build Build --target ae_axonometric_tests --parallel
+ctest --test-dir Build -R '^graphics[.]axonometric2d$' --output-on-failure --no-tests=error
+```
+
+`graphics.axonometric2d` 无需打开窗口即可检查七个用例。
+
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Graphics/Axonometric2DTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)

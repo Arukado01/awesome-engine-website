@@ -73,7 +73,7 @@ ctest --test-dir Build -R '^core[.]save_manager$' --output-on-failure --no-tests
 
 ### Configuración del motor
 
-Dos casos comprueban la carga de `Config.json` mediante fixtures seleccionados con la variable `AE_CONFIG_CASE`: el escenario `valid` cubre un archivo completo con dos juegos y límite de 60 FPS; el escenario `minimal` confirma los valores por defecto, incluidos 120 FPS y cursor de 24 px.
+Cinco casos comprueban la carga de `Config.json` mediante fixtures seleccionados con la variable `AE_CONFIG_CASE`: el escenario `valid` cubre un archivo completo con dos juegos y límite de 60 FPS; el escenario `minimal` confirma los valores por defecto, incluidos 120 FPS y cursor de 24 px; `invalid` lee un JSON cortado: el diagnóstico señala dónde se rompe y el arranque no lanza una excepción; `types` genera un diagnóstico por campo con su nombre y su causa, y conserva lo válido; y `missing` arranca sin `Config.json`: un diagnóstico indica la ruta y el motor usa los valores por defecto.
 
 Para compilar y ejecutar solo esta suite, usa el objetivo `ae_engine_config_tests` y el filtro por nombre.
 
@@ -82,9 +82,9 @@ cmake --build Build --target ae_engine_config_tests --parallel
 ctest --test-dir Build -R '^core[.]engine_config[.]' --output-on-failure --no-tests=error
 ```
 
-Los casos `core.engine_config.valid` y `core.engine_config.minimal` se ejecutan sin abrir una ventana, cada uno desde su fixture en `Tests/Fixtures/Config`.
+Los cinco casos se ejecutan sin abrir una ventana. Cada uno lee el `Content/Config.json` de su carpeta en `Tests/Fixtures/Config`, salvo `missing`, que arranca desde la raíz de esa carpeta, donde no hay `Content/`.
 
-[Código de las pruebas](https://github.com/Arukado01/AwesomeEngine/blob/d20cf006b765bbc7c9f09c2726d99e5f34746610/Tests/Core/EngineConfigTests.cpp) · [Registro en CTest](https://github.com/Arukado01/AwesomeEngine/blob/d20cf006b765bbc7c9f09c2726d99e5f34746610/Tests/CMakeLists.txt)
+[Código de las pruebas](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Core/EngineConfigTests.cpp) · [Registro en CTest](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
 
 ### Caché de recursos
 
@@ -109,3 +109,115 @@ ctest --test-dir Build -L headless --output-on-failure --no-tests=error
 ```
 
 [Código de las pruebas](https://github.com/Arukado01/AwesomeEngine/blob/9bcd83affce131e10ef0d0a1b2de83ae7b182e70/Tests/Core/ResourceManagerTests.cpp) · [Registro en CTest](https://github.com/Arukado01/AwesomeEngine/blob/9bcd83affce131e10ef0d0a1b2de83ae7b182e70/Tests/CMakeLists.txt)
+
+### Entrada y flancos
+
+Diecinueve casos comprueban InputManager sin abrir una ventana:
+
+- **Flancos:** `Pressed` sigue significando el nivel actual de cualquiera de los controles enlazados; mantener pulsado dispara un solo flanco, soltar dispara el de salida, y pulsar y soltar entre dos frames también se observa. Varias pulsaciones en el mismo frame emiten la acción una sola vez, y con dos teclas enlazadas la segunda no repite el flanco mientras la primera sigue pulsada.
+- **Dispositivos:** ratón y mando generan flancos con sus eventos, igual que el teclado; desconectar el mando con el botón pulsado suelta la acción, y los ejes generan flancos al cruzar el umbral en los dos sentidos.
+- **Rueda:** los giros del frame se suman, vertical y horizontal van separados y todo vuelve a cero en el frame siguiente.
+- **Pausa:** con el menú abierto o sin foco todo responde en neutro y lo que llega no se guarda; al volver, una pulsación nueva sí es un flanco, y soltar durante la pausa nunca lo es. Repetir `SetPaused` con el mismo valor no borra nada.
+- **Enlaces:** enlazar un control que ya está pulsado no genera un flanco falso, un control sin enlace no activa ninguna acción, y `Clear` quita bindings, flancos y rueda para que la escena siguiente empiece limpia. Un flanco no sobrevive a un frame en que la escena no se actualiza.
+- **Ratón relativo:** el movimiento se suma en el frame, vuelve a cero en el siguiente y es neutro en pausa. El constructor por defecto lee el hardware real sin necesidad de ventana.
+
+Para compilar y ejecutar solo esta suite, usa el objetivo `ae_input_manager_tests` y el filtro por nombre.
+
+```sh
+cmake --build Build --target ae_input_manager_tests --parallel
+ctest --test-dir Build -R '^core[.]input_manager$' --output-on-failure --no-tests=error
+```
+
+`core.input_manager` comprueba los diecinueve casos sin abrir una ventana.
+
+[Código de las pruebas](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Core/InputManagerTests.cpp) · [Registro en CTest](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+### Cambio de escenas
+
+Cuatro casos comprueban la validación de nombres en SceneManager: sin registro se acepta cualquier nombre, como antes, y el primer cambio del frame gana; con registro, un nombre desconocido se rechaza sin bloquear un cambio válido del mismo frame; el nombre distingue mayúsculas, de modo que `runner` no es `Runner`; y reiniciar antes de la primera escena no programa un nombre vacío.
+
+Para compilar y ejecutar solo esta suite, usa el objetivo `ae_scene_manager_tests` y el filtro por nombre.
+
+```sh
+cmake --build Build --target ae_scene_manager_tests --parallel
+ctest --test-dir Build -R '^core[.]scene_manager$' --output-on-failure --no-tests=error
+```
+
+`core.scene_manager` comprueba los cuatro casos sin abrir una ventana.
+
+[Código de las pruebas](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Core/SceneManagerTests.cpp) · [Registro en CTest](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+### Confirmación de pantalla
+
+Ocho casos comprueban el cambio de pantalla con confirmación: confirmar antes del plazo deja el modo nuevo y no queda nada pendiente; cancelar devuelve el modo anterior, y dejar vencer el plazo también revierte, aunque antes del plazo no pasa nada. Con el juego en pausa solo avanza el reloj real, así que el plazo vence igual. Una segunda petición antes de confirmar conserva el último modo confirmado, y sin nada pendiente confirmar, cancelar o vencer no devuelve nada. El modo se guarda en `Save.json`: el formato hace la ida y vuelta y el que ya existe en los guardados se lee, mientras que un valor con otro formato no se interpreta y el motor se queda en ventana.
+
+Para compilar y ejecutar solo esta suite, usa el objetivo `ae_display_settings_tests` y el filtro por nombre.
+
+```sh
+cmake --build Build --target ae_display_settings_tests --parallel
+ctest --test-dir Build -R '^core[.]display_settings$' --output-on-failure --no-tests=error
+```
+
+`core.display_settings` comprueba los ocho casos sin abrir una ventana.
+
+[Código de las pruebas](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Core/DisplaySettingsTests.cpp) · [Registro en CTest](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+### Ajuste de la vista
+
+Seis casos comprueban el encaje del contenido en la ventana: sin escala entera el encaje es idéntico al de antes en cualquier tamaño; con escala entera el contenido mide un múltiplo exacto del diseño y empieza en un píxel entero; si el diseño no cabe ni a escala 1 se usa el encaje fraccionario de siempre, y una ventana minimizada devuelve la vista por defecto sin dividir entre cero. El picking funciona en los dos modos —las esquinas y el centro del contenido son las coordenadas de diseño— y un diseño no cuadrado respeta el eje más corto.
+
+Para compilar y ejecutar solo esta suite, usa el objetivo `ae_view_fit_tests` y el filtro por nombre.
+
+```sh
+cmake --build Build --target ae_view_fit_tests --parallel
+ctest --test-dir Build -R '^graphics[.]view_fit$' --output-on-failure --no-tests=error
+```
+
+`graphics.view_fit` comprueba los seis casos sin abrir una ventana.
+
+[Código de las pruebas](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Graphics/ViewFitTests.cpp) · [Registro en CTest](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+### Rejilla hexagonal
+
+Seis casos comprueban las utilidades de rejilla hexagonal: la distancia cúbica es cero consigo misma, simétrica y con el valor esperado; los vecinos siguen el orden histórico, todos distintos y a un paso; un giro lleva cada dirección a la siguiente del orden, seis giros vuelven al inicio, los negativos van al revés y la distancia al origen no cambia. El giro de posiciones continuas coincide con el de casillas, y las casillas se ordenan por `q` y luego por `r`, el desempate de las búsquedas.
+
+Para compilar y ejecutar solo esta suite, usa el objetivo `ae_hex_grid_tests` y el filtro por nombre.
+
+```sh
+cmake --build Build --target ae_hex_grid_tests --parallel
+ctest --test-dir Build -R '^navigation[.]hex_grid$' --output-on-failure --no-tests=error
+```
+
+`navigation.hex_grid` comprueba los seis casos sin abrir una ventana.
+
+[Código de las pruebas](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Navigation/HexGridTests.cpp) · [Registro en CTest](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+### Búsqueda ponderada
+
+Doce casos comprueban la búsqueda con costes sobre la rejilla: un empate de dos rutas lo gana el orden histórico y dos ejecuciones dan lo mismo; cada casilla alcanzable tiene una ruta continua cuyo coste coincide con el registrado; una casilla bloqueada obliga a rodear y la ruta nunca la pisa, y una casilla aislada existe pero no se alcanza, de modo que un destino inaccesible se rechaza. El radio cero devuelve solo la casilla de inicio con coste cero; un presupuesto insuficiente deja el destino a coste 3 fuera con 2 y dentro con 3; los costes por unidad frenan a la infantería en el bosque y no al jinete, y cada uno elige su ruta. Un coste cero está permitido y termina la búsqueda; un coste negativo se trata como bloqueo y no aparecen distancias negativas; un mapa irregular con huecos se rodea sin perder coherencia; un coste enorme no desborda el entero, y reconstruir con datos incompletos no inventa rutas.
+
+Para compilar y ejecutar solo esta suite, usa el objetivo `ae_weighted_search_tests` y el filtro por nombre.
+
+```sh
+cmake --build Build --target ae_weighted_search_tests --parallel
+ctest --test-dir Build -R '^navigation[.]weighted_search$' --output-on-failure --no-tests=error
+```
+
+`navigation.weighted_search` comprueba los doce casos sin abrir una ventana.
+
+[Código de las pruebas](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Navigation/WeightedSearchTests.cpp) · [Registro en CTest](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
+
+### Proyección axonométrica
+
+Siete casos comprueban la proyección axonométrica: con la base histórica el resultado coincide con la fórmula de Plaguefront; la ida y vuelta en las seis orientaciones y con zoom recupera el punto con error menor de un píxel, y seis giros devuelven exactamente la base inicial. La inversa coincide con la de Plaguefront —`q = x / 30`, `r = (y + 6h - 14q) / 28`— y depende de la altura: el mismo píxel cae en otro punto si se supone otra altura. Las bases que no se pueden invertir se rechazan con la causa correcta, y una base muy aplanada pero válida se acepta, con alturas que pueden no mover nada, como la vista cenital.
+
+Para compilar y ejecutar solo esta suite, usa el objetivo `ae_axonometric_tests` y el filtro por nombre.
+
+```sh
+cmake --build Build --target ae_axonometric_tests --parallel
+ctest --test-dir Build -R '^graphics[.]axonometric2d$' --output-on-failure --no-tests=error
+```
+
+`graphics.axonometric2d` comprueba los siete casos sin abrir una ventana.
+
+[Código de las pruebas](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/Graphics/Axonometric2DTests.cpp) · [Registro en CTest](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Tests/CMakeLists.txt)
