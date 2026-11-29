@@ -1,4 +1,17 @@
-/* Small, finite sequences: no autoplaying gameplay, scroll hijacking or motion dependency. */
+/* Frame number of the scene-loop demo: a whole number the browser can step. */
+@property --frame {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 1;
+}
+@counter-style frame-number {
+  system: extends decimal;
+  pad: 4 '0';
+}
+
+/* Small, finite sequences, plus the home feature demos, which loop only while
+   feature-motion.ts marks their section: it offers a pause and stops them off screen.
+   No autoplaying gameplay, scroll hijacking or motion dependency. */
 @media (prefers-reduced-motion: no-preference) {
   .hero h1 > span {
     background: linear-gradient(100deg, var(--accent) 25%, var(--mint) 48%, var(--accent) 72%);
@@ -11,34 +24,72 @@
   .hero .status-dot {
     animation: status-pulse 1.3s ease-out 3;
   }
-  .feature.motion-entered .cube-one {
-    animation: cube-float 3.8s ease-in-out 1;
+  /* 01 · Rendering, one pass every 6 s, in step with the caption: SCENE (planes over a
+     scrolling floor), TEXTURE (the frame captures them), EFFECTS (bloom and scanlines). */
+  [data-motion] .visual-grid {
+    animation: grid-scroll 3s linear infinite;
   }
-  .feature.motion-entered .cube-two {
-    animation: cube-float 3.8s ease-in-out 0.15s 1;
+  [data-motion] .cube-one {
+    animation:
+      cube-float 4.8s ease-in-out infinite,
+      render-bloom 6s ease-in-out infinite;
   }
-  .feature.motion-entered .scene-tabs span {
-    animation: cycle-step 900ms ease-out 1;
+  [data-motion] .cube-two {
+    animation:
+      cube-float 4.8s ease-in-out -2.4s infinite,
+      render-bloom 6s ease-in-out infinite;
   }
-  .feature.motion-entered .scene-tabs span:nth-child(2) {
-    animation-delay: 220ms;
+  [data-motion] .render-frame {
+    animation: render-texture 6s ease-in-out infinite;
   }
-  .feature.motion-entered .scene-tabs span:nth-child(3) {
-    animation-delay: 440ms;
+  [data-motion] .render-frame::after {
+    animation: render-effects 6s ease-in-out infinite;
   }
-  /* One collision on entry; it loops only while the visitor points at or focuses the card,
-     so nothing moves on its own for more than five seconds (WCAG 2.2.2). */
-  .feature.motion-entered .box-a {
-    animation: aabb-sweep-a 4.6s ease-in-out 1;
+  [data-motion] .render-caption > span {
+    animation: render-phase 6s ease-in-out infinite;
   }
-  .feature.motion-entered .box-b {
-    animation: aabb-sweep-b 4.6s ease-in-out 1;
+  [data-motion] .render-caption > span:nth-of-type(2) {
+    animation-delay: 2s;
   }
-  .feature.motion-entered .box-hit {
-    animation: aabb-hit 4.6s ease-in-out 1;
+  [data-motion] .render-caption > span:nth-of-type(3) {
+    animation-delay: 4s;
   }
-  .testing-card:is(:hover, :focus-visible) .cbox {
-    animation-iteration-count: infinite;
+  /* 02 · Scene lifecycle: Start() once as the card arrives, then Update() and Render()
+     alternate every frame while the frame number advances. */
+  [data-motion] .feature-scene .tab-update {
+    border-color: var(--border);
+    background: transparent;
+  }
+  [data-motion] .frame-counter {
+    display: inline;
+  }
+  [data-motion] .feature-scene.motion-entered .tab-start {
+    animation: tab-once 1.4s ease-out 0.2s both;
+  }
+  [data-motion] .feature-scene.motion-entered .tab-update {
+    animation: tab-beat 1.2s linear 1.6s infinite;
+  }
+  [data-motion] .feature-scene.motion-entered .tab-render {
+    animation: tab-beat 1.2s linear 2.2s infinite;
+  }
+  [data-motion] .feature-scene.motion-entered .frame-counter::after {
+    animation: frame-count 12000s steps(10000, end) 1.6s infinite both;
+  }
+  /* 04 · Testing: the two boxes keep colliding. */
+  [data-motion] .box-a {
+    animation: aabb-sweep-a 4.6s ease-in-out infinite;
+  }
+  [data-motion] .box-b {
+    animation: aabb-sweep-b 4.6s ease-in-out infinite;
+  }
+  [data-motion] .box-hit {
+    animation: aabb-hit 4.6s ease-in-out infinite;
+  }
+  /* Paused by the visitor, or scrolled out of view (WCAG 2.2.2). */
+  :is([data-motion='paused'], [data-offscreen]) .feature *,
+  :is([data-motion='paused'], [data-offscreen]) .feature *::before,
+  :is([data-motion='paused'], [data-offscreen]) .feature *::after {
+    animation-play-state: paused !important;
   }
   /* Power-on: a single phosphor sweep down the hero screen as the page opens. */
   .hero-media::before {
@@ -132,14 +183,96 @@
       translate: 0 0;
     }
     50% {
-      translate: 0 -18px;
+      translate: 0 -12px;
     }
   }
-  @keyframes cycle-step {
-    40% {
-      background: var(--surface-2);
+  @keyframes grid-scroll {
+    to {
+      background-position: 0 35px;
+    }
+  }
+  @keyframes render-texture {
+    0%,
+    30% {
+      opacity: 0;
+      scale: 1.08;
+    }
+    38%,
+    92% {
+      opacity: 1;
+      scale: 1;
+    }
+    100% {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+  @keyframes render-effects {
+    0%,
+    62% {
+      opacity: 0;
+    }
+    72%,
+    90% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes render-bloom {
+    0%,
+    62%,
+    100% {
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    74%,
+    88% {
+      filter: drop-shadow(0 0 12px var(--bloom));
+    }
+  }
+  @keyframes render-phase {
+    0%,
+    30% {
       color: var(--accent);
-      translate: 0 -4px;
+      text-shadow: var(--text-glow);
+    }
+    34%,
+    100% {
+      color: var(--muted);
+      text-shadow: none;
+    }
+  }
+  @keyframes tab-once {
+    from {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      box-shadow: var(--glow);
+    }
+  }
+  @keyframes tab-beat {
+    0%,
+    44% {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      box-shadow: var(--glow);
+    }
+    50%,
+    100% {
+      border-color: var(--border);
+      background: transparent;
+      color: var(--accent);
+      box-shadow: none;
+    }
+  }
+  @keyframes frame-count {
+    from {
+      --frame: 1;
+    }
+    to {
+      --frame: 10001;
     }
   }
   @keyframes crt-sweep {

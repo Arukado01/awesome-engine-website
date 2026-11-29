@@ -493,7 +493,6 @@
   "Runner: Gameplay · carrera y obstáculos": "Runner：ゲームプレイ · ランニングと障害物",
   "Rutas por terreno": "地形に応じた経路",
   "S": "S",
-  "SCENE → TEXTURE → EFFECTS": "シーン → テクスチャ → エフェクト",
   "SFML": "SFML",
   "Saltar al contenido": "本文へスキップ",
   "Salto entre obstáculos": "障害物の間をジャンプ",
@@ -806,5 +805,10 @@
   "Objetivo ae_save_manager_tests con el caso core.save_manager, sin abrir una ventana.": "ae_save_manager_tests ターゲットがウィンドウを開かずに core.save_manager ケースを実行します。",
   "CTest · TempWorkspace": "CTest · TempWorkspace",
   "Guardado y persistencia": "セーブと永続化",
-  "Configuración del motor": "エンジンの設定"
+  "Configuración del motor": "エンジンの設定",
+  "SCENE": "シーン",
+  "TEXTURE": "テクスチャ",
+  "EFFECTS": "エフェクト",
+  "Pausar animaciones": "アニメーションを一時停止",
+  "Reanudar animaciones": "アニメーションを再開"
 }

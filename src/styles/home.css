@@ -351,6 +351,22 @@ html:lang(fr) .hero h1 {
     16px 16px 0 0 var(--mint);
   opacity: 0.8;
 }
+/* The RenderTexture the scene is drawn into: it appears during the TEXTURE phase and carries
+   the monitor scanlines during EFFECTS. Centred like the planes by the flex container. */
+.render-frame {
+  position: absolute;
+  width: min(21rem, 78%);
+  height: 10.5rem;
+  border: 1px dashed var(--accent-line);
+  opacity: 0;
+}
+.render-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--scanlines-ui);
+  opacity: 0;
+}
 .render-caption {
   position: absolute;
   bottom: 1rem;
@@ -361,19 +377,44 @@ html:lang(fr) .hero h1 {
 .scene-tabs {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem;
   margin: 1.5rem 0 0.25rem;
 }
-.scene-tabs span {
+.scene-tab {
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   color: var(--accent);
   font: var(--text-xs) var(--font-mono);
 }
-.scene-tabs span:nth-child(2) {
+/* Still frame: the scene is mid-loop, inside Update(). */
+.tab-update {
   border-color: var(--accent-line);
   background: var(--accent-soft);
+}
+/* Each arrow travels with the step it leads to, so narrow cards never wrap it alone. */
+.scene-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.scene-step > i {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-style: normal;
+}
+/* Frame number of the running loop; shown only while the demo animates. */
+.frame-counter {
+  display: none;
+  margin-left: auto;
+  color: var(--muted);
+  font: var(--text-pixel-sm) / 1.2 var(--font-pixel);
+  letter-spacing: 0.06em;
+}
+.frame-counter::after {
+  content: '#' counter(frame, frame-number);
+  counter-reset: frame var(--frame);
 }
 .key-row {
   display: flex;
@@ -411,6 +452,44 @@ html:lang(fr) .hero h1 {
   padding-top: 1.5rem;
   border-top: 1px solid var(--border-soft);
   font-size: var(--text-sm);
+}
+.feature-more-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+/* Arcade PAUSE for the looping demos above (WCAG 2.2.2). */
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--edge);
+  color: var(--text-soft);
+  font: var(--text-pixel-sm) / 1.2 var(--font-pixel);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.motion-toggle:hover {
+  border-color: var(--accent-line);
+  color: var(--text);
+}
+.motion-toggle svg {
+  color: var(--accent);
+}
+.motion-toggle[data-playing='true'] .motion-play-icon,
+.motion-toggle[data-playing='false'] .motion-pause-icon {
+  display: none;
+}
+@supports (corner-shape: notch) {
+  .motion-toggle {
+    corner-shape: notch;
+  }
 }
 
 /* Architecture */
