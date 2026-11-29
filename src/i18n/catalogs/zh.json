@@ -493,7 +493,6 @@
   "Runner: Gameplay · carrera y obstáculos": "Runner：游戏过程 · 奔跑与障碍",
   "Rutas por terreno": "地形寻路",
   "S": "S",
-  "SCENE → TEXTURE → EFFECTS": "场景 → 纹理 → 效果",
   "SFML": "SFML",
   "Saltar al contenido": "跳至正文",
   "Salto entre obstáculos": "障碍间跳跃",
@@ -806,5 +805,10 @@
   "Objetivo ae_save_manager_tests con el caso core.save_manager, sin abrir una ventana.": "ae_save_manager_tests 目标在不打开窗口的情况下运行 core.save_manager 用例。",
   "CTest · TempWorkspace": "CTest · TempWorkspace",
   "Guardado y persistencia": "保存与持久化",
-  "Configuración del motor": "引擎配置"
+  "Configuración del motor": "引擎配置",
+  "SCENE": "场景",
+  "TEXTURE": "纹理",
+  "EFFECTS": "效果",
+  "Pausar animaciones": "暂停动画",
+  "Reanudar animaciones": "继续播放动画"
 }

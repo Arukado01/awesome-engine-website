@@ -38,5 +38,7 @@
   "deliveryUncertain": "No pudimos confirmar la entrega del mensaje. Iniciar otro envío podría duplicarlo.",
   "securityError": "La verificación de seguridad no es válida. Complétala de nuevo.",
   "pauseRunner": "Pausar animación de Runner",
-  "playRunner": "Reproducir animación de Runner"
+  "playRunner": "Reproducir animación de Runner",
+  "pauseFeatures": "Pausar animaciones",
+  "playFeatures": "Reanudar animaciones"
 }

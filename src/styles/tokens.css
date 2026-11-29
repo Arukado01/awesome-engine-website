@@ -93,7 +93,10 @@
   --glow: 0 0 28px -6px #c2b2ff8c;
   --text-glow: 0 0 26px #c2b2ff66;
   --screen-glow: 0 0 0 1px #c2b2ff2e, 0 0 80px -28px #c2b2ffa6;
+  --bloom: #c2b2ffb3;
   --scanlines: repeating-linear-gradient(to bottom, transparent 0 2px, #0000003d 2px 3px);
+  /* Scanlines drawn on page surfaces (the hero screen keeps --scanlines in both themes). */
+  --scanlines-ui: var(--scanlines);
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -136,6 +139,8 @@
   --glow: 0 0 #0000;
   --text-glow: none;
   --screen-glow: 0 0 0 1px #6240c326;
+  --bloom: #6240c359;
+  --scanlines-ui: repeating-linear-gradient(to bottom, transparent 0 2px, #2b2d4a14 2px 3px);
   color-scheme: light;
 }
 /* Japanese and Chinese labels fall back to the system face, which runs wider at the same size. */

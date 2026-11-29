@@ -493,7 +493,6 @@
   "Runner: Gameplay · carrera y obstáculos": "Runner: Gameplay · corrida e obstáculos",
   "Rutas por terreno": "Rotas pelo terreno",
   "S": "S",
-  "SCENE → TEXTURE → EFFECTS": "SCENE → TEXTURE → EFFECTS",
   "SFML": "SFML",
   "Saltar al contenido": "Pular para o conteúdo",
   "Salto entre obstáculos": "Salto entre obstáculos",
@@ -806,5 +805,10 @@
   "Objetivo ae_save_manager_tests con el caso core.save_manager, sin abrir una ventana.": "Alvo ae_save_manager_tests com o caso core.save_manager, sem abrir uma janela.",
   "CTest · TempWorkspace": "CTest · TempWorkspace",
   "Guardado y persistencia": "Salvamento e persistência",
-  "Configuración del motor": "Configuração do motor"
+  "Configuración del motor": "Configuração do motor",
+  "SCENE": "SCENE",
+  "TEXTURE": "TEXTURE",
+  "EFFECTS": "EFFECTS",
+  "Pausar animaciones": "Pausar animações",
+  "Reanudar animaciones": "Retomar animações"
 }
