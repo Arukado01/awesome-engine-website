@@ -111,28 +111,7 @@ const systems = [
       </p>
     </div>
   </section>
-  <section class="section system-section">
-    <div class="container">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">Capacidades verificadas</span>
-          <h2>Lo que ya puedes explorar.</h2>
-        </div>
-        <span class="pill live">Base pública: 61a3244</span>
-      </div>
-      <div class="systems">
-        {systems.map(([title, description, doc], i) => (
-          <a href={`/docs/${doc}/`} class="system-row">
-            <span class="system-number">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{title}</h3>
-            <p>{description}</p>
-            <span class="pill live">Implementada</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+  <hr class="section-divider" />
   <section class="section container" id="arquitectura">
     <div class="section-heading">
       <div>
@@ -211,6 +190,28 @@ const systems = [
   <div class="section container">
     <TestingSection />
   </div>
+  <section class="section system-section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Capacidades verificadas</span>
+          <h2>Lo que ya puedes explorar.</h2>
+        </div>
+        <span class="pill live">Base pública: 61a3244</span>
+      </div>
+      <div class="systems">
+        {systems.map(([title, description, doc], i) => (
+          <a href={`/docs/${doc}/`} class="system-row">
+            <span class="system-number">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <span class="pill live">Implementada</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
   <section class="section tech-section" id="tecnologias">
     <div class="container">
       <div class="section-heading">
