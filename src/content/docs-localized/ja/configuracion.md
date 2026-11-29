@@ -58,7 +58,7 @@ category: はじめに
 
 アプリケーションを終了した状態で JSON を編集し、リポジトリのルートから再起動します。設定は起動時に読み込まれます。ファイルの自動再読み込みや、これらの値を書き込む設定パネルはありません。
 
-例と同じキーと型を保ってください。パーサーには検証用スキーマも、すべての項目に対する代替値もありません。ファイルが存在しない場合、JSON が不正な場合、必須キーが不正な場合は、起動できないことがあります。
+例と同じキーと型を保ってください。ファイルがない場合や JSON が不正な場合でも起動は妨げられず、エンジンはすべて既定値を使います。キーが欠けている、型が違う、範囲外のいずれかの場合は、そのキーだけが既定値になり、ほかの値は保持されます。問題は起動時にファイル・項目・原因とともにログに記録されます。例: `Content/Config.json: field 'globalVolume' must be between 0 and 100 (found 150); using the default value`。
 
 `windowSize` は各ゲームの基準サイズです。ウィンドウのサイズを変更すると、描画は実際のサイズに合わせて調整され、基準の座標と縦横比は保たれます。
 
@@ -66,7 +66,7 @@ category: はじめに
 
 ## 各ゲームの設定
 
-`games` でメニューに表示するゲームと順序を指定します。`name` は `SceneFactory` の登録キー、`title` は表示名、`controls` は操作説明です。項目を1つ以上残し、編集後に再起動してください。
+`games` でメニューに表示するゲームと順序を指定します。`name` は `SceneFactory` の登録キー、`title` は表示名、`controls` は操作説明です。項目を1つ以上残し、編集後に再起動してください。`name`・`title`・`controls` のいずれかが文字列でない項目はメニューから除外されます。`name` が登録済みのシーンと一致しない場合、ボタンは表示されますが何も起きません。どちらの場合も起動時にログで通知されます。
 
 ルールは `Games/Include/Config` にあり、変更後は再ビルドが必要です。`Engine` は `Menu` シーンを開きます。
 
@@ -81,5 +81,6 @@ category: はじめに
 ## 参照ソース
 
 - [Config.json の元の値](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json)。
-- [EngineConfig の読み込み](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/EngineConfig.cpp)。
+- [EngineConfig の読み込み](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp)。
+- [起動時のシーン登録](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp)。
 - [デルタ時間の計算](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp)。

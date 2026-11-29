@@ -54,12 +54,15 @@ CursorManager bewegt den Cursor mit dem Stick unter Berücksichtigung von `joyst
 | Eingabe | Aktion |
 | --- | --- |
 | F12 | Eine PNG-Aufnahme speichern. |
-| Alt + Eingabetaste | Vollbild umschalten. Die Eingabetaste am Ziffernblock funktioniert ebenfalls. |
+| Alt + Eingabetaste | Vollbild zur Probe umschalten, mit Bestätigung. Die Eingabetaste am Ziffernblock funktioniert ebenfalls. |
+| Eingabetaste | Den ausstehenden Anzeigemodus behalten und speichern. Ohne ausstehende Änderung erreicht sie die Szene wie jede andere Taste. |
 | R | Die aktive Szene neu starten. |
-| Escape / Start am Controller | Das Pausenmenü während eines Spiels ein- oder ausblenden. |
+| Escape / Start am Controller | Das Pausenmenü während eines Spiels ein- oder ausblenden. Bei einer ausstehenden Anzeigeänderung diese zurücknehmen. |
 | M / Select am Controller | Zum Hauptmenü zurückkehren. |
 
-Die Tastenkürzel werden in `EngineVisitor` verarbeitet. Bei Fokusverlust wird die Szene pausiert. Bei Rückkehr des Fokus wird sie nur fortgesetzt, wenn das Overlay nicht mehr geöffnet ist.
+Die Tastenkürzel werden in `EngineVisitor` verarbeitet. Bei Fokusverlust wird die Szene pausiert. Bei Rückkehr des Fokus wird sie nur fortgesetzt, wenn weder das Overlay noch die Bestätigung des Anzeigemodus geöffnet ist.
+
+Alt + Eingabetaste wendet den neuen Modus zur Probe an und öffnet ein Fenster mit einem 10-Sekunden-Countdown, der in Echtzeit läuft, auch wenn die Szene pausiert ist. Die Eingabetaste oder die Schaltfläche Mantener behalten den Modus und speichern ihn in `Content/Save.json`; Escape, Start, die Schaltfläche Revertir, ein weiteres Alt + Eingabetaste oder das Ende der Frist stellen den vorherigen wieder her. Der bestätigte Modus wird beim nächsten Start ohne erneute Nachfrage angewendet.
 
 <span id="audio-de-la-revisión-de-referencia" aria-hidden="true"></span>
 
@@ -105,5 +108,7 @@ Das Overlay erstellt Buttons mithilfe von `magic_enum` aus `OverlaySelection`. D
 - [Controller-Zuordnung](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Utils/InputBindings.cpp).
 - [AudioManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/AudioManager.cpp).
 - [GuiManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/GuiManager.cpp).
+- [Globale Tastenkürzel](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineVisitor.cpp).
+- [Bestätigung des Anzeigemodus](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
 
 - [AudioGroup](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Managers/AudioGroup.h).

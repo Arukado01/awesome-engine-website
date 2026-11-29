@@ -35,7 +35,7 @@ Starte es aus dem Stammverzeichnis neben `Content`:
 
 Wechsle vorher nicht in das Verzeichnis `Build`. Konfiguration, Shader, Texturen, Schriften und Sounds nutzen relative Pfade. Prüfe außerdem, ob die Namen genau mit den Dateien deiner Kopie übereinstimmen.
 
-Ungültiges JSON oder ein fehlender Pflichtschlüssel können den Start stoppen. Vergleiche mit der [Referenzdatei](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json) und behalte die erwarteten Typen bei.
+Ohne `Config.json` oder mit ungültigem JSON startet die Engine trotzdem mit Standardwerten und meldet es im Protokoll; außerhalb des Stammverzeichnisses erscheint zum Beispiel `Content/Config.json: cannot open the file; using default settings`. Ein Schlüssel mit anderem Typ oder außerhalb seines Bereichs verliert nur seinen eigenen Wert. Vergleiche mit der [Referenzdatei](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json) und behalte die erwarteten Typen bei.
 
 <span id="fallos-en-sistemas-sensibles-a-mayúsculas" aria-hidden="true"></span>
 
@@ -53,7 +53,9 @@ Windows kann diese Unterschiede in seiner üblichen Konfiguration tolerieren. An
 
 ## Ein Spiel fehlt im Menü
 
-Prüfe, ob `games` mindestens einen Eintrag in `Content/Config.json` enthält und `name` genau mit dem Schlüssel in `SceneFactory` übereinstimmt. Starte die Engine nach dem Speichern neu.
+Prüfe, ob `games` mindestens einen Eintrag in `Content/Config.json` enthält und `name`, `title` und `controls` Text sind: Ein Eintrag mit anderem Typ wird übersprungen, und das Protokoll nennt ihn. Starte die Engine nach dem Speichern neu.
+
+Erscheint das Spiel, aber seine Schaltfläche bewirkt nichts, stimmt `name` nicht genau mit dem Schlüssel in `SceneFactory` überein; das Protokoll warnt beim Start davor.
 
 <span id="el-juego-se-pausa-al-cambiar-de-ventana" aria-hidden="true"></span>
 
@@ -111,6 +113,7 @@ Gib beim Erstellen eines Issues im [Repository](https://github.com/Arukado01/Awe
 ## Quellen
 
 - [Build-Konfiguration](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt).
-- [Verhalten von Engine](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp).
+- [Verhalten von Engine](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
+- [Diagnosen von Config.json](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp).
 - [Tatsächliches Szenenregister](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp).
 - [Persistenz mit SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Source/Managers/SaveManager.cpp).

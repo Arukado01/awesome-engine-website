@@ -54,12 +54,15 @@ O CursorManager permite mover o cursor com o analógico, respeitando `joystickDe
 | Entrada | Ação |
 | --- | --- |
 | F12 | Salvar uma captura PNG. |
-| Alt + Enter | Alternar tela cheia. Também funciona com Enter do teclado numérico. |
+| Alt + Enter | Alternar tela cheia em teste, com confirmação. Também funciona com Enter do teclado numérico. |
+| Enter | Manter o modo de tela pendente e guardá-lo. Sem mudança pendente, chega à cena como qualquer tecla. |
 | R | Reiniciar a cena ativa. |
-| Escape / Start do controle | Alternar o painel de pausa durante a partida. |
+| Escape / Start do controle | Alternar o painel de pausa durante a partida. Com uma mudança de tela pendente, reverte-a. |
 | M / Select do controle | Voltar ao menu principal. |
 
-Os atalhos são processados em `EngineVisitor`. A perda de foco pausa a cena. Ao recuperar o foco, ela só é retomada se a sobreposição não continuar aberta.
+Os atalhos são processados em `EngineVisitor`. A perda de foco pausa a cena. Ao recuperar o foco, ela só é retomada se nem a sobreposição nem a confirmação de tela continuarem abertas.
+
+Alt + Enter aplica o novo modo em teste e abre uma janela com contagem regressiva de 10 segundos, medidos em tempo real mesmo com a cena em pausa. Enter ou o botão Mantener mantêm o modo e o guardam em `Content/Save.json`; Escape, Start, o botão Revertir, outro Alt + Enter ou o fim do prazo devolvem o anterior. O modo confirmado é aplicado na próxima inicialização sem perguntar de novo.
 
 <span id="audio-de-la-revisión-de-referencia" aria-hidden="true"></span>
 
@@ -105,5 +108,7 @@ A sobreposição cria botões a partir de `OverlaySelection` usando `magic_enum`
 - [Mapeamento de controles](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Utils/InputBindings.cpp).
 - [AudioManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/AudioManager.cpp).
 - [GuiManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/GuiManager.cpp).
+- [Atalhos globais](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineVisitor.cpp).
+- [Confirmação de tela](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
 
 - [AudioGroup](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Managers/AudioGroup.h).

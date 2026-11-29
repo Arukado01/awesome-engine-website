@@ -35,7 +35,7 @@ CMake 使用 FetchContent 下载依赖项。连接、代理或 Git 错误可能�
 
 不要先切换到 `Build` 目录。配置、着色器、纹理、字体和音效都使用相对路径。还要确认名称与当前副本中的文件完全一致。
 
-无效的 JSON 或缺少必填键可能阻止启动。请对照[参考文件](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json)，并保持预期的数据类型。
+缺少 `Config.json` 或 JSON 无效时，引擎仍会以默认值启动，并在日志中说明；例如在根目录之外运行时会出现 `Content/Config.json: cannot open the file; using default settings`。类型不同或超出范围的键只会失去自身的值。请对照[参考文件](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json)，并保持预期的数据类型。
 
 <span id="fallos-en-sistemas-sensibles-a-mayúsculas" aria-hidden="true"></span>
 
@@ -53,7 +53,9 @@ Windows 的常见配置可能允许这种差异，其他系统则可能拒绝。
 
 ## 菜单中看不到某款游戏
 
-检查 `Content/Config.json` 的 `games` 至少有一项，并确认 `name` 与 `SceneFactory` 的注册键完全一致。保存后重启引擎。
+检查 `Content/Config.json` 的 `games` 至少有一项，并确认 `name`、`title` 和 `controls` 都是文本：类型不同的条目会被跳过，日志会指出是哪一项。保存后重启引擎。
+
+如果游戏出现了但按钮不起作用，说明 `name` 与 `SceneFactory` 的注册键不完全一致；引擎会在启动时在日志中发出警告。
 
 <span id="el-juego-se-pausa-al-cambiar-de-ventana" aria-hidden="true"></span>
 
@@ -111,6 +113,7 @@ F12 将截图保存在 `Content/Screenshots`。请检查写入权限和可用空
 ## 源码参考
 
 - [构建配置](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt)。
-- [Engine 行为](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp)。
+- [Engine 行为](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp)。
+- [Config.json 诊断](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp)。
 - [实际场景注册](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp)。
 - [SaveManager 持久化](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Source/Managers/SaveManager.cpp)。

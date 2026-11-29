@@ -35,7 +35,7 @@ Lancez-le depuis la racine, à côté de `Content` :
 
 Ne vous placez pas d’abord dans le répertoire `Build`. La configuration, les shaders, textures, polices et sons utilisent des chemins relatifs. Vérifiez aussi que les noms correspondent exactement aux fichiers de votre copie.
 
-Un JSON invalide ou une clé obligatoire absente peut interrompre le démarrage. Comparez avec le [fichier de référence](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json) et conservez les types attendus.
+Sans `Config.json`, ou avec un JSON invalide, le moteur démarre quand même avec les valeurs par défaut et le signale dans le journal ; par exemple, lancé hors de la racine, il affiche `Content/Config.json: cannot open the file; using default settings`. Une clé d’un autre type ou hors de sa plage ne perd que sa propre valeur. Comparez avec le [fichier de référence](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json) et conservez les types attendus.
 
 <span id="fallos-en-sistemas-sensibles-a-mayúsculas" aria-hidden="true"></span>
 
@@ -53,7 +53,9 @@ Windows peut tolérer ces différences dans sa configuration habituelle. D’aut
 
 ## Un jeu manque dans le menu
 
-Vérifiez que `games` contient au moins une entrée dans `Content/Config.json` et que `name` correspond exactement à la clé de `SceneFactory`. Redémarrez le moteur après enregistrement.
+Vérifiez que `games` contient au moins une entrée dans `Content/Config.json` et que `name`, `title` et `controls` sont du texte : une entrée d’un autre type est ignorée et le journal indique laquelle. Redémarrez le moteur après enregistrement.
+
+Si le jeu apparaît mais que son bouton ne fait rien, `name` ne correspond pas exactement à la clé de `SceneFactory` ; le journal le signale au démarrage.
 
 <span id="el-juego-se-pausa-al-cambiar-de-ventana" aria-hidden="true"></span>
 
@@ -111,6 +113,7 @@ Lors de l’ouverture d’un ticket dans le [dépôt](https://github.com/Arukado
 ## Sources
 
 - [Configuration de compilation](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt).
-- [Comportement d’Engine](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp).
+- [Comportement d’Engine](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
+- [Diagnostics de Config.json](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp).
 - [Registre réel des scènes](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp).
 - [Persistance de SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Source/Managers/SaveManager.cpp).

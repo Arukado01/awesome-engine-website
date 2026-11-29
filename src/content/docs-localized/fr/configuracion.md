@@ -58,7 +58,7 @@ La limite de 120 images est un réglage, **pas une mesure de performances**. Ell
 
 Modifiez le JSON lorsque l’application est fermée, puis relancez-la depuis la racine du dépôt. La configuration est chargée au démarrage ; il n’existe ni rechargement automatique du fichier ni panneau de préférences écrivant ces valeurs.
 
-Conservez les clés et les types de l’exemple. Le parseur ne fournit pas de schéma de validation ni de valeurs de remplacement pour tous les champs. Un fichier absent, un JSON invalide ou une clé obligatoire incorrecte peuvent empêcher le démarrage.
+Conservez les clés et les types de l’exemple. Un fichier absent ou un JSON invalide n’empêche pas le démarrage : le moteur utilise toutes les valeurs par défaut. Si une clé manque, a un autre type ou sort de sa plage, seule cette clé prend sa valeur par défaut et le reste est conservé. Chaque problème est consigné dans le journal au démarrage, avec le fichier, le champ et la cause, par exemple `Content/Config.json: field 'globalVolume' must be between 0 and 100 (found 150); using the default value`.
 
 `windowSize` définit la taille de référence utilisée par les jeux. Quand la fenêtre change de taille, le moteur adapte le rendu à sa taille réelle et conserve les coordonnées et proportions de référence.
 
@@ -66,7 +66,7 @@ Conservez les clés et les types de l’exemple. Le parseur ne fournit pas de sc
 
 ## Configuration de chaque jeu
 
-La liste `games` définit les jeux du menu et leur ordre. `name` doit correspondre à la clé de `SceneFactory`. `title` est le libellé et `controls` le texte d’aide. Conservez au moins une entrée et redémarrez le moteur après modification.
+La liste `games` définit les jeux du menu et leur ordre. `name` doit correspondre à la clé de `SceneFactory`. `title` est le libellé et `controls` le texte d’aide. Conservez au moins une entrée et redémarrez le moteur après modification. Une entrée dont `name`, `title` ou `controls` n’est pas du texte est retirée du menu ; si `name` ne correspond à aucune scène enregistrée, son bouton apparaît mais ne fait rien. Le journal signale les deux cas au démarrage.
 
 Les règles de chaque jeu se trouvent dans `Games/Include/Config`. Toute modification exige une recompilation. `Engine` lance la scène `Menu`.
 
@@ -81,5 +81,6 @@ Le sélecteur clair, sombre ou système de ce site ne modifie que son interface 
 ## Sources
 
 - [Valeurs d’origine de Config.json](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json).
-- [Lecture d’EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/EngineConfig.cpp).
+- [Lecture d’EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp).
+- [Enregistrement des scènes au démarrage](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
 - [Calcul du delta time](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp).

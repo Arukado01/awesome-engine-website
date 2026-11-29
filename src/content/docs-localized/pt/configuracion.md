@@ -58,7 +58,7 @@ O limite de 120 quadros é uma configuração, **não uma medição de desempenh
 
 Modifique o JSON com o aplicativo fechado e execute-o novamente a partir da raiz do repositório. A configuração é carregada na inicialização; não há recarregamento automático do arquivo nem painel de preferências que escreva esses valores.
 
-Preserve as chaves e os tipos do exemplo. O parser não implementa um esquema de validação nem valores alternativos para todos os campos. Um arquivo ausente, JSON inválido ou uma chave obrigatória incorreta pode impedir a inicialização.
+Preserve as chaves e os tipos do exemplo. Um arquivo ausente ou com JSON inválido não impede a inicialização: o motor usa todos os valores padrão. Se uma chave falta, tem outro tipo ou fica fora do seu intervalo, só essa chave recebe o valor padrão e o resto é mantido. Cada problema fica no log ao iniciar, com o arquivo, o campo e a causa, por exemplo `Content/Config.json: field 'globalVolume' must be between 0 and 100 (found 150); using the default value`.
 
 `windowSize` define o tamanho de referência usado pelos jogos. Ao redimensionar a janela, o motor adapta a renderização ao tamanho real e preserva as coordenadas e proporções do projeto.
 
@@ -66,7 +66,7 @@ Preserve as chaves e os tipos do exemplo. O parser não implementa um esquema de
 
 ## Configuração de cada jogo
 
-A lista `games` define os jogos do menu e sua ordem. `name` deve corresponder à chave em `SceneFactory`. `title` é o rótulo e `controls` é o texto de ajuda. Mantenha ao menos uma entrada e reinicie o motor após editar o arquivo.
+A lista `games` define os jogos do menu e sua ordem. `name` deve corresponder à chave em `SceneFactory`. `title` é o rótulo e `controls` é o texto de ajuda. Mantenha ao menos uma entrada e reinicie o motor após editar o arquivo. Uma entrada cujo `name`, `title` ou `controls` não seja texto fica fora do menu; se `name` não corresponde a nenhuma cena registrada, o botão aparece, mas não faz nada. O log avisa dos dois casos ao iniciar.
 
 As regras de cada jogo ficam em `Games/Include/Config` e exigem recompilação após mudanças. O `Engine` inicia a cena `Menu`.
 
@@ -81,5 +81,6 @@ O seletor claro, escuro ou sistema deste site altera apenas sua interface web. O
 ## Fontes
 
 - [Valores originais de Config.json](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json).
-- [Leitura do EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/EngineConfig.cpp).
+- [Leitura do EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp).
+- [Registro de cenas na inicialização](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
 - [Cálculo do delta time](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp).
