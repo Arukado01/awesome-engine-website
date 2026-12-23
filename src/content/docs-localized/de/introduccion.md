@@ -9,21 +9,21 @@ category: Erste Schritte
 
 ## Eine 2D-Engine, die du von innen erkunden kannst
 
-Awesome Engine ist eine in **C++20** geschriebene Spiele-Engine auf Basis von SFML. Ihr Kern verbindet Szenen mit Diensten für Rendering, Ressourcen, Eingabe, Audio, Benutzeroberflächen und Persistenz. Die Spiele im Repository zeigen die Verwendung dieser Dienste aus C++.
+Awesome Engine ist eine in **C++20** geschriebene Spiele-Engine auf Basis von SFML. Ihr Kern verbindet Szenen mit Diensten für Rendering, Ressourcen, Eingabe, Audio, Benutzeroberflächen und Persistenz. Die Demos in AwesomeDemos zeigen die Verwendung dieser Dienste aus C++.
 
-Diese Dokumentation verwendet den [Commit `61a3244`](https://github.com/Arukado01/AwesomeEngine/tree/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2) als öffentliche Referenz. Seit Commit `865759c` gehören die neun Spiele nicht mehr zur Engine: Sie bilden das Projekt AwesomeDemos, das gegen sie gebaut wird.
+Diese Dokumentation verwendet den [Commit `5a9adff`](https://github.com/Arukado01/AwesomeEngine/tree/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52) als öffentliche Referenz. Seit Commit `a706f69` gehören die neun Spiele nicht mehr zur Engine: Sie bilden das Projekt AwesomeDemos, das gegen sie gebaut wird.
 
 <span id="lo-que-encontrarás" aria-hidden="true"></span>
 
 ## Was du findest
 
-- **Neun Spielszenen:** Bounce, Clicker, MemoryCard, TicTacToe, MineSweeper, Runner, Tetris, Pong und Breakout. Die Engine startet im Hauptmenü.
+- **Neun Demos:** Bounce, Clicker, MemoryCard, TicTacToe, MineSweeper, Runner, Tetris, Pong und Breakout, in AwesomeDemos. Ohne andere Angabe startet die Engine in ihrem Hauptmenü.
 - **2D-Rendering:** darstellbare SFML-Objekte, Zwischentexturen und die Nachbearbeitung mit Bloom und Monitor.
 - **Aktionsbasierte Eingabe:** Tastatur, Maus und Controller mit mehreren Belegungen für dieselbe Aktion.
 - **Gemeinsame Dienste:** Ressourcen, Zeit, Audio, Partikel, JSON-Speicherung und PNG-Aufnahmen.
 - **TGUI-Oberfläche:** Widgets und ein Pausen-Overlay, die in die Fensterereignisse eingebunden sind.
 
-Diese Systeme werden über `EngineContext` verbunden. Jedes Spiel implementiert die Schnittstelle `Scene` und verwaltet seine eigenen Objekte und Regeln. Die dokumentierte Revision enthält weder eine ECS-Architektur noch einen visuellen Editor.
+Diese Systeme werden über `EngineContext` verbunden. Jedes Spiel implementiert die Schnittstelle `Scene` und verwaltet seine eigenen Objekte und Regeln. Es gibt keine ECS-Architektur. Der Editor und CharacterLab sind eigene Werkzeuge, die mit `AE_BUILD_EDITOR` gebaut werden.
 
 <span id="el-recorrido-recomendado" aria-hidden="true"></span>
 
@@ -54,13 +54,13 @@ Diese Systeme werden über `EngineContext` verbunden. Jedes Spiel implementiert 
 
 Das Repository enthält eine Arbeitskonfiguration für **Windows mit MinGW, Ninja und GDB**. Das Audit bestätigt weder Kompilierung noch Ausführung unter Linux, macOS, auf Mobilgeräten oder im Browser. Die verwendeten Bibliotheken allein belegen keine vollständige Plattformkompatibilität der Engine.
 
-Der Engine-Code steht unter der [MIT-Lizenz](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/LICENSE.md). Die Einträge im Änderungsverlauf beziehen sich auf echte Commits, nicht auf erfundene Release-Versionen.
+Der Engine-Code steht unter der [MIT-Lizenz](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/LICENSE.md). Die Einträge im Änderungsverlauf beziehen sich auf echte Commits, nicht auf erfundene Release-Versionen.
 
 <span id="fuentes" aria-hidden="true"></span>
 
 ## Quellen
 
-- [Abhängigkeiten und Build-Optionen](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt).
-- [Registrierung der Szenen](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp).
-- [Dienste von EngineContext](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Core/EngineContext.h).
-- [Entfernung der Demos](https://github.com/Arukado01/AwesomeEngine/commit/865759cad90155619a36c4e16a507fd6630a9e4f).
+- [Abhängigkeiten und Build-Optionen](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/CMakeLists.txt).
+- [Registrierung der Szenen](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Scene/ProjectSceneFactory.cpp).
+- [Dienste von EngineContext](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Core/EngineContext.h).
+- [Entfernung der Demos](https://github.com/Arukado01/AwesomeEngine/commit/a706f69fc004d4b9a53a1f00d7688fe926c48964).

@@ -33,7 +33,7 @@ struct Axis {
 using Binding = std::variant<Keyboard, Mouse, Gamepad, Axis>;
 ```
 
-Esses tipos pertencem ao namespace `Input`. A consulta verifica o estado atual, não detecta automaticamente o instante em que um botão foi pressionado. Para eventos discretos, as cenas também dispõem de `OnEvent`.
+Esses tipos pertencem ao namespace `Input`. `Pressed` consulta o estado atual; `JustPressed` e `JustReleased` indicam a transição ocorrida no quadro, calculada logo antes de `Scene::Update`. Para eventos discretos, as cenas também dispõem de `OnEvent`.
 
 Os eixos são normalizados dividindo seu valor por 100 e comparados com o limiar positivo ou negativo configurado. O Engine limpa os bindings ao mudar de cena; cada jogo deve configurar os seus novamente ao iniciar.
 
@@ -41,11 +41,11 @@ Os eixos são normalizados dividindo seu valor por 100 e comparados com o limiar
 
 ## Controles e cursor
 
-O código contém tabelas de botões lógicos para Xbox e PlayStation. Ele seleciona a tabela Xbox ao identificar o fabricante Microsoft e usa a tabela PlayStation nos demais casos. Essa heurística não garante o mesmo mapeamento para todos os controles.
+O código contém tabelas de botões lógicos para Xbox e PlayStation; o perfil genérico usa cada botão físico como está. Com o perfil `Auto`, o padrão, ele seleciona a tabela Xbox ao identificar o fabricante Microsoft e a tabela PlayStation nos demais casos. O jogador pode fixar outro perfil nas preferências do controle, que o motor salva em `Save.json`. Essa heurística não garante o mesmo mapeamento para todos os controles.
 
-Os gatilhos L2/R2 não têm botão na tabela Xbox: sua entrada aparece como indisponível nesse mapeamento de botões. Eixos são um tipo de binding independente.
+Os gatilhos L2/R2 não têm botão na tabela Xbox, então um binding de botão L2 ou R2 é lido dos gatilhos: no Windows, por XInput se o controle for da Microsoft; caso contrário, do eixo Z compartilhado, ou de Z e R se as preferências separarem os gatilhos. Eixos são um tipo de binding independente.
 
-O CursorManager permite mover o cursor com o analógico, respeitando `joystickDeadzone`. Ele também converte a posição do mouse para as coordenadas de uma vista. O GuiManager transforma o botão lógico South em eventos de clique para os widgets.
+O CursorManager move o cursor com o analógico esquerdo, com a zona morta, a sensibilidade e a inversão das preferências do controle. Ele também converte a posição do mouse para as coordenadas de uma vista. O GuiManager transforma o botão lógico South em eventos de clique para os widgets.
 
 <span id="atajos-globales" aria-hidden="true"></span>
 
@@ -60,7 +60,7 @@ O CursorManager permite mover o cursor com o analógico, respeitando `joystickDe
 | Escape / Start do controle | Alternar o painel de pausa durante a partida. Com uma mudança de tela pendente, reverte-a. |
 | M / Select do controle | Voltar ao menu principal. |
 
-Os atalhos são processados em `EngineVisitor`. A perda de foco pausa a cena. Ao recuperar o foco, ela só é retomada se nem a sobreposição nem a confirmação de tela continuarem abertas.
+Os atalhos são processados em `EngineVisitor`. Uma cena que declara `handlesPause` na sua `ScenePolicy` recebe Escape, Start, R, M e Select como qualquer tecla. A perda de foco pausa a cena. Ao recuperar o foco, ela só é retomada se nem a sobreposição nem a confirmação de tela continuarem abertas.
 
 Alt + Enter aplica o novo modo em teste e abre uma janela com contagem regressiva de 10 segundos, medidos em tempo real mesmo com a cena em pausa. Enter ou o botão Mantener mantêm o modo e o guardam em `Content/Save.json`; Escape, Start, o botão Revertir, outro Alt + Enter ou o fim do prazo devolvem o anterior. O modo confirmado é aplicado na próxima inicialização sem perguntar de novo.
 
@@ -103,12 +103,12 @@ A sobreposição cria botões a partir de `OverlaySelection` usando `magic_enum`
 
 ## Fontes
 
-- [Tipos de entrada](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/utils/InputBindings.h).
-- [Consulta de bindings](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/InputManager.cpp).
-- [Mapeamento de controles](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Utils/InputBindings.cpp).
-- [AudioManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/AudioManager.cpp).
-- [GuiManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/GuiManager.cpp).
-- [Atalhos globais](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineVisitor.cpp).
-- [Confirmação de tela](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
+- [Tipos de entrada](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Utils/InputBindings.h).
+- [Consulta de bindings](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/InputManager.cpp).
+- [Mapeamento de controles](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Utils/InputBindings.cpp).
+- [AudioManager](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/AudioManager.cpp).
+- [GuiManager](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/GuiManager.cpp).
+- [Atalhos globais](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/EngineVisitor.cpp).
+- [Confirmação de tela](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp).
 
-- [AudioGroup](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Managers/AudioGroup.h).
+- [AudioGroup](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Managers/AudioGroup.h).

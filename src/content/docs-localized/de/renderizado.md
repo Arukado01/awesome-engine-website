@@ -73,7 +73,7 @@ void RenderManager::ResetView() {
 }
 ```
 
-Damit wird auf die 2D-Ansichten von SFML zugegriffen. Es gibt weder einen `CameraManager`, eine 3D-Kamera noch eine automatische Verfolgung. `CursorManager` erlaubt die Abfrage der in eine `sf::View` umgerechneten Cursorposition.
+Damit wird auf die 2D-Ansichten von SFML zugegriffen. Es gibt weder einen `CameraManager` noch eine 3D-Kamera. Nur Dokumentszenen zentrieren die Ansicht auf das Objekt mit ihrer Hauptkamera; in anderen Szenen bewegt die Szene ihre Ansicht selbst. `CursorManager` erlaubt die Abfrage der in eine `sf::View` umgerechneten Cursorposition.
 
 `RenderManager::Resize` passt die Haupttexturen für Szene und Nachbearbeitung an die tatsächliche Fenstergröße an. `GetFitView` zentriert den Spielbereich und behält das Seitenverhältnis bei. Der Hintergrund füllt die übrige Fläche. Oberfläche und Zeiger verwenden dieselbe Ansicht wie die Szene.
 
@@ -110,11 +110,11 @@ ctx.animations.AdvanceGroup(group, ctx.time.GetDeltaTime());
 
 ## Quellen
 
-- [Pipeline von RenderManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/RenderManager.cpp).
-- [Bloom-Implementierung](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Graphics/Effects/EfflectBloom.cpp).
-- [Monitor-Shader](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Shaders/Monitor.frag).
-- [Partikel](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/ParticleManager.cpp).
+- [Pipeline von RenderManager](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/RenderManager.cpp).
+- [Bloom-Implementierung](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Graphics/Effects/EfflectBloom.cpp).
+- [Monitor-Shader](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Content/Shaders/Monitor.frag).
+- [Partikel](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/ParticleManager.cpp).
 
-- [AnimationManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Managers/AnimationManager.h).
-- [SpriteAnimator](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Graphics/SpriteAnimator/SpriteAnimator.h).
-- [CollisionManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Managers/CollisionManager.h).
+- [AnimationManager](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Managers/AnimationManager.h).
+- [SpriteAnimator](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Graphics/SpriteAnimator/SpriteAnimator.h).
+- [CollisionManager](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Managers/CollisionManager.h).

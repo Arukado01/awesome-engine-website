@@ -33,7 +33,7 @@ struct Axis {
 using Binding = std::variant<Keyboard, Mouse, Gamepad, Axis>;
 ```
 
-これらの型は `Input` 名前空間に属します。この問い合わせは現在の状態を調べるもので、押した瞬間を自動検出するものではありません。個別のイベントには、シーンの `OnEvent` も使用できます。
+これらの型は `Input` 名前空間に属します。`Pressed` は現在の状態を調べます。`JustPressed` と `JustReleased` は、そのフレームで押された瞬間と離された瞬間を返し、`Scene::Update` の直前に計算されます。個別のイベントには、シーンの `OnEvent` も使用できます。
 
 軸は値を 100 で割って正規化し、設定された正または負のしきい値と比較します。Engine はシーン変更時にバインディングを消去するため、各ゲームは開始時に自分の割り当てを再設定する必要があります。
 
@@ -41,11 +41,11 @@ using Binding = std::variant<Keyboard, Mouse, Gamepad, Axis>;
 
 ## コントローラーとカーソル
 
-コードには Xbox と PlayStation の論理ボタン表があります。Microsoft のベンダー ID を検出すると Xbox 表を選び、それ以外は PlayStation 表を使います。この判定方法は、すべてのコントローラーで同じマッピングになることを保証しません。
+コードには Xbox と PlayStation の論理ボタン表があり、汎用プロファイルは物理ボタンをそのまま使います。既定の `Auto` プロファイルでは、Microsoft のベンダー ID を検出すると Xbox 表を選び、それ以外は PlayStation 表を使います。プレイヤーはコントローラーの設定で別のプロファイルを選べ、エンジンはそれを `Save.json` に保存します。この判定方法は、すべてのコントローラーで同じマッピングになることを保証しません。
 
-Xbox 表では L2/R2 トリガーにボタンの割り当てがなく、このボタンマッピングでは利用不可とされています。軸は独立したバインディング型です。
+Xbox 表では L2/R2 トリガーにボタンの割り当てがないため、L2 や R2 のボタンバインディングはトリガーから読み取られます。Windows では Microsoft のコントローラーなら XInput を使い、それ以外は共有の Z 軸から、設定でトリガーを分けている場合は Z 軸と R 軸から読み取ります。軸は独立したバインディング型です。
 
-CursorManager は `joystickDeadzone` を考慮してスティックでカーソルを移動させます。マウス位置をビュー座標に変換することもできます。GuiManager は論理ボタン South をウィジェットへのクリックイベントに変換します。
+CursorManager は、コントローラー設定のデッドゾーン、感度、反転を使って、左スティックでカーソルを移動させます。マウス位置をビュー座標に変換することもできます。GuiManager は論理ボタン South をウィジェットへのクリックイベントに変換します。
 
 <span id="atajos-globales" aria-hidden="true"></span>
 
@@ -60,7 +60,7 @@ CursorManager は `joystickDeadzone` を考慮してスティックでカーソ�
 | Escape / コントローラーの Start | ゲーム中にポーズパネルを開閉します。画面モードの変更が保留中なら、元に戻します。 |
 | M / コントローラーの Select | メインメニューに戻ります。 |
 
-ショートカットは `EngineVisitor` が処理します。フォーカスを失うとシーンは一時停止します。フォーカスが戻っても、オーバーレイも画面モードの確認も開いていない場合だけ再開します。
+ショートカットは `EngineVisitor` が処理します。`ScenePolicy` で `handlesPause` を宣言したシーンは、Escape、Start、R、M、Select をほかのキーと同じように受け取ります。フォーカスを失うとシーンは一時停止します。フォーカスが戻っても、オーバーレイも画面モードの確認も開いていない場合だけ再開します。
 
 Alt + Enter は新しいモードを試験的に適用し、10秒のカウントダウン付きのウィンドウを開きます。時間はシーンが一時停止していても実時間で数えられます。Enter または Mantener ボタンでモードを維持して `Content/Save.json` に保存し、Escape、Start、Revertir ボタン、もう一度の Alt + Enter、または期限切れで前のモードに戻ります。確定したモードは次回の起動時に確認なしで適用されます。
 
@@ -103,12 +103,12 @@ GuiManager は TGUI を SFML ウィンドウに接続します。`Content/Themes
 
 ## 参照ソース
 
-- [入力の型](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/utils/InputBindings.h)。
-- [バインディングの問い合わせ](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/InputManager.cpp)。
-- [コントローラーのマッピング](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Utils/InputBindings.cpp)。
-- [AudioManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/AudioManager.cpp)。
-- [GuiManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/GuiManager.cpp)。
-- [グローバルショートカット](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineVisitor.cpp)。
-- [画面モードの確認](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp)。
+- [入力の型](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Utils/InputBindings.h)。
+- [バインディングの問い合わせ](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/InputManager.cpp)。
+- [コントローラーのマッピング](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Utils/InputBindings.cpp)。
+- [AudioManager](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/AudioManager.cpp)。
+- [GuiManager](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/GuiManager.cpp)。
+- [グローバルショートカット](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/EngineVisitor.cpp)。
+- [画面モードの確認](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp)。
 
-- [AudioGroup](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Managers/AudioGroup.h).
+- [AudioGroup](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Managers/AudioGroup.h).

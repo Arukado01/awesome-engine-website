@@ -33,7 +33,7 @@ cd AwesomeEngine
 このドキュメントとまったく同じコードを確認するには、新しく取得したコピーで対象リビジョンを選択します。
 
 ```sh
-git checkout 61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2
+git checkout 5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52
 ```
 
 最後のコマンドは作業コピーを特定のコミットに切り替えます。変更を開発する場合は、作業を始める前に自分のブランチを作成してください。各ソースへのリンクも同じリビジョンを指しているため、将来の更新との差分を比較できます。
@@ -47,13 +47,14 @@ cmake -S . -B Build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build Build --parallel
 ```
 
-コミット `5a74e22` 以降、CMake は `Engine/Source` を静的ライブラリとしてビルドし、同じビルドでプロジェクトジェネレーター `ae-project` も生成されます。`865759c` 以降、ゲームはエンジンに含まれず、`AwesomeEngine` はメニューだけを持つ最小限の実行ファイルです。依存ライブラリは `FetchContent` で取得します。
+コミット `eab6f07` 以降、CMake は `Engine/Source` を静的ライブラリとしてビルドし、同じビルドでプロジェクトジェネレーター `ae-project` も生成されます。`a706f69` 以降、ゲームはエンジンに含まれず、`AwesomeEngine` はメニューだけを持つ最小限の実行ファイルです。エンジンを単独でビルドすると `AE_BUILD_EDITOR` が有効になり、エディター `AwesomeEditor` も生成されます。`-DAE_ENABLE_LAN=ON` を指定すると、ネットワークとルームサーバー `ae-rooms` が加わります。依存ライブラリは `FetchContent` で取得します。
 
 - SFML 3.1.0。
 - nlohmann/json 3.12.0。
 - spdlog 1.16.0。
 - TGUI 1.13.0。
 - magic_enum 0.9.8。
+- Dear ImGui 1.91.9b（docking ブランチ）と ImGui-SFML 3.0。`AE_BUILD_EDITOR` のときのみ。
 
 Release ビルドを別に作る場合は、次を実行します。
 
@@ -80,7 +81,7 @@ cmake --build BuildRelease --parallel
 .\Build\AwesomeEngine.exe
 ```
 
-起動するとメインメニューが開きます。コミット `865759c` 以降、エンジンにはゲームが含まれないため、プロジェクトがなければメニューに「Sin juegos disponibles」と表示されます。プロジェクトがゲームを提供する場合は、左クリックまたはコントローラーの南ボタンでカーソル下のゲームを起動し、右クリックまたは西ボタンで操作方法を表示します。
+起動するとメインメニューが開きます。コミット `a706f69` 以降、エンジンにはゲームが含まれないため、プロジェクトがなければメニューに「Sin juegos disponibles」と表示されます。プロジェクトがゲームを提供する場合は、左クリックまたはコントローラーの南ボタンでカーソル下のゲームを起動し、右クリックまたは西ボタンで操作方法を表示します。
 
 作業ディレクトリは重要です。設定、シェーダー、フォントなどのリソースは `Content/Config.json` のような相対パスで読み込まれます。`Build` から起動すると、エンジンがそれらを見つけられないことがあります。
 
@@ -88,7 +89,7 @@ cmake --build BuildRelease --parallel
 
 ## 独自のプロジェクトを作成する
 
-`ae-project` はコミット `5a74e22` から使えるツールで、カタログのプロファイルをもとに、エンジンの外にある専用フォルダーへプロジェクトを作成します。現在利用できるプロファイルは `minimal@1` だけです。メニューから入り、一時停止やリスタートができ、メニューへ戻れる、操作可能な2Dシーンです。エンジンのルートで、`list` はカタログを表示し、`plan` は何も書き込まずに公開予定のファイルを示し、`create` がそれらを公開します。
+`ae-project` はコミット `eab6f07` から使えるツールで、カタログのプロファイルをもとに、エンジンの外にある専用フォルダーへプロジェクトを作成します。カタログには4つのプロファイルがあります。`minimal@1` はメニューから入り、一時停止やリスタートができ、メニューへ戻れる、操作可能な2Dシーンです。`level-2d@1` はレベルを `Content/Scenes` のデータとして持ちます。`tactical-hex@1` はコストに基づく経路を持つ六角形の盤面、`tactical-stealth@1` は2つの高さと監視者がいる舞台です。エンジンのルートで、`list` はカタログを表示し、`plan` は何も書き込まずに公開予定のファイルを示し、`create` がそれらを公開します。
 
 ```sh
 ./Build/ae-project list
@@ -98,7 +99,7 @@ cmake --build BuildRelease --parallel
 
 `create` は `CMakeLists.txt`、`Content/Config.json`、`Games/Include` と `Games/Source` のシーンのファイルを公開し、最後に記述子 `Games/Projects/IslaDemo.json` を書き込みます。この記述子がプロジェクトの完成を示します。同じオプションでコマンドを繰り返しても何も変わらず、`create` が編集済みのファイルを上書きすることはありません。プロジェクトを変更するときは、`create` を繰り返さずに記述子を編集します。`add-part` はプロジェクトに `.h`/`.cpp` のペアを追加し、`validate --all` は記述子とファイルを確認します。
 
-`create` の2つのオプションで、プロジェクトの表示方法が決まります。`--order` はメニューでのボタンの位置を1〜999で固定し、位置のないプロジェクトはその後ろに ID 順で並びます。`--project` は、ルートにまだ `CMakeLists.txt` がない場合に CMake プロジェクトと実行ファイルに名前を付け、指定しなければ ID が使われます。9本のデモもこの方法で作られており、`865759c` 以降は AwesomeDemos プロジェクトになっています。
+`create` の2つのオプションで、プロジェクトの表示方法が決まります。`--order` はメニューでのボタンの位置を1〜999で固定し、位置のないプロジェクトはその後ろに ID 順で並びます。`--project` は、ルートにまだ `CMakeLists.txt` がない場合に CMake プロジェクトと実行ファイルに名前を付け、指定しなければ ID が使われます。9本のデモもこの方法で作られており、`a706f69` 以降は AwesomeDemos プロジェクトになっています。
 
 エンジンのコピーに対してプロジェクトをビルドし、その `Build` フォルダーから実行します。CMake はそこに、エンジンの `Content/` にある基本リソースとプロジェクトの `Content/` をコピーします。
 
@@ -123,7 +124,7 @@ cd Build
 
 ## VS Code での作業
 
-リポジトリにはビルドタスクと GDB によるデバッグ設定があります。実行ファイルのパスは `Build/AwesomeEngine.exe`、作業ディレクトリはルートです。
+リポジトリにはビルドタスクと GDB によるデバッグ設定があります。デバッグ設定はエディター `Build/Editor/AwesomeEditor.exe` を起動し、作業ディレクトリは同じフォルダーです。
 
 エディター設定の一部には作者の PC の絶対パスが含まれています。コンパイラーやツールのパスは自分の環境に合わせて変更してください。そのまますべての環境に適用できる要件ではありません。
 
@@ -137,10 +138,10 @@ cd Build
 
 ## 参照ソース
 
-- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/CMakeLists.txt)。
-- [ビルドタスク](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/.vscode/tasks.json)。
-- [デバッグと作業ディレクトリ](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/.vscode/launch.json)。
-- [ae-project のコマンド](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tools/ProjectGenerator/Source/Cli.cpp)。
-- [`ae_add_project` 関数](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/cmake/AwesomeEngineProject.cmake)。
-- [プロジェクトの CMake テンプレート](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tools/ProjectGenerator/Templates/scene-basic@1/CMakeLists.txt.in)。
-- [ゲームがないときのメニューの文言](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Engine/Include/Scene/Menu/MenuConfig.h)。
+- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/CMakeLists.txt)。
+- [ビルドタスク](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/.vscode/tasks.json)。
+- [デバッグと作業ディレクトリ](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/.vscode/launch.json)。
+- [ae-project のコマンド](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tools/ProjectGenerator/Source/Cli.cpp)。
+- [`ae_add_project` 関数](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/cmake/AwesomeEngineProject.cmake)。
+- [プロジェクトの CMake テンプレート](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tools/ProjectGenerator/Templates/scene-basic@1/CMakeLists.txt.in)。
+- [ゲームがないときのメニューの文言](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Scene/Menu/MenuConfig.h)。

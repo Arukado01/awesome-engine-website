@@ -35,15 +35,15 @@ Execute a partir da raiz, ao lado de `Content`:
 
 Não entre antes no diretório `Build`. A configuração, os shaders, as texturas, as fontes e os sons usam caminhos relativos. Verifique também se os nomes correspondem exatamente aos arquivos da sua cópia. Em um projeto criado com o `ae-project` é o contrário: execute-o a partir da pasta `Build` dele, onde o CMake copia os recursos base do motor e o `Content/` do projeto. Consulte [Criar um projeto próprio](/pt/docs/instalacion/#crear-un-proyecto-propio).
 
-Sem `Config.json`, ou com um JSON inválido, o motor inicia mesmo assim com valores padrão e indica isso no log; por exemplo, ao executá-lo fora da raiz aparece `Content/Config.json: cannot open the file; using default settings`. Uma chave com outro tipo ou fora do seu intervalo perde apenas o próprio valor. Compare com o [arquivo de referência](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json) e preserve os tipos esperados.
+Sem `Config.json`, ou com um JSON inválido, o motor inicia mesmo assim com valores padrão e indica isso no log; por exemplo, ao executá-lo fora da raiz aparece `Content/Config.json: cannot open the file; using default settings`. Uma chave com outro tipo ou fora do seu intervalo perde apenas o próprio valor. Compare com o [arquivo de referência](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Content/Config.json) e preserve os tipos esperados.
 
 <span id="fallos-en-sistemas-sensibles-a-mayúsculas" aria-hidden="true"></span>
 
 ## Falhas em sistemas sensíveis a maiúsculas e minúsculas
 
-A revisão auditada contém diferenças entre os caminhos do Git e os caminhos usados pelo código. Por exemplo, a árvore contém `Engine/Include/utils`, e vários includes usam `Utils`.
+Até o commit `e51bae0`, o Git guardava `Engine/Include/utils` em minúsculas enquanto os includes escreviam `Utils`, e o motor não compilava em sistemas que diferenciam maiúsculas. Desde esse commit a pasta se chama `Utils` também no Git.
 
-O Windows pode tolerar essas diferenças em sua configuração habitual. Outros sistemas podem rejeitá-las. A documentação não comprova compatibilidade com Linux/macOS nem apresenta a compilação nesses sistemas como verificada.
+O Windows tolera essas diferenças em sua configuração habitual e outros sistemas podem rejeitá-las: confira as maiúsculas dos caminhos novos que você adicionar. Exceto o servidor de salas `ae-rooms`, compilado e testado no Ubuntu 24.04 sobre WSL, a documentação não comprova compatibilidade com Linux/macOS nem apresenta a compilação nesses sistemas como verificada.
 
 <span id="menu-o-la-tecla-m-detienen-la-aplicación" aria-hidden="true"></span>
 
@@ -53,7 +53,7 @@ O Windows pode tolerar essas diferenças em sua configuração habitual. Outros 
 
 ## Um jogo não aparece no menu
 
-Desde o commit `865759c`, o motor não traz jogos: sem projetos, o menu mostra “Sin juegos disponibles”. O botão de um projeto gerado vem do descritor dele: confirme que ele não foi criado com `--hidden` e revise-o com `ae-project validate --all`. Se o jogo vem de `games` em `Content/Config.json`, confirme que `name`, `title` e `controls` são textos: uma entrada com outro tipo é ignorada e o log indica qual. Reinicie o motor após salvar.
+Desde o commit `a706f69`, o motor não traz jogos: sem projetos, o menu mostra “Sin juegos disponibles”. O botão de um projeto gerado vem do descritor dele: confirme que ele não foi criado com `--hidden` e revise-o com `ae-project validate --all`. Se o jogo vem de `games` em `Content/Config.json`, confirme que `name`, `title` e `controls` são textos: uma entrada com outro tipo é ignorada e o log indica qual. Reinicie o motor após salvar.
 
 Se o jogo aparece, mas o botão não faz nada, `name` não corresponde à chave exata de `SceneFactory`; o log avisa ao iniciar.
 
@@ -77,7 +77,7 @@ Ao redimensionar, o motor ajusta as texturas principais e preserva as proporçõ
 
 ## Um controle responde de forma inesperada
 
-O mapeamento de botões distingue o fabricante Microsoft e usa uma tabela alternativa para os demais controles. Revise `InputBindings.cpp` e a identificação fornecida pelo SFML. Não foi encontrada uma base de dados universal de controles nem remapeamento persistente em uma interface.
+Com o perfil `Auto`, o mapeamento de botões distingue o fabricante Microsoft e usa a tabela PlayStation para os demais controles. Se um controle não se encaixar, uma cena pode fixar o perfil Xbox, PlayStation ou genérico, que o motor salva em `Save.json`. Revise `InputBindings.cpp` e a identificação fornecida pelo SFML. Não há uma base de dados universal de controles nem remapeamento de botões.
 
 <span id="el-guardado-no-se-borra-al-llamar-clear" aria-hidden="true"></span>
 
@@ -112,8 +112,8 @@ Ao abrir uma issue no [repositório](https://github.com/Arukado01/AwesomeEngine)
 
 ## Fontes
 
-- [Configuração de compilação](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt).
-- [Comportamento do Engine](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
-- [Diagnósticos do Config.json](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp).
-- [Registro real de cenas](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp).
-- [Persistência do SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Source/Managers/SaveManager.cpp).
+- [Configuração de compilação](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/CMakeLists.txt).
+- [Comportamento do Engine](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp).
+- [Diagnósticos do Config.json](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/EngineConfig.cpp).
+- [Registro real de cenas](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Scene/ProjectSceneFactory.cpp).
+- [Persistência do SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/SaveManager.cpp).

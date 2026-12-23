@@ -33,7 +33,7 @@ struct Axis {
 using Binding = std::variant<Keyboard, Mouse, Gamepad, Axis>;
 ```
 
-These types belong to the `Input` namespace. This queries the current state, rather than automatically detecting the instant a button was pressed. Scenes also have `OnEvent` for discrete events.
+These types belong to the `Input` namespace. `Pressed` queries the current state; `JustPressed` and `JustReleased` give the frame's edge, computed just before `Scene::Update`. Scenes also have `OnEvent` for discrete events.
 
 Axes are normalized by dividing their value by 100, then compared with the configured positive or negative threshold. Engine clears bindings when changing scenes; each game must set up its own again when starting.
 
@@ -41,11 +41,11 @@ Axes are normalized by dividing their value by 100, then compared with the confi
 
 ## Controllers and cursor
 
-The code contains logical button tables for Xbox and PlayStation. It selects the Xbox table when it identifies Microsoft's vendor ID, and uses the PlayStation table in all other cases. This heuristic does not guarantee the same mapping for every controller.
+The code contains logical button tables for Xbox and PlayStation; the generic profile uses each physical button as is. With the default `Auto` profile, it selects the Xbox table when it identifies Microsoft's vendor ID and the PlayStation table in all other cases. The player can set another profile in the controller preferences, which the engine saves in `Save.json`. This heuristic does not guarantee the same mapping for every controller.
 
-The L2/R2 triggers have no button in the Xbox table: their input is listed as unavailable in that button mapping. Axes are a separate binding type.
+The L2/R2 triggers have no button in the Xbox table, so an L2 or R2 button binding is read from the triggers: on Windows, through XInput if the controller is Microsoft's; otherwise, from the shared Z axis, or from Z and R if the preferences separate the triggers. Axes are a separate binding type.
 
-CursorManager can move the cursor with the stick while respecting `joystickDeadzone`. It also converts the mouse position into a view's coordinates. GuiManager turns the logical South button into click events for widgets.
+CursorManager moves the cursor with the left stick, using the dead zone, sensitivity, and inversion from the controller preferences. It also converts the mouse position into a view's coordinates. GuiManager turns the logical South button into click events for widgets.
 
 <span id="atajos-globales" aria-hidden="true"></span>
 
@@ -60,7 +60,7 @@ CursorManager can move the cursor with the stick while respecting `joystickDeadz
 | Escape / controller Start | Toggle the pause panel during a game. With a display change pending, revert it. |
 | M / controller Select | Return to the main menu. |
 
-Shortcuts are processed in `EngineVisitor`. Losing focus pauses the scene. On regaining focus, it resumes only if neither the overlay nor the display confirmation is open.
+Shortcuts are processed in `EngineVisitor`. A scene that declares `handlesPause` in its `ScenePolicy` receives Escape, Start, R, M, and Select like any other key. Losing focus pauses the scene. On regaining focus, it resumes only if neither the overlay nor the display confirmation is open.
 
 Alt + Enter applies the new mode on trial and opens a window with a 10-second countdown, measured in real time even while the scene is paused. Enter or the Mantener button keep the mode and save it in `Content/Save.json`; Escape, Start, the Revertir button, another Alt + Enter or the end of the countdown restore the previous one. The confirmed mode is applied on the next startup without asking again.
 
@@ -103,12 +103,12 @@ The overlay creates buttons from `OverlaySelection` using `magic_enum`. Each sel
 
 ## Sources
 
-- [Input types](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/utils/InputBindings.h).
-- [Binding queries](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/InputManager.cpp).
-- [Controller mapping](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Utils/InputBindings.cpp).
-- [AudioManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/AudioManager.cpp).
-- [GuiManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/GuiManager.cpp).
-- [Global shortcuts](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineVisitor.cpp).
-- [Display mode confirmation](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
+- [Input types](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Utils/InputBindings.h).
+- [Binding queries](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/InputManager.cpp).
+- [Controller mapping](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Utils/InputBindings.cpp).
+- [AudioManager](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/AudioManager.cpp).
+- [GuiManager](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/GuiManager.cpp).
+- [Global shortcuts](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/EngineVisitor.cpp).
+- [Display mode confirmation](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp).
 
-- [AudioGroup](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Managers/AudioGroup.h).
+- [AudioGroup](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Managers/AudioGroup.h).

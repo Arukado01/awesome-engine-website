@@ -9,7 +9,7 @@ category: はじめに
 
 ## 設定ファイル
 
-起動時に `Content/Config.json` を読み込みます。例では `games` の項目を1つだけ示しています。コミット `865759c` 以降、エンジンのファイルではこのリストは空です。
+起動時に `Content/Config.json` を読み込みます。例では `games` の項目を1つだけ示しています。コミット `a706f69` 以降、エンジンのファイルではこのリストは空です。
 
 ```json
 {
@@ -48,7 +48,7 @@ category: はじめに
 | `backgroundColor` | RenderManager が使用する背景の RGB 色。 |
 | `cursorSize` | `Icon.png` を使うカーソルの長辺のピクセル数です。既定値は24です。 |
 | `cursorSpeed` | コントローラーで移動させる場合のカーソル速度。 |
-| `joystickDeadzone` | カーソル移動時にスティックの微小な変位を無視するためのしきい値。 |
+| `joystickDeadzone` | コントローラーのスティックの既定のデッドゾーン。カーソルとシーンの両方に使われます。プレイヤーが `Save.json` に保存した値が優先されます。 |
 
 120 フレームという上限は設定値であり、**性能の測定結果ではありません**。シミュレーションが固定タイムステップを使うことも意味しません。時間はフレームごとに変動し、`maximumDeltaTime` で制限されます。
 
@@ -56,7 +56,7 @@ category: はじめに
 
 ## 設定を変更する
 
-アプリケーションを終了した状態で JSON を編集し、リポジトリのルートから再起動します。設定は起動時に読み込まれます。ファイルの自動再読み込みや、これらの値を書き込む設定パネルはありません。
+アプリケーションを終了した状態で JSON を編集し、リポジトリのルートから再起動します。設定は起動時に読み込まれ、ファイルの自動再読み込みはありません。エディターの「Ajustes del proyecto」は、開いているルートの `Config.json` を編集し、エンジンが起動時に行うのと同じ検証をします。
 
 例と同じキーと型を保ってください。ファイルがない場合や JSON が不正な場合でも起動は妨げられず、エンジンはすべて既定値を使います。キーが欠けている、型が違う、範囲外のいずれかの場合は、そのキーだけが既定値になり、ほかの値は保持されます。問題は起動時にファイル・項目・原因とともにログに記録されます。例: `Content/Config.json: field 'globalVolume' must be between 0 and 100 (found 150); using the default value`。
 
@@ -70,7 +70,7 @@ category: はじめに
 
 これらの項目の後ろに、`ae-project` で生成した各プロジェクトのボタンが追加されます。`Config.json` がない場合や無効な場合も同じです。`--hidden` で作成したプロジェクトは名前だけで登録されます。`menu.order` を指定したものが小さい順に先に並び、残りは ID 順に続きます。ボタンが1つもなければ、メニューに「Sin juegos disponibles」と表示されます。エンジンの `Config.json` と生成された各プロジェクトの `Config.json` では `games` が空です。ボタンは記述子から作られるためです。詳しくは[独自のプロジェクトを作成する](/ja/docs/instalacion/#crear-un-proyecto-propio)を参照してください。
 
-ルールは各プロジェクトの `Games/Include/Config` にあり、変更後は再ビルドが必要です。`Engine` は `Menu` シーンを開きます。
+ルールは各プロジェクトの `Games/Include/Config` にあり、変更後は再ビルドが必要です。指定がなければ `Engine` は `Menu` シーンを開きます。`firstScene` キーで登録済みの別のシーンを指定できます。
 
 <span id="preferencias-del-sitio-y-del-motor" aria-hidden="true"></span>
 
@@ -82,9 +82,9 @@ category: はじめに
 
 ## 参照ソース
 
-- [Config.json の元の値](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json)。
-- [ゲームのない Config.json](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Content/Config.json)。
-- [EngineConfig の読み込み](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Source/Core/EngineConfig.cpp)。
-- [生成されたボタンの順序](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tools/ProjectGenerator/Source/Registry.cpp)。
-- [起動時のシーン登録](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp)。
-- [デルタ時間の計算](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp)。
+- [Config.json の元の値](https://github.com/Arukado01/AwesomeEngine/blob/3e466f09476d2e6c8b757d5bd66ba5fd2439c008/Content/Config.json)。
+- [ゲームのない Config.json](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Content/Config.json)。
+- [EngineConfig の読み込み](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/EngineConfig.cpp)。
+- [生成されたボタンの順序](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tools/ProjectGenerator/Source/Registry.cpp)。
+- [起動時のシーン登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp)。
+- [デルタ時間の計算](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/TimeManager.cpp)。

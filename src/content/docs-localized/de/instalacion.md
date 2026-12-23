@@ -33,7 +33,7 @@ cd AwesomeEngine
 Um genau den hier beschriebenen Code anzusehen, kannst du in einer neuen Kopie die geprüfte Revision auswählen:
 
 ```sh
-git checkout 61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2
+git checkout 5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52
 ```
 
 Dieser letzte Befehl setzt die Kopie auf einen bestimmten Commit. Wenn du Änderungen entwickeln möchtest, erstelle vor Beginn einen eigenen Branch. Die Dokumentation verlinkt jede Quelle ebenfalls auf diese Revision, damit du sie mit späteren Aktualisierungen vergleichen kannst.
@@ -47,13 +47,14 @@ cmake -S . -B Build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build Build --parallel
 ```
 
-Seit Commit `5a74e22` baut CMake `Engine/Source` als statische Bibliothek, und derselbe Build erzeugt `ae-project`, den Projektgenerator. Seit `865759c` liegen die Spiele nicht mehr in der Engine: `AwesomeEngine` ist eine minimale ausführbare Datei, die nur das Menü enthält. Die Abhängigkeiten werden mit `FetchContent` bezogen:
+Seit Commit `eab6f07` baut CMake `Engine/Source` als statische Bibliothek, und derselbe Build erzeugt `ae-project`, den Projektgenerator. Seit `a706f69` liegen die Spiele nicht mehr in der Engine: `AwesomeEngine` ist eine minimale ausführbare Datei, die nur das Menü enthält. Wird die Engine allein gebaut, ist `AE_BUILD_EDITOR` aktiv, und der Build erzeugt auch den Editor `AwesomeEditor`; `-DAE_ENABLE_LAN=ON` fügt das Netzwerk und den Raumserver `ae-rooms` hinzu. Die Abhängigkeiten werden mit `FetchContent` bezogen:
 
 - SFML 3.1.0.
 - nlohmann/json 3.12.0.
 - spdlog 1.16.0.
 - TGUI 1.13.0.
 - magic_enum 0.9.8.
+- Dear ImGui 1.91.9b, Docking-Zweig, und ImGui-SFML 3.0, nur mit `AE_BUILD_EDITOR`.
 
 Für einen getrennten Release-Build:
 
@@ -80,7 +81,7 @@ Lass das Terminal im **Stammverzeichnis des Repositorys**, neben `Content`:
 .\Build\AwesomeEngine.exe
 ```
 
-Die Engine startet im Hauptmenü. Seit Commit `865759c` bringt sie keine Spiele mit: Ohne Projekte zeigt das Menü „Sin juegos disponibles“. Wenn ein Projekt Spiele mitbringt, startest du mit der linken Maustaste oder der Süd-Taste am Controller das Spiel unter dem Zeiger; ein Rechtsklick oder die West-Taste zeigt die Steuerung.
+Die Engine startet im Hauptmenü. Seit Commit `a706f69` bringt sie keine Spiele mit: Ohne Projekte zeigt das Menü „Sin juegos disponibles“. Wenn ein Projekt Spiele mitbringt, startest du mit der linken Maustaste oder der Süd-Taste am Controller das Spiel unter dem Zeiger; ein Rechtsklick oder die West-Taste zeigt die Steuerung.
 
 Das Arbeitsverzeichnis ist wichtig. Konfiguration, Shader, Schrift und andere Ressourcen werden über relative Pfade wie `Content/Config.json` geladen. Ein Start aus `Build` kann verhindern, dass die Engine sie findet.
 
@@ -88,7 +89,7 @@ Das Arbeitsverzeichnis ist wichtig. Konfiguration, Shader, Schrift und andere Re
 
 ## Ein eigenes Projekt erstellen
 
-`ae-project` gibt es seit Commit `5a74e22`; es erstellt aus einem Profil des Katalogs ein Projekt in einem eigenen Ordner außerhalb der Engine. Derzeit ist `minimal@1` das einzige verfügbare Profil: eine navigierbare 2D-Szene, die sich über das Menü öffnet, pausiert, neu startet und zum Menü zurückkehrt. Im Stammverzeichnis der Engine zeigt `list` den Katalog, `plan` die Dateien, die veröffentlicht würden, ohne etwas zu schreiben, und `create` veröffentlicht sie:
+`ae-project` gibt es seit Commit `eab6f07`; es erstellt aus einem Profil des Katalogs ein Projekt in einem eigenen Ordner außerhalb der Engine. Der Katalog enthält vier Profile: `minimal@1`, eine navigierbare 2D-Szene, die sich über das Menü öffnet, pausiert, neu startet und zum Menü zurückkehrt; `level-2d@1`, mit Levels als Daten in `Content/Scenes`; `tactical-hex@1`, ein Hexfeld mit Routen nach Kosten; und `tactical-stealth@1`, ein Schauplatz auf zwei Höhen mit einem Beobachter. Im Stammverzeichnis der Engine zeigt `list` den Katalog, `plan` die Dateien, die veröffentlicht würden, ohne etwas zu schreiben, und `create` veröffentlicht sie:
 
 ```sh
 ./Build/ae-project list
@@ -98,7 +99,7 @@ Das Arbeitsverzeichnis ist wichtig. Konfiguration, Shader, Schrift und andere Re
 
 `create` veröffentlicht `CMakeLists.txt`, `Content/Config.json` und die Dateien der Szene in `Games/Include` und `Games/Source`; zuletzt folgt der Deskriptor `Games/Projects/IslaDemo.json`, der das Projekt als vollständig markiert. Wiederholst du den Befehl mit denselben Optionen, ändert sich nichts, und `create` überschreibt nie eine Datei, die du bearbeitet hast. Um das Projekt zu ändern, bearbeite den Deskriptor, statt `create` zu wiederholen. `add-part` fügt dem Projekt ein `.h`/`.cpp`-Paar hinzu, und `validate --all` prüft seine Deskriptoren und Dateien.
 
-Zwei Optionen von `create` bestimmen, wie das Projekt erscheint: `--order` legt die Position seiner Schaltfläche im Menü fest, von 1 bis 999, und Projekte ohne Position folgen danach, nach ID; `--project` benennt das CMake-Projekt und die ausführbare Datei, wenn das Stammverzeichnis noch keine `CMakeLists.txt` hat, und ohne die Option wird die ID verwendet. Auch die neun Demos entstehen so: Seit `865759c` bilden sie das Projekt AwesomeDemos.
+Zwei Optionen von `create` bestimmen, wie das Projekt erscheint: `--order` legt die Position seiner Schaltfläche im Menü fest, von 1 bis 999, und Projekte ohne Position folgen danach, nach ID; `--project` benennt das CMake-Projekt und die ausführbare Datei, wenn das Stammverzeichnis noch keine `CMakeLists.txt` hat, und ohne die Option wird die ID verwendet. Auch die neun Demos entstehen so: Seit `a706f69` bilden sie das Projekt AwesomeDemos.
 
 Kompiliere das Projekt gegen deine Kopie der Engine und starte es aus seinem Ordner `Build`, in den CMake die Basisressourcen aus `Content/` der Engine und das `Content/` des Projekts kopiert:
 
@@ -123,7 +124,7 @@ Um das Projekt zu testen, baut `ae_add_project_test(<name> PROJECT <target> SOUR
 
 ## Mit VS Code arbeiten
 
-Das Repository enthält Build-Aufgaben und eine Debugging-Konfiguration für GDB. Die ausführbare Datei liegt unter `Build/AwesomeEngine.exe`; das Arbeitsverzeichnis bleibt das Stammverzeichnis.
+Das Repository enthält Build-Aufgaben und eine Debugging-Konfiguration für GDB. Die Debugging-Konfiguration startet den Editor, `Build/Editor/AwesomeEditor.exe`, mit diesem Ordner als Arbeitsverzeichnis.
 
 Einige Editoroptionen enthalten absolute Pfade vom Rechner des Autors. Passe die Pfade zu Compiler und Werkzeugen an deine Installation an; übernimm sie nicht als allgemeine Voraussetzungen.
 
@@ -137,10 +138,10 @@ Sieh unter [Fehlerbehebung](/de/docs/problemas/) nach: Dort werden Werkzeugprobl
 
 ## Quellen
 
-- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/CMakeLists.txt).
-- [Build-Aufgaben](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/.vscode/tasks.json).
-- [Debugging und Arbeitsverzeichnis](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/.vscode/launch.json).
-- [Befehle von ae-project](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tools/ProjectGenerator/Source/Cli.cpp).
-- [Funktion `ae_add_project`](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/cmake/AwesomeEngineProject.cmake).
-- [CMake-Vorlage der Projekte](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Tools/ProjectGenerator/Templates/scene-basic@1/CMakeLists.txt.in).
-- [Text des leeren Menüs](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Engine/Include/Scene/Menu/MenuConfig.h).
+- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/CMakeLists.txt).
+- [Build-Aufgaben](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/.vscode/tasks.json).
+- [Debugging und Arbeitsverzeichnis](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/.vscode/launch.json).
+- [Befehle von ae-project](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tools/ProjectGenerator/Source/Cli.cpp).
+- [Funktion `ae_add_project`](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/cmake/AwesomeEngineProject.cmake).
+- [CMake-Vorlage der Projekte](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tools/ProjectGenerator/Templates/scene-basic@1/CMakeLists.txt.in).
+- [Text des leeren Menüs](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Scene/Menu/MenuConfig.h).

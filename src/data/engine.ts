@@ -1,6 +1,6 @@
-/** Datos verificados en AwesomeEngine, commit 61a3244, 25 de noviembre de 2026. */
+/** Datos verificados en AwesomeEngine, commit 5a9adff, 22 de diciembre de 2026. Las demos viven en AwesomeDemos, etiqueta v1.0.1. */
 const sourceRoot =
-  'https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2';
+  'https://github.com/Arukado01/AwesomeDemos/blob/72ae0d3159d045886da7620b1dc0b74ee2535458';
 
 export const games = [
   {
@@ -125,6 +125,20 @@ export const technologies = [
     version: '0.9.8',
     role: 'Utilidades de reflexión para enumeraciones de C++.',
     url: 'https://github.com/Neargye/magic_enum',
+    linkLabel: 'Consultar repositorio',
+  },
+  {
+    name: 'Dear ImGui',
+    version: '1.91.9b',
+    role: 'Interfaz del editor, en su rama docking. Solo se compila con AE_BUILD_EDITOR.',
+    url: 'https://github.com/ocornut/imgui',
+    linkLabel: 'Consultar repositorio',
+  },
+  {
+    name: 'ImGui-SFML',
+    version: '3.0',
+    role: 'Puente entre Dear ImGui y SFML para las ventanas del editor.',
+    url: 'https://github.com/SFML/imgui-sfml',
     linkLabel: 'Consultar repositorio',
   },
   {

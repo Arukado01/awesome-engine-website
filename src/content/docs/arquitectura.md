@@ -7,7 +7,7 @@ category: Núcleo del motor
 
 ## De la entrada al frame
 
-`main()` construye un `Engine` y repite tres operaciones mientras la ventana sigue abierta. Este fragmento procede del código de referencia:
+`main()` construye un `Engine` y un `FrameProfiler`, y repite tres operaciones del motor mientras la ventana sigue abierta; el perfilador solo escribe intervalos si la variable de entorno `AE_FRAME_LOG` indica un CSV. Este fragmento procede del código de referencia:
 
 ```cpp
 while (engine.IsRunning()) {
@@ -20,6 +20,7 @@ while (engine.IsRunning()) {
   }
 
   engine.Render();
+  profiler.Frame();
 }
 ```
 
@@ -27,7 +28,7 @@ Sin foco, el bucle sigue procesando eventos y actualizando el reloj; omite el re
 
 ## Responsabilidades de Engine
 
-`Engine` posee la ventana, un `EngineContext`, el registro de escenas, la referencia a la escena activa y un overlay de pausa. Su función es coordinar estos elementos.
+`Engine` posee un `EngineContext`, el registro de escenas, la referencia a la escena activa, un overlay de pausa y su ventana, salvo cuando un anfitrión como el editor aporta la suya. Su función es coordinar estos elementos.
 
 ```text
 Engine
@@ -37,7 +38,7 @@ Engine
 │   ├── animations · collisions
 │   ├── input · cursor · gui
 │   ├── audio · time · random
-│   └── scenes · save · screenshot · clipboard
+│   └── scenes · save · screenshot · clipboard · window
 ├── SceneFactory::Scenes
 │   └── nombre → unique_ptr<Scene>
 ├── currentScene → Scene activa
@@ -52,14 +53,14 @@ Al comenzar `ProcessEvent`, el motor consume el cambio de escena pendiente. Desp
 
 1. `EngineVisitor` atiende cierre, foco, tamaño, mandos y atajos globales.
 2. `GuiManager` envía el evento a TGUI.
-3. La escena recibe `OnEvent` cuando el overlay está oculto.
+3. Sin una ventana modal abierta, como la pausa o la confirmación de pantalla, `InputManager` anota el evento y la escena lo recibe en `OnEvent`.
 4. El motor procesa cualquier selección del overlay y sincroniza el estado de pausa.
 
 La GUI y la escena participan en el mismo procesamiento; no hay un bus de eventos separado documentado.
 
 ## Actualización y tiempo
 
-`TimeManager` calcula el tiempo transcurrido desde el frame anterior y lo limita a `gConfig.maximumDeltaTime`. Después se actualiza el cursor y, si el overlay está oculto, se llama a `Scene::Update`.
+`TimeManager` calcula el tiempo transcurrido desde el frame anterior y lo limita a `gConfig.maximumDeltaTime`. Después se actualiza el cursor y, si no hay una ventana modal abierta, se llama a `Scene::Update`.
 
 El sistema no implementa un acumulador de pasos fijos. Los juegos deciden cómo utilizar el delta de tiempo y sus propios temporizadores.
 
@@ -103,7 +104,7 @@ El proyecto emplea RAII y contenedores estándar. No hay un gestor de memoria pe
 | --- | --- |
 | `Engine/Include` | Contratos y tipos del núcleo, managers, escenas, efectos y utilidades. |
 | `Engine/Source` | Implementaciones y punto de entrada. |
-| `Games/Include` | Clases de juego, tipos y constantes de configuración. Desde el commit `865759c` están en cada proyecto, no en el motor. |
+| `Games/Include` | Clases de juego, tipos y constantes de configuración. Desde el commit `a706f69` están en cada proyecto, no en el motor. |
 | `Games/Source` | Lógica y renderizado de los juegos, también en cada proyecto. |
 | `Content` | Recursos gráficos y sonoros, fuentes, shaders, tema y JSON. |
 | `Tools/ProjectGenerator` | Generador `ae-project`: catálogo de perfiles y módulos, plantillas y código de la herramienta. |
@@ -111,7 +112,7 @@ El proyecto emplea RAII y contenedores estándar. No hay un gestor de memoria pe
 
 ## Fuentes
 
-- [Bucle principal](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Main.cpp).
-- [Coordinación de Engine](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp).
-- [Definición de EngineContext](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Core/EngineContext.h).
-- [Propiedad de las escenas](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Scene/SceneFactory.h).
+- [Bucle principal](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Main.cpp).
+- [Coordinación de Engine](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp).
+- [Definición de EngineContext](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Core/EngineContext.h).
+- [Propiedad de las escenas](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Scene/SceneFactory.h).

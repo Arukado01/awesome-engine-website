@@ -213,7 +213,7 @@ const formatUpdateDate = (value: string) =>
     </div>
     <div class="feature-more">
       <span class="muted">
-        También: animación, colisiones, partículas, recursos, interfaz, guardado JSON y capturas.
+        También: animación, colisiones, partículas, recursos, interfaz, guardado JSON, capturas, personajes por piezas, red opcional y un editor con CharacterLab.
       </span>
       <div class="feature-more-actions">
         <button class="motion-toggle" type="button" data-motion-toggle data-playing="true" hidden>
@@ -293,7 +293,7 @@ const formatUpdateDate = (value: string) =>
         />
       </div>
       <div class="showcase-copy">
-        <span class="pill">ESCENA DEL MOTOR</span>
+        <span class="pill">UNA DE LAS DEMOS</span>
         <h3>Runner</h3>
         <p>
           Una ciudad que no se detiene.
@@ -339,6 +339,7 @@ const formatUpdateDate = (value: string) =>
       </div>
       <pre is:raw><code><span class="kw">int</span> <span class="fn">main</span>() {
   Engine engine;
+  FrameProfiler profiler;
 
   <span class="kw">while</span> (engine.<span class="fn">IsRunning</span>()) {
     engine.<span class="fn">ProcessEvent</span>();
@@ -350,11 +351,12 @@ const formatUpdateDate = (value: string) =>
     }
 
     engine.<span class="fn">Render</span>();
+    profiler.<span class="fn">Frame</span>();
   }
 }</code></pre>
       <div class="code-source">
         Bucle real del motor ·{' '}
-        <a href="https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Main.cpp">
+        <a href="https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Main.cpp">
           Ver fuente ↗
         </a>
       </div>

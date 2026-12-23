@@ -73,7 +73,7 @@ void RenderManager::ResetView() {
 }
 ```
 
-它们用于访问 SFML 的 2D 视图。系统没有 `CameraManager`、3D 摄像机或自动跟随系统。`CursorManager` 可以查询转换到指定 `sf::View` 坐标下的光标位置。
+它们用于访问 SFML 的 2D 视图。系统没有 `CameraManager` 或 3D 摄像机。只有文档场景会把视图对准携带其主摄像机的对象；在其他场景中，由场景自己移动视图。`CursorManager` 可以查询转换到指定 `sf::View` 坐标下的光标位置。
 
 `RenderManager::Resize` 按窗口实际尺寸调整场景和后处理的主要纹理。`GetFitView` 让游戏区域居中并保持宽高比。背景填满剩余区域，界面和光标共用内容视图。
 
@@ -110,11 +110,11 @@ ctx.animations.AdvanceGroup(group, ctx.time.GetDeltaTime());
 
 ## 源码参考
 
-- [RenderManager 管线](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/RenderManager.cpp)。
-- [Bloom 实现](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Graphics/Effects/EfflectBloom.cpp)。
-- [Monitor 着色器](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Shaders/Monitor.frag)。
-- [粒子](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/ParticleManager.cpp)。
+- [RenderManager 管线](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/RenderManager.cpp)。
+- [Bloom 实现](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Graphics/Effects/EfflectBloom.cpp)。
+- [Monitor 着色器](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Content/Shaders/Monitor.frag)。
+- [粒子](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/ParticleManager.cpp)。
 
-- [AnimationManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Managers/AnimationManager.h).
-- [SpriteAnimator](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Graphics/SpriteAnimator/SpriteAnimator.h).
-- [CollisionManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Managers/CollisionManager.h).
+- [AnimationManager](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Managers/AnimationManager.h).
+- [SpriteAnimator](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Graphics/SpriteAnimator/SpriteAnimator.h).
+- [CollisionManager](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Managers/CollisionManager.h).

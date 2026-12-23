@@ -38,6 +38,8 @@ const repositoryUrls = [
   'https://github.com/nlohmann/json',
   'https://github.com/gabime/spdlog',
   'https://github.com/Neargye/magic_enum',
+  'https://github.com/ocornut/imgui',
+  'https://github.com/SFML/imgui-sfml',
   'https://github.com/KhronosGroup/GLSL',
 ].sort();
 
@@ -104,7 +106,7 @@ for (const locale of locales.filter((code) => code !== 'es')) {
     await expect(page.locator('#pruebas .test-chip')).toHaveCount(testingSuites);
     for (const name of ['Guardado y persistencia', 'Configuración del motor', 'Caché de recursos'])
       await expect(page.locator('#pruebas .test-chip-name')).toContainText([translated(locale, name)]);
-    await expect(page.locator('#tecnologias .technology-link')).toHaveCount(8);
+    await expect(page.locator('#tecnologias .technology-link')).toHaveCount(10);
     expect(
       await page
         .locator('#tecnologias .technology-link')

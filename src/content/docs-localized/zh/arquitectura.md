@@ -9,7 +9,7 @@ category: 引擎核心
 
 ## 从输入到一帧画面
 
-`main()` 构造一个 `Engine`，并在窗口保持打开时重复执行三个操作。以下片段来自参考代码：
+`main()` 构造一个 `Engine` 和一个 `FrameProfiler`，并在窗口保持打开时重复执行引擎的三个操作；只有当环境变量 `AE_FRAME_LOG` 指定 CSV 文件时，分析器才会写入帧间隔。以下片段来自参考代码：
 
 ```cpp
 while (engine.IsRunning()) {
@@ -22,6 +22,7 @@ while (engine.IsRunning()) {
   }
 
   engine.Render();
+  profiler.Frame();
 }
 ```
 
@@ -31,7 +32,7 @@ while (engine.IsRunning()) {
 
 ## Engine 的职责
 
-`Engine` 拥有窗口、`EngineContext`、场景注册表、活动场景引用以及暂停覆盖层，负责协调这些元素。
+`Engine` 拥有 `EngineContext`、场景注册表、活动场景引用、暂停覆盖层以及自己的窗口（编辑器等宿主提供自己的窗口时除外），负责协调这些元素。
 
 ```text
 Engine
@@ -41,7 +42,7 @@ Engine
 │   ├── animations · collisions
 │   ├── input · cursor · gui
 │   ├── audio · time · random
-│   └── scenes · save · screenshot · clipboard
+│   └── scenes · save · screenshot · clipboard · window
 ├── SceneFactory::Scenes
 │   └── 名称 → unique_ptr<Scene>
 ├── currentScene → 活动 Scene
@@ -58,7 +59,7 @@ Engine
 
 1. `EngineVisitor` 处理关闭、焦点、尺寸、手柄和全局快捷键。
 2. `GuiManager` 将事件发送给 TGUI。
-3. 覆盖层隐藏时，场景接收 `OnEvent`。
+3. 未打开模态窗口（例如暂停或显示确认）时，`InputManager` 记录该事件，场景在 `OnEvent` 中接收它。
 4. 引擎处理覆盖层中的选择，并同步暂停状态。
 
 GUI 与场景参与同一个处理流程；本文描述的代码没有独立的事件总线。
@@ -67,7 +68,7 @@ GUI 与场景参与同一个处理流程；本文描述的代码没有独立的�
 
 ## 更新与时间
 
-`TimeManager` 计算上一帧至今的经过时间，并用 `gConfig.maximumDeltaTime` 限制它。之后更新光标；若覆盖层隐藏，则调用 `Scene::Update`。
+`TimeManager` 计算上一帧至今的经过时间，并用 `gConfig.maximumDeltaTime` 限制它。之后更新光标；若未打开模态窗口，则调用 `Scene::Update`。
 
 系统没有实现固定步长累加器。每个游戏自行决定如何使用时间增量和自己的计时器。
 
@@ -117,7 +118,7 @@ Bloom → Monitor
 | --- | --- |
 | `Engine/Include` | 核心、管理器、场景、效果和工具的接口约定与类型。 |
 | `Engine/Source` | 实现及程序入口。 |
-| `Games/Include` | 游戏类、类型及配置常量。自提交 `865759c` 起位于各个项目中，而不在引擎中。 |
+| `Games/Include` | 游戏类、类型及配置常量。自提交 `a706f69` 起位于各个项目中，而不在引擎中。 |
 | `Games/Source` | 游戏逻辑与渲染，同样位于各个项目中。 |
 | `Content` | 图形和音频资源、字体、着色器、主题及 JSON。 |
 | `Tools/ProjectGenerator` | `ae-project` 生成器：配置文件与模块目录、模板及工具代码。 |
@@ -127,7 +128,7 @@ Bloom → Monitor
 
 ## 源码参考
 
-- [主循环](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Main.cpp)。
-- [Engine 协调逻辑](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp)。
-- [EngineContext 定义](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Core/EngineContext.h)。
-- [场景所有权](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Scene/SceneFactory.h)。
+- [主循环](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Main.cpp)。
+- [Engine 协调逻辑](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp)。
+- [EngineContext 定义](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Core/EngineContext.h)。
+- [场景所有权](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Scene/SceneFactory.h)。

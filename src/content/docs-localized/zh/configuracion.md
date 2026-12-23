@@ -9,7 +9,7 @@ category: 入门
 
 ## 配置文件
 
-引擎在启动时读取 `Content/Config.json`。示例仅展示一条 `games` 记录。自提交 `865759c` 起，引擎自带文件中的该列表为空。
+引擎在启动时读取 `Content/Config.json`。示例仅展示一条 `games` 记录。自提交 `a706f69` 起，引擎自带文件中的该列表为空。
 
 ```json
 {
@@ -48,7 +48,7 @@ category: 入门
 | `backgroundColor` | RenderManager 使用的背景 RGB 颜色。 |
 | `cursorSize` | 使用 `Icon.png` 的光标最长边的像素尺寸，默认值为 24。 |
 | `cursorSpeed` | 通过手柄移动光标时的速度。 |
-| `joystickDeadzone` | 移动光标时，用于忽略摇杆微小偏移的阈值。 |
+| `joystickDeadzone` | 手柄摇杆的默认死区，用于光标和场景。玩家保存在 `Save.json` 中的值优先。 |
 
 120 帧的上限是配置值，**不是性能测量结果**。它也不表示模拟使用固定时间步长：每帧的时间会变化，并由 `maximumDeltaTime` 限制。
 
@@ -56,7 +56,7 @@ category: 入门
 
 ## 修改配置
 
-关闭应用后编辑 JSON，然后从仓库根目录重新启动。配置只在启动时读取，没有自动重新加载文件的功能，也没有写入这些值的设置面板。
+关闭应用后编辑 JSON，然后从仓库根目录重新启动。配置只在启动时读取，没有自动重新加载文件的功能。在编辑器中，“Ajustes del proyecto”会编辑当前打开根目录的 `Config.json`，并按引擎启动时的方式进行校验。
 
 请保留示例中的键名和数据类型。文件缺失或 JSON 无效不会阻止启动：引擎会使用全部默认值。某个键缺失、类型不同或超出范围时，只有该键采用默认值，其余值保持不变。每个问题都会在启动时连同文件、字段和原因写入日志，例如 `Content/Config.json: field 'globalVolume' must be between 0 and 100 (found 150); using the default value`。
 
@@ -70,7 +70,7 @@ category: 入门
 
 在这些条目之后，菜单会为每个用 `ae-project` 生成的项目添加一个按钮，即使 `Config.json` 缺失或无效也是如此；使用 `--hidden` 创建的项目只按名称注册。设置了 `menu.order` 的项目按从小到大排在前面，其余按 ID 排在后面；一个按钮都没有时，菜单显示“Sin juegos disponibles”。引擎的 `Config.json` 和每个生成项目的 `Config.json` 中 `games` 都为空，因为按钮来自描述符。请参阅[创建自己的项目](/zh/docs/instalacion/#crear-un-proyecto-propio)。
 
-游戏规则位于各自项目的 `Games/Include/Config`，修改后需要重新编译。`Engine` 启动 `Menu` 场景。
+游戏规则位于各自项目的 `Games/Include/Config`，修改后需要重新编译。如无其他指定，`Engine` 启动 `Menu` 场景；`firstScene` 键可以指定另一个已注册的场景。
 
 <span id="preferencias-del-sitio-y-del-motor" aria-hidden="true"></span>
 
@@ -82,9 +82,9 @@ category: 入门
 
 ## 源码参考
 
-- [Config.json 原始值](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json)。
-- [不含游戏的 Config.json](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Content/Config.json)。
-- [EngineConfig 读取逻辑](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Source/Core/EngineConfig.cpp)。
-- [生成按钮的顺序](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tools/ProjectGenerator/Source/Registry.cpp)。
-- [启动时的场景注册](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp)。
-- [时间增量计算](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp)。
+- [Config.json 原始值](https://github.com/Arukado01/AwesomeEngine/blob/3e466f09476d2e6c8b757d5bd66ba5fd2439c008/Content/Config.json)。
+- [不含游戏的 Config.json](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Content/Config.json)。
+- [EngineConfig 读取逻辑](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/EngineConfig.cpp)。
+- [生成按钮的顺序](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tools/ProjectGenerator/Source/Registry.cpp)。
+- [启动时的场景注册](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp)。
+- [时间增量计算](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/TimeManager.cpp)。

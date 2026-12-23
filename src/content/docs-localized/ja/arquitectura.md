@@ -9,7 +9,7 @@ category: エンジンのコア
 
 ## 入力からフレームまで
 
-`main()` は `Engine` を構築し、ウィンドウが開いている間、3 つの処理を繰り返します。次は基準コードからの抜粋です。
+`main()` は `Engine` と `FrameProfiler` を構築し、ウィンドウが開いている間、エンジンの 3 つの処理を繰り返します。プロファイラーは環境変数 `AE_FRAME_LOG` で CSV が指定されたときだけ間隔を書き出します。次は基準コードからの抜粋です。
 
 ```cpp
 while (engine.IsRunning()) {
@@ -22,6 +22,7 @@ while (engine.IsRunning()) {
   }
 
   engine.Render();
+  profiler.Frame();
 }
 ```
 
@@ -31,7 +32,7 @@ while (engine.IsRunning()) {
 
 ## Engine の責務
 
-`Engine` はウィンドウ、`EngineContext`、シーンの登録表、アクティブなシーンへの参照、一時停止オーバーレイを所有し、これらの要素を調整します。
+`Engine` は `EngineContext`、シーンの登録表、アクティブなシーンへの参照、一時停止オーバーレイ、自身のウィンドウを所有し、これらの要素を調整します。ただし、エディターのようなホストが独自のウィンドウを提供する場合、ウィンドウはホストのものです。
 
 ```text
 Engine
@@ -41,7 +42,7 @@ Engine
 │   ├── animations · collisions
 │   ├── input · cursor · gui
 │   ├── audio · time · random
-│   └── scenes · save · screenshot · clipboard
+│   └── scenes · save · screenshot · clipboard · window
 ├── SceneFactory::Scenes
 │   └── 名前 → unique_ptr<Scene>
 ├── currentScene → アクティブな Scene
@@ -58,7 +59,7 @@ Engine
 
 1. `EngineVisitor` が終了、フォーカス、サイズ、コントローラー、グローバルショートカットを処理します。
 2. `GuiManager` がイベントを TGUI に渡します。
-3. オーバーレイが非表示のとき、シーンが `OnEvent` を受け取ります。
+3. 一時停止や画面設定の確認といったモーダルウィンドウが開いていなければ、`InputManager` がイベントを記録し、シーンが `OnEvent` で受け取ります。
 4. エンジンがオーバーレイの選択内容を処理し、一時停止状態を同期します。
 
 GUI とシーンは同じ処理フローに参加します。独立したイベントバスは、このリビジョンでは確認されていません。
@@ -67,7 +68,7 @@ GUI とシーンは同じ処理フローに参加します。独立したイベ�
 
 ## 更新と時間
 
-`TimeManager` は前フレームからの経過時間を計算し、`gConfig.maximumDeltaTime` で制限します。その後、カーソルを更新し、オーバーレイが非表示であれば `Scene::Update` を呼び出します。
+`TimeManager` は前フレームからの経過時間を計算し、`gConfig.maximumDeltaTime` で制限します。その後、カーソルを更新し、モーダルウィンドウが開いていなければ `Scene::Update` を呼び出します。
 
 固定ステップを積み重ねるアキュムレーターは実装されていません。各ゲームがデルタ時間や独自のタイマーの使い方を決めます。
 
@@ -117,7 +118,7 @@ Bloom → Monitor
 | --- | --- |
 | `Engine/Include` | コア、マネージャー、シーン、エフェクト、ユーティリティの契約と型。 |
 | `Engine/Source` | 実装とエントリーポイント。 |
-| `Games/Include` | ゲームクラス、型、設定定数。コミット `865759c` 以降はエンジンではなく各プロジェクトにあります。 |
+| `Games/Include` | ゲームクラス、型、設定定数。コミット `a706f69` 以降はエンジンではなく各プロジェクトにあります。 |
 | `Games/Source` | ゲームのロジックと描画。これも各プロジェクトにあります。 |
 | `Content` | 画像、音声、フォント、シェーダー、テーマ、JSON。 |
 | `Tools/ProjectGenerator` | ジェネレーター `ae-project`。プロファイルとモジュールのカタログ、テンプレート、ツールのコード。 |
@@ -127,7 +128,7 @@ Bloom → Monitor
 
 ## 参照ソース
 
-- [メインループ](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Main.cpp)。
-- [Engine による調整](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Core/Engine.cpp)。
-- [EngineContext の定義](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Core/EngineContext.h)。
-- [シーンの所有権](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Scene/SceneFactory.h)。
+- [メインループ](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Main.cpp)。
+- [Engine による調整](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp)。
+- [EngineContext の定義](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Core/EngineContext.h)。
+- [シーンの所有権](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Scene/SceneFactory.h)。

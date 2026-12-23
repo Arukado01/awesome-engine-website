@@ -7,7 +7,7 @@ category: Primeros pasos
 
 ## El archivo de configuración
 
-El motor lee `Content/Config.json` al iniciar. Este ejemplo muestra una sola entrada de `games`. Desde el commit `865759c`, el archivo del motor deja esa lista vacía.
+El motor lee `Content/Config.json` al iniciar. Este ejemplo muestra una sola entrada de `games`. Desde el commit `a706f69`, el archivo del motor deja esa lista vacía.
 
 ```json
 {
@@ -44,13 +44,13 @@ El motor lee `Content/Config.json` al iniciar. Este ejemplo muestra una sola ent
 | `backgroundColor` | Tinte RGB del fondo utilizado por RenderManager. |
 | `cursorSize` | Tamaño en píxeles del lado más largo del cursor basado en `Icon.png`. Por defecto, 24. |
 | `cursorSpeed` | Velocidad del cursor al moverlo con el mando. |
-| `joystickDeadzone` | Umbral usado para ignorar desplazamientos pequeños del stick al mover el cursor. |
+| `joystickDeadzone` | Zona muerta por defecto de las palancas del mando, para el cursor y para las escenas. La que el jugador guarde en `Save.json` tiene prioridad. |
 
 El límite de 120 frames es una configuración, **no una medición de rendimiento**. Tampoco implica que la simulación use un timestep fijo: el tiempo varía por frame y se limita con `maximumDeltaTime`.
 
 ## Cambiar la configuración
 
-Modifica el JSON con la aplicación cerrada y vuelve a ejecutarla desde la raíz del repositorio. La configuración se carga al inicio; no hay recarga automática del archivo ni panel de preferencias que escriba estos valores.
+Modifica el JSON con la aplicación cerrada y vuelve a ejecutarla desde la raíz del repositorio. La configuración se carga al inicio y no hay recarga automática del archivo. En el editor, «Ajustes del proyecto» edita el `Config.json` de la raíz abierta y lo valida igual que el motor al arrancar.
 
 Conserva las claves y los tipos del ejemplo. Un archivo ausente o con JSON inválido no impide el arranque: el motor usa todos los valores por defecto. Si una clave falta, tiene otro tipo o queda fuera de su rango, solo esa clave toma su valor por defecto y el resto se conserva. Cada problema queda en el registro al arrancar con el archivo, el campo y la causa, por ejemplo `Content/Config.json: field 'globalVolume' must be between 0 and 100 (found 150); using the default value`.
 
@@ -62,7 +62,7 @@ La lista `games` define qué juegos muestra el menú y en qué orden. `name` deb
 
 Detrás de esas entradas, el menú añade un botón por cada proyecto generado con `ae-project`, aunque `Config.json` falte o no sea válido; los creados con `--hidden` solo se registran por nombre. Los que fijan `menu.order` van primero, de menor a mayor, y el resto después, por ID; sin ningún botón, el menú muestra «Sin juegos disponibles». El `Config.json` del motor y el de cada proyecto generado dejan `games` vacío, porque los botones salen de los descriptores. Consulta [Crear un proyecto propio](/docs/instalacion/#crear-un-proyecto-propio).
 
-Las reglas de cada juego están en el `Games/Include/Config` de su proyecto y requieren recompilar si cambian. `Engine` inicia la escena `Menu`.
+Las reglas de cada juego están en el `Games/Include/Config` de su proyecto y requieren recompilar si cambian. Sin otra indicación, `Engine` inicia la escena `Menu`; la clave `firstScene` puede nombrar otra escena registrada.
 
 ## Preferencias del sitio y del motor
 
@@ -70,9 +70,9 @@ El selector claro, oscuro o sistema de este sitio modifica únicamente su interf
 
 ## Fuentes
 
-- [Valores originales de Config.json](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json).
-- [Config.json sin juegos](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Content/Config.json).
-- [Lectura de EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/5a74e229e179b52c433e2e18289c1ec772835285/Engine/Source/Core/EngineConfig.cpp).
-- [Orden de los botones generados](https://github.com/Arukado01/AwesomeEngine/blob/3d86934586accd4507f6a69722c175ea38eac19a/Tools/ProjectGenerator/Source/Registry.cpp).
-- [Registro de escenas al arrancar](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
-- [Cálculo del delta time](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/TimeManager.cpp).
+- [Valores originales de Config.json](https://github.com/Arukado01/AwesomeEngine/blob/3e466f09476d2e6c8b757d5bd66ba5fd2439c008/Content/Config.json).
+- [Config.json sin juegos](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Content/Config.json).
+- [Lectura de EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/EngineConfig.cpp).
+- [Orden de los botones generados](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tools/ProjectGenerator/Source/Registry.cpp).
+- [Registro de escenas al arrancar](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp).
+- [Cálculo del delta time](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/TimeManager.cpp).

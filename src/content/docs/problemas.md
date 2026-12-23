@@ -29,19 +29,19 @@ Ejecuta desde la raíz, junto a `Content`:
 
 No cambies antes al directorio `Build`. La configuración, shaders, texturas, fuentes y sonidos usan rutas relativas. Revisa también que los nombres coincidan exactamente con los archivos de tu copia. En un proyecto creado con `ae-project` es al revés: ejecútalo desde su carpeta `Build`, donde CMake copia los recursos base del motor y el `Content/` del proyecto. Consulta [Crear un proyecto propio](/docs/instalacion/#crear-un-proyecto-propio).
 
-Sin `Config.json`, o con un JSON inválido, el motor arranca igualmente con valores por defecto y lo indica en el registro; por ejemplo, al ejecutarlo fuera de la raíz aparece `Content/Config.json: cannot open the file; using default settings`. Una clave con otro tipo o fuera de su rango solo pierde su propio valor. Compara con el [archivo de referencia](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json) y conserva los tipos esperados.
+Sin `Config.json`, o con un JSON inválido, el motor arranca igualmente con valores por defecto y lo indica en el registro; por ejemplo, al ejecutarlo fuera de la raíz aparece `Content/Config.json: cannot open the file; using default settings`. Una clave con otro tipo o fuera de su rango solo pierde su propio valor. Compara con el [archivo de referencia](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Content/Config.json) y conserva los tipos esperados.
 
 ## Fallos en sistemas sensibles a mayúsculas
 
-La revisión auditada contiene diferencias entre rutas de Git y rutas usadas por el código. Por ejemplo, el árbol contiene `Engine/Include/utils` y varios includes usan `Utils`.
+Hasta el commit `e51bae0`, Git guardaba `Engine/Include/utils` en minúscula mientras los includes escribían `Utils`, y el motor no compilaba en sistemas que distinguen mayúsculas. Desde ese commit la carpeta se llama `Utils` también en Git.
 
-Windows puede tolerar estas diferencias en su configuración habitual. Otros sistemas pueden rechazarlas. La documentación no acredita compatibilidad Linux/macOS ni presenta su compilación como verificada.
+Windows tolera estas diferencias en su configuración habitual y otros sistemas pueden rechazarlas: revisa las mayúsculas de las rutas nuevas que añadas. Salvo el servidor de salas `ae-rooms`, compilado y probado en Ubuntu 24.04 sobre WSL, la documentación no acredita compatibilidad Linux/macOS ni presenta su compilación como verificada.
 
 <span id="menu-o-la-tecla-m-detienen-la-aplicación" aria-hidden="true"></span>
 
 ## El menú no muestra un juego
 
-Desde el commit `865759c`, el motor no trae juegos: sin proyectos, el menú muestra «Sin juegos disponibles». El botón de un proyecto generado sale de su descriptor: comprueba que no se creó con `--hidden` y revísalo con `ae-project validate --all`. Si el juego viene de `games` en `Content/Config.json`, comprueba que `name`, `title` y `controls` sean textos: una entrada con otro tipo se omite y el registro indica cuál. Reinicia el motor después de guardar.
+Desde el commit `a706f69`, el motor no trae juegos: sin proyectos, el menú muestra «Sin juegos disponibles». El botón de un proyecto generado sale de su descriptor: comprueba que no se creó con `--hidden` y revísalo con `ae-project validate --all`. Si el juego viene de `games` en `Content/Config.json`, comprueba que `name`, `title` y `controls` sean textos: una entrada con otro tipo se omite y el registro indica cuál. Reinicia el motor después de guardar.
 
 Si el juego aparece pero su botón no hace nada, `name` no coincide con la clave exacta de `SceneFactory`; el registro lo avisa al arrancar.
 
@@ -59,7 +59,7 @@ Al redimensionar, el motor ajusta las texturas principales y conserva las propor
 
 ## Un mando responde de forma inesperada
 
-El mapeo de botones distingue vendor Microsoft y utiliza una tabla alternativa para los demás mandos. Revisa `InputBindings.cpp` y la identificación que proporciona SFML. No se encontró una base de datos universal de controles ni remapeo persistente en una interfaz.
+Con el perfil `Auto`, el mapeo de botones distingue el vendor Microsoft y utiliza la tabla de PlayStation para los demás mandos. Si un mando no encaja, una escena puede fijar el perfil Xbox, PlayStation o genérico, que el motor guarda en `Save.json`. Revisa `InputBindings.cpp` y la identificación que proporciona SFML. No hay una base de datos universal de controles ni remapeo de botones.
 
 <span id="el-guardado-no-se-borra-al-llamar-clear" aria-hidden="true"></span>
 
@@ -84,8 +84,8 @@ Al abrir una incidencia en el [repositorio](https://github.com/Arukado01/Awesome
 
 ## Fuentes
 
-- [Configuración de compilación](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt).
-- [Comportamiento de Engine](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
-- [Diagnósticos de Config.json](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp).
-- [Registro real de escenas](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp).
-- [Persistencia de SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Source/Managers/SaveManager.cpp).
+- [Configuración de compilación](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/CMakeLists.txt).
+- [Comportamiento de Engine](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp).
+- [Diagnósticos de Config.json](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/EngineConfig.cpp).
+- [Registro real de escenas](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Scene/ProjectSceneFactory.cpp).
+- [Persistencia de SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/SaveManager.cpp).

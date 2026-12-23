@@ -33,7 +33,7 @@ struct Axis {
 using Binding = std::variant<Keyboard, Mouse, Gamepad, Axis>;
 ```
 
-Ces types appartiennent à l’espace de noms `Input`. La requête vérifie l’état actuel ; elle ne détecte pas automatiquement l’instant de l’appui. Pour les événements ponctuels, les scènes disposent aussi d’`OnEvent`.
+Ces types appartiennent à l’espace de noms `Input`. `Pressed` vérifie l’état actuel ; `JustPressed` et `JustReleased` donnent le front de l’image, calculé juste avant `Scene::Update`. Pour les événements ponctuels, les scènes disposent aussi d’`OnEvent`.
 
 Les axes sont normalisés en divisant leur valeur par 100, puis comparés au seuil positif ou négatif configuré. Engine supprime les associations lors d’un changement de scène ; chaque jeu doit rétablir les siennes au démarrage.
 
@@ -41,11 +41,11 @@ Les axes sont normalisés en divisant leur valeur par 100, puis comparés au seu
 
 ## Manettes et curseur
 
-Le code contient des tables de boutons logiques Xbox et PlayStation. Il choisit la table Xbox lorsqu’il identifie le fabricant Microsoft et utilise la table PlayStation dans les autres cas. Cette heuristique ne garantit pas une correspondance identique sur toutes les manettes.
+Le code contient des tables de boutons logiques Xbox et PlayStation ; le profil générique utilise chaque bouton physique tel quel. Avec le profil `Auto`, celui par défaut, il choisit la table Xbox lorsqu’il identifie le fabricant Microsoft et la table PlayStation dans les autres cas. Le joueur peut fixer un autre profil dans les préférences de la manette, que le moteur enregistre dans `Save.json`. Cette heuristique ne garantit pas une correspondance identique sur toutes les manettes.
 
-Les gâchettes L2/R2 n’ont pas de bouton dans la table Xbox : leur entrée est indiquée comme indisponible dans cette table de boutons. Les axes constituent un type d’association séparé.
+Les gâchettes L2/R2 n’ont pas de bouton dans la table Xbox ; une association de bouton L2 ou R2 est donc lue sur les gâchettes : sous Windows, via XInput si la manette est de Microsoft ; sinon, sur l’axe Z partagé, ou sur Z et R si les préférences séparent les gâchettes. Les axes constituent un type d’association séparé.
 
-CursorManager permet de déplacer le curseur avec le stick en respectant `joystickDeadzone`. Il convertit aussi la position de la souris en coordonnées d’une vue. GuiManager transforme le bouton logique South en événements de clic pour les widgets.
+CursorManager déplace le curseur avec le stick gauche, selon la zone morte, la sensibilité et l’inversion des préférences de la manette. Il convertit aussi la position de la souris en coordonnées d’une vue. GuiManager transforme le bouton logique South en événements de clic pour les widgets.
 
 <span id="atajos-globales" aria-hidden="true"></span>
 
@@ -60,7 +60,7 @@ CursorManager permet de déplacer le curseur avec le stick en respectant `joysti
 | Échap / Start de la manette | Afficher ou masquer le panneau de pause pendant une partie. Avec un changement d’affichage en attente, l’annuler. |
 | M / Select de la manette | Revenir au menu principal. |
 
-Les raccourcis sont traités dans `EngineVisitor`. La perte du focus met la scène en pause. Lorsqu’il revient, la scène reprend uniquement si ni le panneau ni la confirmation de l’affichage ne sont ouverts.
+Les raccourcis sont traités dans `EngineVisitor`. Une scène qui déclare `handlesPause` dans sa `ScenePolicy` reçoit Escape, Start, R, M et Select comme n’importe quelle touche. La perte du focus met la scène en pause. Lorsqu’il revient, la scène reprend uniquement si ni le panneau ni la confirmation de l’affichage ne sont ouverts.
 
 Alt + Entrée applique le nouveau mode à l’essai et ouvre une fenêtre avec un compte à rebours de 10 secondes, mesuré en temps réel même lorsque la scène est en pause. Entrée ou le bouton Mantener conservent le mode et l’enregistrent dans `Content/Save.json` ; Échap, Start, le bouton Revertir, un autre Alt + Entrée ou la fin du délai rétablissent le précédent. Le mode confirmé s’applique au démarrage suivant sans redemander.
 
@@ -103,12 +103,12 @@ Le panneau crée ses boutons à partir d’`OverlaySelection` avec `magic_enum`.
 
 ## Sources
 
-- [Types d’entrée](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/utils/InputBindings.h).
-- [Consultation des associations](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/InputManager.cpp).
-- [Correspondance des manettes](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Utils/InputBindings.cpp).
-- [AudioManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/AudioManager.cpp).
-- [GuiManager](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Managers/GuiManager.cpp).
-- [Raccourcis globaux](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineVisitor.cpp).
-- [Confirmation de l’affichage](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp).
+- [Types d’entrée](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Utils/InputBindings.h).
+- [Consultation des associations](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/InputManager.cpp).
+- [Correspondance des manettes](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Utils/InputBindings.cpp).
+- [AudioManager](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/AudioManager.cpp).
+- [GuiManager](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/GuiManager.cpp).
+- [Raccourcis globaux](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/EngineVisitor.cpp).
+- [Confirmation de l’affichage](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp).
 
-- [AudioGroup](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Managers/AudioGroup.h).
+- [AudioGroup](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Managers/AudioGroup.h).

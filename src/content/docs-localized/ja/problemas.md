@@ -35,15 +35,15 @@ CMake は FetchContent を使用して依存関係をダウンロードします
 
 先に `Build` ディレクトリへ移動しないでください。設定、シェーダー、テクスチャ、フォント、音声は相対パスを使います。名前がローカルのファイルと完全に一致するかも確認します。`ae-project` で作成したプロジェクトでは逆に、その `Build` フォルダーから実行します。CMake はそこにエンジンの基本リソースとプロジェクトの `Content/` をコピーします。詳しくは[独自のプロジェクトを作成する](/ja/docs/instalacion/#crear-un-proyecto-propio)を参照してください。
 
-`Config.json` がない場合や JSON が不正な場合でも、エンジンは既定値で起動し、そのことをログに記録します。たとえばルート以外から実行すると `Content/Config.json: cannot open the file; using default settings` と表示されます。型が違うキーや範囲外のキーは、そのキーの値だけが失われます。[基準ファイル](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Content/Config.json)と比較し、想定される型を保ってください。
+`Config.json` がない場合や JSON が不正な場合でも、エンジンは既定値で起動し、そのことをログに記録します。たとえばルート以外から実行すると `Content/Config.json: cannot open the file; using default settings` と表示されます。型が違うキーや範囲外のキーは、そのキーの値だけが失われます。[基準ファイル](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Content/Config.json)と比較し、想定される型を保ってください。
 
 <span id="fallos-en-sistemas-sensibles-a-mayúsculas" aria-hidden="true"></span>
 
 ## 大文字と小文字を区別する環境での失敗
 
-対象リビジョンには、Git 上のパスとコード内で使われるパスに違いがあります。たとえばツリーには `Engine/Include/utils` がありますが、いくつかの include は `Utils` を使っています。
+コミット `e51bae0` までは、Git 上の `Engine/Include/utils` が小文字のままで include は `Utils` と書いていたため、大文字と小文字を区別するシステムではエンジンをビルドできませんでした。このコミット以降、Git 上でもフォルダー名は `Utils` です。
 
-一般的な Windows 設定では許容されることがありますが、ほかのシステムでは拒否される場合があります。このドキュメントでは Linux/macOS への対応やビルドを検証済みとはしていません。
+一般的な Windows 設定ではこうした違いが許容されますが、ほかのシステムでは拒否される場合があります。新しく追加するパスの大文字と小文字を確認してください。WSL 上の Ubuntu 24.04 でビルドとテストを行ったルームサーバー `ae-rooms` を除き、このドキュメントでは Linux/macOS への対応やビルドを検証済みとはしていません。
 
 <span id="menu-o-la-tecla-m-detienen-la-aplicación" aria-hidden="true"></span>
 
@@ -53,7 +53,7 @@ CMake は FetchContent を使用して依存関係をダウンロードします
 
 ## メニューにゲームが表示されない
 
-コミット `865759c` 以降、エンジンにはゲームが含まれないため、プロジェクトがなければメニューに「Sin juegos disponibles」と表示されます。生成されたプロジェクトのボタンは記述子から作られます。`--hidden` で作成していないかを確かめ、`ae-project validate --all` で確認してください。ゲームが `Content/Config.json` の `games` にある場合は、`name`・`title`・`controls` が文字列であることを確認してください。型が違う項目は除外され、どの項目かがログに記録されます。保存後に再起動してください。
+コミット `a706f69` 以降、エンジンにはゲームが含まれないため、プロジェクトがなければメニューに「Sin juegos disponibles」と表示されます。生成されたプロジェクトのボタンは記述子から作られます。`--hidden` で作成していないかを確かめ、`ae-project validate --all` で確認してください。ゲームが `Content/Config.json` の `games` にある場合は、`name`・`title`・`controls` が文字列であることを確認してください。型が違う項目は除外され、どの項目かがログに記録されます。保存後に再起動してください。
 
 ゲームは表示されるのにボタンを押しても何も起きない場合は、`name` が `SceneFactory` のキーと完全には一致していません。起動時にログで警告されます。
 
@@ -77,7 +77,7 @@ CMake は FetchContent を使用して依存関係をダウンロードします
 
 ## コントローラーが予想と異なる反応をする
 
-ボタンマッピングは Microsoft のベンダーを識別し、それ以外のコントローラーには別の表を使用します。`InputBindings.cpp` と SFML が返す識別情報を確認してください。汎用のコントローラーデータベースや、UI 上で保存できる再割り当て機能は確認されていません。
+`Auto` プロファイルでは、ボタンマッピングは Microsoft のベンダーを識別し、それ以外のコントローラーには PlayStation の表を使用します。合わないコントローラーでは、シーンが Xbox、PlayStation、汎用のいずれかのプロファイルを指定でき、エンジンはそれを `Save.json` に保存します。`InputBindings.cpp` と SFML が返す識別情報を確認してください。汎用のコントローラーデータベースやボタンの再割り当て機能はありません。
 
 <span id="el-guardado-no-se-borra-al-llamar-clear" aria-hidden="true"></span>
 
@@ -112,8 +112,8 @@ F12 は `Content/Screenshots` に保存します。書き込み権限と空き�
 
 ## 参照ソース
 
-- [ビルド設定](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt)。
-- [Engine の動作](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/Engine.cpp)。
-- [Config.json の診断](https://github.com/Arukado01/AwesomeEngine/blob/6eee54f1d97259ef7e91943296e08274a23cbc29/Engine/Source/Core/EngineConfig.cpp)。
-- [実際のシーン登録](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp)。
-- [SaveManager の永続化](https://github.com/Arukado01/AwesomeEngine/blob/e51fb6036659ba4ee581fa02d4f8cfaf613b4cf0/Engine/Source/Managers/SaveManager.cpp)。
+- [ビルド設定](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/CMakeLists.txt)。
+- [Engine の動作](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp)。
+- [Config.json の診断](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/EngineConfig.cpp)。
+- [実際のシーン登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Scene/ProjectSceneFactory.cpp)。
+- [SaveManager の永続化](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/SaveManager.cpp)。

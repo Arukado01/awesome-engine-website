@@ -9,21 +9,21 @@ category: はじめに
 
 ## 内部をたどって学べる 2D エンジン
 
-Awesome Engine は、SFML を基盤とする **C++20** 製のゲームエンジンです。コアはシーンと、描画、リソース、入力、音声、UI、永続化のサービスを結び付けます。リポジトリ内のゲームは、それらのサービスを C++ コードから利用する方法を示しています。
+Awesome Engine は、SFML を基盤とする **C++20** 製のゲームエンジンです。コアはシーンと、描画、リソース、入力、音声、UI、永続化のサービスを結び付けます。AwesomeDemos のデモは、それらのサービスを C++ コードから利用する方法を示しています。
 
-このドキュメントは公開リビジョン [コミット `61a3244`](https://github.com/Arukado01/AwesomeEngine/tree/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2) を基準としています。コミット `865759c` 以降、9本のゲームはエンジンに含まれず、エンジンに対してビルドされる AwesomeDemos プロジェクトになっています。
+このドキュメントは公開リビジョン [コミット `5a9adff`](https://github.com/Arukado01/AwesomeEngine/tree/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52) を基準としています。コミット `a706f69` 以降、9本のゲームはエンジンに含まれず、エンジンに対してビルドされる AwesomeDemos プロジェクトになっています。
 
 <span id="lo-que-encontrarás" aria-hidden="true"></span>
 
 ## 含まれているもの
 
-- **9 本のゲームシーン：** Bounce、Clicker、MemoryCard、TicTacToe、MineSweeper、Runner、Tetris、Pong、Breakout. 起動するとメインメニューが開きます。
+- **9 本のデモ：** Bounce、Clicker、MemoryCard、TicTacToe、MineSweeper、Runner、Tetris、Pong、Breakout は AwesomeDemos にあります。指定がなければ、エンジンは自身のメインメニューで起動します。
 - **2D 描画：** SFML の描画可能オブジェクト、中間テクスチャ、Bloom と Monitor のポストプロセス。
 - **アクションベースの入力：** キーボード、マウス、コントローラー。同じアクションに複数の入力を割り当てられます。
 - **共有サービス：** リソース、時間、音声、パーティクル、JSON 保存、PNG スクリーンショット。
 - **TGUI インターフェース：** ウィンドウイベントと統合されたウィジェットと一時停止オーバーレイ。
 
-これらのシステムは `EngineContext` を介して接続されます。各ゲームは `Scene` インターフェースを実装し、独自のオブジェクトとルールを管理します。対象リビジョンには ECS アーキテクチャやビジュアルエディターはありません。
+これらのシステムは `EngineContext` を介して接続されます。各ゲームは `Scene` インターフェースを実装し、独自のオブジェクトとルールを管理します。ECS アーキテクチャはありません。エディターと CharacterLab は `AE_BUILD_EDITOR` でビルドされる別のツールです。
 
 <span id="el-recorrido-recomendado" aria-hidden="true"></span>
 
@@ -54,13 +54,13 @@ Awesome Engine は、SFML を基盤とする **C++20** 製のゲームエンジ�
 
 リポジトリには **Windows、MinGW、Ninja、GDB** 向けの作業設定が含まれています。今回の調査では、Linux、macOS、モバイル、ブラウザーでのビルドや実行は確認していません。利用ライブラリの対応範囲だけを根拠に、エンジン全体が対応しているとは判断できません。
 
-エンジンのコードは [MIT ライセンス](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/LICENSE.md)です。履歴の項目名は実際のコミットに対応しており、架空のリリースバージョンではありません。
+エンジンのコードは [MIT ライセンス](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/LICENSE.md)です。履歴の項目名は実際のコミットに対応しており、架空のリリースバージョンではありません。
 
 <span id="fuentes" aria-hidden="true"></span>
 
 ## 参照ソース
 
-- [依存関係とビルドオプション](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/CMakeLists.txt)。
-- [シーンの登録](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Source/Scene/SceneFactory.cpp)。
-- [EngineContext のサービス](https://github.com/Arukado01/AwesomeEngine/blob/61a3244690f7763d41a8f0ba6f0f2ac3deb53ee2/Engine/Include/Core/EngineContext.h)。
-- [デモの削除](https://github.com/Arukado01/AwesomeEngine/commit/865759cad90155619a36c4e16a507fd6630a9e4f)。
+- [依存関係とビルドオプション](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/CMakeLists.txt)。
+- [シーンの登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Scene/ProjectSceneFactory.cpp)。
+- [EngineContext のサービス](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Core/EngineContext.h)。
+- [デモの削除](https://github.com/Arukado01/AwesomeEngine/commit/a706f69fc004d4b9a53a1f00d7688fe926c48964)。
