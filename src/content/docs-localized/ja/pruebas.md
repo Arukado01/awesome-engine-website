@@ -46,7 +46,7 @@ ctest --test-dir Build -R '^core[.]collision(\.|$)' --output-on-failure --no-tes
 
 `core.collision` はウィンドウを開かずに6ケースを確認します。`core.collision.detects_failure` は `AE_TEST_FORCE_FAIL` で意図的に失敗させ、実行ファイルが0以外の終了コードを返すことを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/CollisionTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/CollisionTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="animación-de-sprites" aria-hidden="true"></span>
 
@@ -63,7 +63,7 @@ ctest --test-dir Build -R '^core[.]sprite_animator$' --output-on-failure --no-te
 
 `core.sprite_animator` はウィンドウを開かずに10ケースを確認します。`Loop` と `Once` の両モードで再生し、一時停止中はフレーム位置を保持し、無効な時間や速度を無視し、`FrameRect` でアクティブフレームの矩形を計算することを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/SpriteAnimatorTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/SpriteAnimatorTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="guardado-y-persistencia" aria-hidden="true"></span>
 
@@ -88,7 +88,7 @@ ctest --test-dir Build -R '^core[.]save_manager$' --output-on-failure --no-tests
 
 `core.save_manager` はウィンドウを開かずにケースを確認し、実際の `Content/Save.json` には一切触れません。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/SaveManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/SaveManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="configuración-del-motor" aria-hidden="true"></span>
 
@@ -107,7 +107,7 @@ ctest --test-dir Build -R '^core[.]engine_config[.]' --output-on-failure --no-te
 
 5ケースはいずれもウィンドウを開かずに実行されます。各ケースは `Tests/Fixtures/Config` 内の自分のフォルダーにある `Content/Config.json` を読み込みます。ただし `missing` は、`Content/` のないそのフォルダーのルートから起動します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/EngineConfigTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/EngineConfigTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="carpeta-de-arranque" aria-hidden="true"></span>
 
@@ -124,7 +124,7 @@ ctest --test-dir Build -R '^core[.](launch_folder|runner_start)' --output-on-fai
 
 3つのテストはいずれも `headless` で、ウィンドウを開きません。
 
-[LaunchFolderTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/LaunchFolderTests.cpp) · [RunnerStartTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/RunnerStartTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[LaunchFolderTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/LaunchFolderTests.cpp) · [RunnerStartTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/RunnerStartTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="caché-de-recursos" aria-hidden="true"></span>
 
@@ -152,7 +152,7 @@ ctest --test-dir Build -R '^core[.]resource_manager$' --output-on-failure --no-t
 ctest --test-dir Build -L headless --output-on-failure --no-tests=error
 ```
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/ResourceManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/ResourceManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="entrada-y-flancos" aria-hidden="true"></span>
 
@@ -179,7 +179,7 @@ ctest --test-dir Build -R '^core[.]input_manager$' --output-on-failure --no-test
 
 `core.input_manager` はウィンドウを開かずに30ケースを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/InputManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/InputManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="cambio-de-escenas" aria-hidden="true"></span>
 
@@ -196,7 +196,7 @@ ctest --test-dir Build -R '^core[.]scene_manager$' --output-on-failure --no-test
 
 `core.scene_manager` はウィンドウを開かずに6ケースを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/SceneManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/SceneManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="confirmación-de-pantalla" aria-hidden="true"></span>
 
@@ -215,7 +215,7 @@ ctest --test-dir Build -R '^core[.]display_settings$' --output-on-failure --no-t
 
 `core.display_settings` はウィンドウを開かずに17ケースを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/DisplaySettingsTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/DisplaySettingsTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="ajuste-de-la-vista" aria-hidden="true"></span>
 
@@ -234,7 +234,7 @@ ctest --test-dir Build -R '^graphics[.]view_fit$' --output-on-failure --no-tests
 
 `graphics.view_fit` はウィンドウを開かずに11ケースを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Graphics/ViewFitTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Graphics/ViewFitTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="ventana-y-modos-de-pantalla" aria-hidden="true"></span>
 
@@ -251,7 +251,7 @@ ctest --test-dir Build -R '^core[.]window_manager(\.|$)' --output-on-failure --n
 
 `core.window_manager` はウィンドウを開かずに10ケースを確認します。`core.window_manager.detects_failure` は `AE_TEST_FORCE_FAIL` で意図的に失敗させ、実行ファイルが0以外の終了コードを返すことを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/WindowManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/WindowManagerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="superficie-de-presentación" aria-hidden="true"></span>
 
@@ -268,7 +268,7 @@ ctest --test-dir Build -R '^graphics[.]presentation_surface$' --output-on-failur
 
 `graphics.presentation_surface` はウィンドウを開かずに5ケースを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Graphics/PresentationSurfaceTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Graphics/PresentationSurfaceTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="anfitrión-y-atajos-del-motor" aria-hidden="true"></span>
 
@@ -288,7 +288,7 @@ ctest --test-dir Build -R '^core[.]engine_(host|shortcuts)$' --output-on-failure
 
 どちらも `headless` で、ウィンドウを開かず、エンジンも起動しません。
 
-[EngineHostTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/EngineHostTests.cpp) · [EngineShortcutsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/EngineShortcutsTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[EngineHostTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/EngineHostTests.cpp) · [EngineShortcutsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/EngineShortcutsTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="rejilla-hexagonal" aria-hidden="true"></span>
 
@@ -305,7 +305,7 @@ ctest --test-dir Build -R '^navigation[.]hex_grid$' --output-on-failure --no-tes
 
 `navigation.hex_grid` はウィンドウを開かずに6ケースを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Navigation/HexGridTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Navigation/HexGridTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="búsqueda-ponderada" aria-hidden="true"></span>
 
@@ -322,7 +322,7 @@ ctest --test-dir Build -R '^navigation[.]weighted_search$' --output-on-failure -
 
 `navigation.weighted_search` はウィンドウを開かずに12ケースを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Navigation/WeightedSearchTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Navigation/WeightedSearchTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="proyección-axonométrica" aria-hidden="true"></span>
 
@@ -339,7 +339,7 @@ ctest --test-dir Build -R '^graphics[.]axonometric2d$' --output-on-failure --no-
 
 `graphics.axonometric2d` はウィンドウを開かずに7ケースを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Graphics/Axonometric2DTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Graphics/Axonometric2DTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="rejilla-del-menú" aria-hidden="true"></span>
 
@@ -356,7 +356,7 @@ ctest --test-dir Build -R '^core[.]menu_layout$' --output-on-failure --no-tests=
 
 `core.menu_layout` はウィンドウを開かずに5つのケースを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/MenuLayoutTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/MenuLayoutTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="registro-de-proyectos" aria-hidden="true"></span>
 
@@ -373,7 +373,7 @@ ctest --test-dir Build -R '^core[.]project_registry$' --output-on-failure --no-t
 
 `core.project_registry` はエンジンのライブラリをリンクし、ウィンドウを開かずに2つのケースを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/ProjectRegistryTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/ProjectRegistryTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="consultas-de-los-gestores" aria-hidden="true"></span>
 
@@ -390,7 +390,7 @@ ctest --test-dir Build -R '^core[.]manager_queries(\.|$)' --output-on-failure --
 
 `core.manager_queries` はサウンドソースを作成してオーディオデバイスを開くため、`integration` ラベルが付いています。`core.manager_queries.detects_failure` は `AE_TEST_FORCE_FAIL` で意図的に失敗させ、実行ファイルがそれを報告することを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/ManagerQueriesTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/ManagerQueriesTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="el-motor-en-marcha" aria-hidden="true"></span>
 
@@ -411,7 +411,7 @@ ctest --test-dir Build -R '^core[.](scene_service|interface_dialogs|scene_cycles
 
 Windows でのみ存在し、`integration` ラベルが付き、1つずつ順番に実行されます（`RUN_SERIAL`）。ダイアログとサイクルの `detects_failure` 版は意図的に失敗させます。サイクルのほうは、毎回ウィジェット、サウンド、テクスチャ、メモリを残し、計測がそれを捉えた場合にだけ失敗します。
 
-[SceneServiceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/SceneServiceTests.cpp) · [InterfaceDialogsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/InterfaceDialogsTests.cpp) · [SceneCyclesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/SceneCyclesTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[SceneServiceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/SceneServiceTests.cpp) · [InterfaceDialogsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/InterfaceDialogsTests.cpp) · [SceneCyclesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/SceneCyclesTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="niveles-como-documentos" aria-hidden="true"></span>
 
@@ -432,7 +432,7 @@ ctest --test-dir Build -R '^core[.](scene_document|document_world|document_scene
 
 最初の2つは `headless` で、それぞれ `detects_failure` 版があります。`core.document_scene` には `integration`、`graphics`、`audio` のラベルが付き、単独で実行され（`RUN_SERIAL`）、`Save.json` を除いた `Content/` のベースのコピーで動作します。
 
-[SceneDocumentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/SceneDocumentTests.cpp) · [DocumentWorldTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/DocumentWorldTests.cpp) · [DocumentSceneTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/DocumentSceneTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[SceneDocumentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/SceneDocumentTests.cpp) · [DocumentWorldTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/DocumentWorldTests.cpp) · [DocumentSceneTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/DocumentSceneTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="apariencia-de-personajes" aria-hidden="true"></span>
 
@@ -452,7 +452,7 @@ ctest --test-dir Build -R '^characters[.](appearance|representation)' --output-o
 
 どちらも `headless` です。`characters.representation.detects_failure` は `AE_TEST_FORCE_FAIL` で意図的に失敗させます。
 
-[AppearanceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/AppearanceTests.cpp) · [RepresentationTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/RepresentationTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[AppearanceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/AppearanceTests.cpp) · [RepresentationTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/RepresentationTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="catálogo-de-personajes" aria-hidden="true"></span>
 
@@ -472,7 +472,7 @@ ctest --test-dir Build -R '^characters[.](catalog|consumer)$' --output-on-failur
 
 `characters.catalog` は `headless` で、`characters.consumer` には `graphics` と `generator` のラベルが付いています。
 
-[CatalogTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/CatalogTests.cpp) · [ConsumerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/ConsumerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[CatalogTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/CatalogTests.cpp) · [ConsumerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/ConsumerTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="compositor-pistas-y-rigs-de-personajes" aria-hidden="true"></span>
 
@@ -495,7 +495,7 @@ ctest --test-dir Build -R '^characters[.](sprite|render|tracks|rigs|motion)$' --
 
 OpenGL で描画し `graphics` ラベルが付いた `characters.render` を除き、すべて `headless` です。
 
-[SpriteTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/SpriteTests.cpp) · [RenderTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/RenderTests.cpp) · [TrackTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/TrackTests.cpp) · [RigTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/RigTests.cpp) · [MotionTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/MotionTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[SpriteTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/SpriteTests.cpp) · [RenderTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/RenderTests.cpp) · [TrackTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/TrackTests.cpp) · [RigTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/RigTests.cpp) · [MotionTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/MotionTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="frontera-del-motor" aria-hidden="true"></span>
 
@@ -513,7 +513,7 @@ ctest --test-dir Build -R '^engine[.]boundary' --output-on-failure --no-tests=er
 
 `engine.boundary` はエンジンのツリーを確認します。`engine.boundary.detects_failure` は `Games/` にファイルを置いたフィクスチャで同じスクリプトを実行し、失敗することを確かめます。これにより、チェックが誤って成功することを防ぎます。さらに4つのネガティブテストが、漏れを1つだけ含むフィクスチャ（エディターのヘッダー、CharacterLab のヘッダー、エディターのソースに紛れた CharacterLab のファイル、ジェネレーターまたは SFML をインクルードする Character System）を与え、その原因を示すメッセージを要求します。
 
-[チェックのスクリプト](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Boundary/CheckEngineBoundary.cmake) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[チェックのスクリプト](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Boundary/CheckEngineBoundary.cmake) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="generador-de-proyectos" aria-hidden="true"></span>
 
@@ -536,7 +536,7 @@ ctest --test-dir Build -R '^tools[.]project_generator$' --output-on-failure --no
 
 `tools.project_generator` はウィンドウを開かずにケースを確認し、ツールの中核である `ae_project_core` だけをリンクします。エンジンは決してリンクしません。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/ProjectGenerator/GeneratorTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/ProjectGenerator/GeneratorTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="publicación-de-proyectos" aria-hidden="true"></span>
 
@@ -563,7 +563,7 @@ ctest --test-dir Build -R '^tools[.]project_publish$' --output-on-failure --no-t
 
 `tools.project_publish` はウィンドウを開かずにケースを確認します。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/ProjectGenerator/PublishTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/ProjectGenerator/PublishTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="retirada-de-juegos" aria-hidden="true"></span>
 
@@ -580,7 +580,7 @@ ctest --test-dir Build -R '^tools[.]project_remove$' --output-on-failure --no-te
 
 `tools.project_remove` はウィンドウを開かずにケースを確認し、ジェネレーターのほかの部分と同じく `ae_project_core` だけをリンクします。
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/ProjectGenerator/RemoveTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/ProjectGenerator/RemoveTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="órdenes-de-ae-project" aria-hidden="true"></span>
 
@@ -601,7 +601,7 @@ ctest --test-dir Build -R '^tools[.]project_cli$' --output-on-failure --no-tests
 ctest --test-dir Build -R '^tools[.]' --output-on-failure --no-tests=error
 ```
 
-[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/ProjectGenerator/CliTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[テストのソースコード](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/ProjectGenerator/CliTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="muestras-de-los-perfiles-tácticos" aria-hidden="true"></span>
 
@@ -619,7 +619,7 @@ ctest --test-dir Build -R '^tools[.]project_(hex|stealth)_sample$' --output-on-f
 
 どちらにも `tools`、`integration`、`graphics` のラベルが付いています。`tools.project_cli` は、各サンプルの記述子が `ae-project create` が書き出すものと同じであることを確認します。
 
-[HexSampleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/ProjectGenerator/HexSample/HexSampleTests.cpp) · [StealthSampleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/ProjectGenerator/StealthSample/StealthSampleTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[HexSampleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/ProjectGenerator/HexSample/HexSampleTests.cpp) · [StealthSampleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/ProjectGenerator/StealthSample/StealthSampleTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="mensajes-y-códigos-de-sala" aria-hidden="true"></span>
 
@@ -639,7 +639,7 @@ ctest --test-dir Build -R '^network[.](compression|room_code)' --output-on-failu
 
 `network.compression.detects_failure` は `AE_TEST_FORCE_FAIL` で意図的に失敗させます。失敗し得ないスイートは何も証明しないからです。
 
-[CompressionTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/CompressionTests.cpp) · [RoomCodeTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/RoomCodeTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[CompressionTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/CompressionTests.cpp) · [RoomCodeTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/RoomCodeTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="transporte-en-la-red-local" aria-hidden="true"></span>
 
@@ -660,7 +660,7 @@ ctest --test-dir Build -R '^network[.](transport|discovery|port_mapping)$' --out
 
 3つとも `headless` で、`lan` ラベルが付いています。
 
-[TransportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/TransportTests.cpp) · [DiscoveryTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/DiscoveryTests.cpp) · [PortMappingTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/PortMappingTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[TransportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/TransportTests.cpp) · [DiscoveryTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/DiscoveryTests.cpp) · [PortMappingTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/PortMappingTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="punto-de-encuentro" aria-hidden="true"></span>
 
@@ -681,7 +681,7 @@ ctest --test-dir Build -R '^(network[.]room_(protocol|server)|tools[.]room_serve
 
 すべての待ち受けと接続は `127.0.0.1` で行い、別の IPv4 アドレスを模擬するときは `127.0.0.2` を使います。`network.room_server.detects_failure` は `AE_TEST_FORCE_FAIL` で意図的に失敗させます。
 
-[RoomProtocolTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/RoomProtocolTests.cpp) · [ServerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/RoomServer/ServerTests.cpp) · [CliTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/RoomServer/CliTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[RoomProtocolTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/RoomProtocolTests.cpp) · [ServerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/RoomServer/ServerTests.cpp) · [CliTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/RoomServer/CliTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="transporte-por-el-punto-de-encuentro" aria-hidden="true"></span>
 
@@ -701,7 +701,7 @@ ctest --test-dir Build -R '^network[.](relay_transport|transport_parity)' --outp
 
 制限時間は300秒です。`network.relay_transport.detects_failure` は `AE_TEST_FORCE_FAIL` で意図的に失敗させます。
 
-[RelayTransportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/RelayTransportTests.cpp) · [TransportParityTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/TransportParityTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[RelayTransportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/RelayTransportTests.cpp) · [TransportParityTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/TransportParityTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="preferencias-y-distribuciones-del-editor" aria-hidden="true"></span>
 
@@ -722,7 +722,7 @@ ctest --test-dir Build -R '^editor[.](preferences|layout|monitor_layout)' --outp
 
 3つとも `headless` です。`editor.layout.detects_failure` は `AE_TEST_FORCE_FAIL` で意図的に失敗させます。
 
-[PreferencesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/PreferencesTests.cpp) · [LayoutTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/LayoutTests.cpp) · [MonitorLayoutTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/MonitorLayoutTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[PreferencesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/PreferencesTests.cpp) · [LayoutTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/LayoutTests.cpp) · [MonitorLayoutTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/MonitorLayoutTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="entrada-cursor-y-textos-del-editor" aria-hidden="true"></span>
 
@@ -745,7 +745,7 @@ ctest --test-dir Build -R '^editor[.](input|game_input|cursor|fonts|console)$' -
 
 5つとも `headless` です。
 
-[InputTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/InputTests.cpp) · [GameInputTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/GameInputTests.cpp) · [CursorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/CursorTests.cpp) · [FontsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/FontsTests.cpp) · [ConsoleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/ConsoleTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[InputTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/InputTests.cpp) · [GameInputTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/GameInputTests.cpp) · [CursorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/CursorTests.cpp) · [FontsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/FontsTests.cpp) · [ConsoleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/ConsoleTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="ventanas-del-editor" aria-hidden="true"></span>
 
@@ -766,7 +766,7 @@ ctest --test-dir Build -R '^editor[.](frame|viewports|monitors)' --output-on-fai
 
 Windows でのみ存在し、`integration` と `graphics` のラベルが付き、制限時間300秒で1つずつ順番に実行されます（`RUN_SERIAL`）。`editor.frame.single_window` は Windows で既定で有効な `AE_EDITOR_MULTIVIEWPORT` があるときだけ存在し、これを無効にすると、`editor.viewports` はパネルがメインウィンドウの外に出ないことを確認します。
 
-[FrameTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/FrameTests.cpp) · [ViewportsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/ViewportsTests.cpp) · [MonitorsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/MonitorsTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[FrameTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/FrameTests.cpp) · [ViewportsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/ViewportsTests.cpp) · [MonitorsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/MonitorsTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="gestor-de-proyectos-y-editores-de-raíz" aria-hidden="true"></span>
 
@@ -789,7 +789,7 @@ ctest --test-dir Build -R '^editor[.](project_store|create_wizard|projects|root_
 
 最初の2つは `headless` でどのシステムでもビルドされ、残りは Windows でのみ存在します。`editor.projects` と `editor.root_editors` では、シミュレーターが CMake とルートのエディターの役を務めます。
 
-[ProjectStoreTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/ProjectStoreTests.cpp) · [CreateWizardTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/CreateWizardTests.cpp) · [ProjectsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/ProjectsTests.cpp) · [RootEditorsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/RootEditorsTests.cpp) · [RootEditorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/RootEditorTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[ProjectStoreTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/ProjectStoreTests.cpp) · [CreateWizardTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/CreateWizardTests.cpp) · [ProjectsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/ProjectsTests.cpp) · [RootEditorsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/RootEditorsTests.cpp) · [RootEditorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/RootEditorTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="explorador-contenido-y-detalles" aria-hidden="true"></span>
 
@@ -811,7 +811,7 @@ ctest --test-dir Build -R '^editor[.](file_tree|asset_index|explorer|details)$' 
 
 最初の2つは `headless` です。ウィンドウを使うものは Windows でのみ存在し、1つずつ順番に実行されます（`RUN_SERIAL`）。
 
-[FileTreeTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/FileTreeTests.cpp) · [AssetIndexTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/AssetIndexTests.cpp) · [ExplorerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/ExplorerTests.cpp) · [DetailsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/DetailsTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[FileTreeTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/FileTreeTests.cpp) · [AssetIndexTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/AssetIndexTests.cpp) · [ExplorerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/ExplorerTests.cpp) · [DetailsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/DetailsTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="eliminar-sin-perder-nada" aria-hidden="true"></span>
 
@@ -833,7 +833,7 @@ ctest --test-dir Build -R '^editor[.](delete_guards|root_actions)$' --output-on-
 
 `editor.delete_guards` は `headless` です。`editor.root_actions` は Windows でのみ存在し、単独で実行されます（`RUN_SERIAL`）。
 
-[DeleteGuardsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/DeleteGuardsTests.cpp) · [RootActionsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/RootActionsTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[DeleteGuardsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/DeleteGuardsTests.cpp) · [RootActionsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/RootActionsTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="compilar-y-ejecutar-desde-el-editor" aria-hidden="true"></span>
 
@@ -854,7 +854,7 @@ ctest --test-dir Build -R '^editor[.](process_runner|dialog_thread|build)$' --ou
 
 3つとも Windows でのみ存在します。Windows では、エディターはジョブオブジェクトを使ってプロセスツリーを終了します。
 
-[ProcessRunnerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/ProcessRunnerTests.cpp) · [DialogThreadTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/DialogThreadTests.cpp) · [BuildTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/BuildTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[ProcessRunnerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/ProcessRunnerTests.cpp) · [DialogThreadTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/DialogThreadTests.cpp) · [BuildTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/BuildTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="muestras-opcionales" aria-hidden="true"></span>
 
@@ -876,7 +876,7 @@ ctest --test-dir Build -R '^editor[.]samples' --output-on-failure --no-tests=err
 
 Windows でのみ存在し、制限時間は300秒です。
 
-[SamplesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/SamplesTests.cpp) · [SamplesUiTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/SamplesUiTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[SamplesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/SamplesTests.cpp) · [SamplesUiTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/SamplesUiTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="vista-de-juego-y-paneles-de-los-sistemas" aria-hidden="true"></span>
 
@@ -897,7 +897,7 @@ ctest --test-dir Build -R '^editor[.](game_view|system_views|system_panels)' --o
 
 `editor.system_views` は `headless` で、`detects_failure` 版があります。残りの2つは Windows でのみ存在し、テスト用ルートのエディターのフォルダーで実行され、その `Content/` を元のまま残します。
 
-[GameViewTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/GameViewTests.cpp) · [SystemViewsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/SystemViewsTests.cpp) · [SystemPanelsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/SystemPanelsTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[GameViewTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/GameViewTests.cpp) · [SystemViewsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/SystemViewsTests.cpp) · [SystemPanelsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/SystemPanelsTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="editor-de-niveles" aria-hidden="true"></span>
 
@@ -919,7 +919,7 @@ ctest --test-dir Build -R '^editor[.]level_' --output-on-failure --no-tests=erro
 
 最初の2つは `headless` で、それぞれ `detects_failure` 版があります。ウィンドウを使うものは Windows でのみ存在し、テスト用ルートのコピーで動作し、1つずつ順番に実行されます（`RUN_SERIAL`）。
 
-[LevelCommandsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/LevelCommandsTests.cpp) · [LevelPickingTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/LevelPickingTests.cpp) · [LevelEditorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/LevelEditorTests.cpp) · [LevelToolsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/LevelToolsTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[LevelCommandsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/LevelCommandsTests.cpp) · [LevelPickingTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/LevelPickingTests.cpp) · [LevelEditorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/LevelEditorTests.cpp) · [LevelToolsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/LevelToolsTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="dibujo-en-characterlab" aria-hidden="true"></span>
 
@@ -943,7 +943,7 @@ ctest --test-dir Build -R '^characterlab[.](document|drafts|raster|painter|palet
 
 Windows でのみ存在し、単独で実行され（`RUN_SERIAL`）、制限時間が300秒の `characterlab.workspace` を除き、すべて `headless` です。
 
-[DocumentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/DocumentTests.cpp) · [DraftTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/DraftTests.cpp) · [RasterTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/RasterTests.cpp) · [PainterTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/PainterTests.cpp) · [PaletteTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/PaletteTests.cpp) · [WorkbenchTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/WorkbenchTests.cpp) · [WorkspaceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/WorkspaceTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[DocumentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/DocumentTests.cpp) · [DraftTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/DraftTests.cpp) · [RasterTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/RasterTests.cpp) · [PainterTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/PainterTests.cpp) · [PaletteTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/PaletteTests.cpp) · [WorkbenchTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/WorkbenchTests.cpp) · [WorkspaceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/WorkspaceTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="piezas-de-characterlab" aria-hidden="true"></span>
 
@@ -965,7 +965,7 @@ ctest --test-dir Build -R '^characterlab[.](import|publish|parts|assembly)$' --o
 
 4つとも `headless` です。`AE_TEST_PLAGUEFRONT_UNITS` を指定すると、`characterlab.import` は Plaguefront の実際のユニットシートのコピーでも試します。
 
-[ImportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/ImportTests.cpp) · [PublishTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/PublishTests.cpp) · [PartTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/PartTests.cpp) · [AssemblyTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/AssemblyTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[ImportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/ImportTests.cpp) · [PublishTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/PublishTests.cpp) · [PartTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/PartTests.cpp) · [AssemblyTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/AssemblyTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="apariencias-y-equipo" aria-hidden="true"></span>
 
@@ -986,7 +986,7 @@ ctest --test-dir Build -R '^characterlab[.](appearance|saved|equipment)$' --outp
 
 3つとも `headless` です。
 
-[AppearanceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/AppearanceTests.cpp) · [SavedTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/SavedTests.cpp) · [EquipmentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/EquipmentTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[AppearanceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/AppearanceTests.cpp) · [SavedTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/SavedTests.cpp) · [EquipmentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/EquipmentTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="rigs-y-animación-en-characterlab" aria-hidden="true"></span>
 
@@ -1010,7 +1010,7 @@ ctest --test-dir Build -R '^characterlab[.](rigs|rigparts|rigtemplates|pieces|ti
 
 6つとも `headless` です。`AE_TEST_PIECES_RECIPE` を指定すると、`characterlab.pieces` はリポジトリの外にあるレシピも読み込みます。
 
-[RigTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/RigTests.cpp) · [RigPartsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/RigPartsTests.cpp) · [RigTemplateTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/RigTemplateTests.cpp) · [PiecesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/PiecesTests.cpp) · [TimelineTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/TimelineTests.cpp) · [ClipTemplateTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/ClipTemplateTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[RigTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/RigTests.cpp) · [RigPartsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/RigPartsTests.cpp) · [RigTemplateTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/RigTemplateTests.cpp) · [PiecesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/PiecesTests.cpp) · [TimelineTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/TimelineTests.cpp) · [ClipTemplateTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/ClipTemplateTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="biblioteca-perspectivas-y-maniquíes" aria-hidden="true"></span>
 
@@ -1032,4 +1032,4 @@ ctest --test-dir Build -R '^characterlab[.](library|perspectives|mannequins|jour
 
 `characterlab.library` と `characterlab.mannequins` は `headless` です。`characterlab.perspectives` と `characterlab.journey` はプロセスを起動し、`integration` ラベルが付いています。
 
-[LibraryTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/LibraryTests.cpp) · [PerspectiveTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/PerspectiveTests.cpp) · [MannequinTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/MannequinTests.cpp) · [JourneyTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/JourneyTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[LibraryTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/LibraryTests.cpp) · [PerspectiveTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/PerspectiveTests.cpp) · [MannequinTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/MannequinTests.cpp) · [JourneyTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/JourneyTests.cpp) · [CTest への登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)

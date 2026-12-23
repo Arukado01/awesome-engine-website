@@ -118,7 +118,7 @@ O projeto usa RAII e contêineres padrão. Não há um gerenciador de memória p
 | --- | --- |
 | `Engine/Include` | Contratos e tipos do núcleo, managers, cenas, efeitos e utilitários. |
 | `Engine/Source` | Implementações e ponto de entrada. |
-| `Games/Include` | Classes de jogo, tipos e constantes de configuração. Desde o commit `a706f69`, ficam em cada projeto, não no motor. |
+| `Games/Include` | Classes de jogo, tipos e constantes de configuração. Desde o commit `88783ce`, ficam em cada projeto, não no motor. |
 | `Games/Source` | Lógica e renderização dos jogos, também em cada projeto. |
 | `Content` | Recursos gráficos e sonoros, fontes, shaders, tema e JSON. |
 | `Tools/ProjectGenerator` | Gerador `ae-project`: catálogo de perfis e módulos, modelos e código da ferramenta. |
@@ -128,7 +128,7 @@ O projeto usa RAII e contêineres padrão. Não há um gerenciador de memória p
 
 ## Fontes
 
-- [Loop principal](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Main.cpp).
-- [Coordenação do Engine](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp).
-- [Definição de EngineContext](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Core/EngineContext.h).
-- [Propriedade das cenas](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Scene/SceneFactory.h).
+- [Loop principal](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Main.cpp).
+- [Coordenação do Engine](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Core/Engine.cpp).
+- [Definição de EngineContext](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Include/Core/EngineContext.h).
+- [Propriedade das cenas](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Include/Scene/SceneFactory.h).

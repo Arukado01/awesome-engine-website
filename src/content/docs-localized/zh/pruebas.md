@@ -46,7 +46,7 @@ ctest --test-dir Build -R '^core[.]collision(\.|$)' --output-on-failure --no-tes
 
 `core.collision` 无需打开窗口即可检查六个用例。`core.collision.detects_failure` 通过 `AE_TEST_FORCE_FAIL` 触发失败，并验证可执行文件返回非零退出码。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/CollisionTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/CollisionTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="animación-de-sprites" aria-hidden="true"></span>
 
@@ -63,7 +63,7 @@ ctest --test-dir Build -R '^core[.]sprite_animator$' --output-on-failure --no-te
 
 `core.sprite_animator` 无需打开窗口即可检查十个用例：以 `Loop` 和 `Once` 模式播放、暂停时保留帧进度、忽略无效的时长或速度，并通过 `FrameRect` 计算活动帧的矩形。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/SpriteAnimatorTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/SpriteAnimatorTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="guardado-y-persistencia" aria-hidden="true"></span>
 
@@ -88,7 +88,7 @@ ctest --test-dir Build -R '^core[.]save_manager$' --output-on-failure --no-tests
 
 `core.save_manager` 无需打开窗口即可检查这些用例，并且绝不会触碰你真实的 `Content/Save.json`。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/SaveManagerTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/SaveManagerTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="configuración-del-motor" aria-hidden="true"></span>
 
@@ -107,7 +107,7 @@ ctest --test-dir Build -R '^core[.]engine_config[.]' --output-on-failure --no-te
 
 这五个用例都无需打开窗口即可运行。每个用例读取 `Tests/Fixtures/Config` 中自己文件夹里的 `Content/Config.json`；只有 `missing` 从该文件夹的根目录启动，那里没有 `Content/`。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/EngineConfigTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/EngineConfigTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="carpeta-de-arranque" aria-hidden="true"></span>
 
@@ -124,7 +124,7 @@ ctest --test-dir Build -R '^core[.](launch_folder|runner_start)' --output-on-fai
 
 这三个测试都是 `headless`：它们不会打开任何窗口。
 
-[LaunchFolderTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/LaunchFolderTests.cpp) · [RunnerStartTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/RunnerStartTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[LaunchFolderTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/LaunchFolderTests.cpp) · [RunnerStartTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/RunnerStartTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="caché-de-recursos" aria-hidden="true"></span>
 
@@ -152,7 +152,7 @@ ctest --test-dir Build -R '^core[.]resource_manager$' --output-on-failure --no-t
 ctest --test-dir Build -L headless --output-on-failure --no-tests=error
 ```
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/ResourceManagerTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/ResourceManagerTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="entrada-y-flancos" aria-hidden="true"></span>
 
@@ -179,7 +179,7 @@ ctest --test-dir Build -R '^core[.]input_manager$' --output-on-failure --no-test
 
 `core.input_manager` 无需打开窗口即可检查这三十个用例。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/InputManagerTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/InputManagerTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="cambio-de-escenas" aria-hidden="true"></span>
 
@@ -196,7 +196,7 @@ ctest --test-dir Build -R '^core[.]scene_manager$' --output-on-failure --no-test
 
 `core.scene_manager` 无需打开窗口即可检查这六个用例。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/SceneManagerTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/SceneManagerTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="confirmación-de-pantalla" aria-hidden="true"></span>
 
@@ -215,7 +215,7 @@ ctest --test-dir Build -R '^core[.]display_settings$' --output-on-failure --no-t
 
 `core.display_settings` 无需打开窗口即可检查这十七个用例。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/DisplaySettingsTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/DisplaySettingsTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="ajuste-de-la-vista" aria-hidden="true"></span>
 
@@ -234,7 +234,7 @@ ctest --test-dir Build -R '^graphics[.]view_fit$' --output-on-failure --no-tests
 
 `graphics.view_fit` 无需打开窗口即可检查这十一个用例。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Graphics/ViewFitTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Graphics/ViewFitTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="ventana-y-modos-de-pantalla" aria-hidden="true"></span>
 
@@ -251,7 +251,7 @@ ctest --test-dir Build -R '^core[.]window_manager(\.|$)' --output-on-failure --n
 
 `core.window_manager` 无需打开窗口即可检查这十个用例。`core.window_manager.detects_failure` 通过 `AE_TEST_FORCE_FAIL` 触发失败，并验证可执行文件返回非零退出码。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/WindowManagerTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/WindowManagerTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="superficie-de-presentación" aria-hidden="true"></span>
 
@@ -268,7 +268,7 @@ ctest --test-dir Build -R '^graphics[.]presentation_surface$' --output-on-failur
 
 `graphics.presentation_surface` 无需打开窗口即可检查这五个用例。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Graphics/PresentationSurfaceTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Graphics/PresentationSurfaceTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="anfitrión-y-atajos-del-motor" aria-hidden="true"></span>
 
@@ -288,7 +288,7 @@ ctest --test-dir Build -R '^core[.]engine_(host|shortcuts)$' --output-on-failure
 
 两者都是 `headless`：既不打开任何窗口，也不启动引擎。
 
-[EngineHostTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/EngineHostTests.cpp) · [EngineShortcutsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/EngineShortcutsTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[EngineHostTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/EngineHostTests.cpp) · [EngineShortcutsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/EngineShortcutsTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="rejilla-hexagonal" aria-hidden="true"></span>
 
@@ -305,7 +305,7 @@ ctest --test-dir Build -R '^navigation[.]hex_grid$' --output-on-failure --no-tes
 
 `navigation.hex_grid` 无需打开窗口即可检查六个用例。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Navigation/HexGridTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Navigation/HexGridTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="búsqueda-ponderada" aria-hidden="true"></span>
 
@@ -322,7 +322,7 @@ ctest --test-dir Build -R '^navigation[.]weighted_search$' --output-on-failure -
 
 `navigation.weighted_search` 无需打开窗口即可检查十二个用例。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Navigation/WeightedSearchTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Navigation/WeightedSearchTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="proyección-axonométrica" aria-hidden="true"></span>
 
@@ -339,7 +339,7 @@ ctest --test-dir Build -R '^graphics[.]axonometric2d$' --output-on-failure --no-
 
 `graphics.axonometric2d` 无需打开窗口即可检查七个用例。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Graphics/Axonometric2DTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Graphics/Axonometric2DTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="rejilla-del-menú" aria-hidden="true"></span>
 
@@ -356,7 +356,7 @@ ctest --test-dir Build -R '^core[.]menu_layout$' --output-on-failure --no-tests=
 
 `core.menu_layout` 无需打开窗口即可检查这五个用例。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/MenuLayoutTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/MenuLayoutTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="registro-de-proyectos" aria-hidden="true"></span>
 
@@ -373,7 +373,7 @@ ctest --test-dir Build -R '^core[.]project_registry$' --output-on-failure --no-t
 
 `core.project_registry` 链接引擎库，无需打开窗口即可检查这两个用例。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/ProjectRegistryTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/ProjectRegistryTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="consultas-de-los-gestores" aria-hidden="true"></span>
 
@@ -390,7 +390,7 @@ ctest --test-dir Build -R '^core[.]manager_queries(\.|$)' --output-on-failure --
 
 `core.manager_queries` 会创建音源并打开音频设备，因此带有 `integration` 标签。`core.manager_queries.detects_failure` 通过 `AE_TEST_FORCE_FAIL` 触发失败，并验证可执行文件会报告该失败。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/ManagerQueriesTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/ManagerQueriesTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="el-motor-en-marcha" aria-hidden="true"></span>
 
@@ -411,7 +411,7 @@ ctest --test-dir Build -R '^core[.](scene_service|interface_dialogs|scene_cycles
 
 它们只在 Windows 上存在，带有 `integration` 标签，并逐个运行（`RUN_SERIAL`）。对话框和循环套件的 `detects_failure` 变体会强制失败；循环套件的变体每一轮都会留下控件、声音、纹理和内存，只有在测量发现时才会失败。
 
-[SceneServiceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/SceneServiceTests.cpp) · [InterfaceDialogsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/InterfaceDialogsTests.cpp) · [SceneCyclesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/SceneCyclesTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[SceneServiceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/SceneServiceTests.cpp) · [InterfaceDialogsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/InterfaceDialogsTests.cpp) · [SceneCyclesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/SceneCyclesTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="niveles-como-documentos" aria-hidden="true"></span>
 
@@ -432,7 +432,7 @@ ctest --test-dir Build -R '^core[.](scene_document|document_world|document_scene
 
 前两个是 `headless`，并各有 `detects_failure` 变体。`core.document_scene` 带有 `integration`、`graphics` 和 `audio` 标签，单独运行（`RUN_SERIAL`），并在 `Content/` 基础内容的副本上工作，其中没有 `Save.json`。
 
-[SceneDocumentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/SceneDocumentTests.cpp) · [DocumentWorldTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/DocumentWorldTests.cpp) · [DocumentSceneTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Core/DocumentSceneTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[SceneDocumentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/SceneDocumentTests.cpp) · [DocumentWorldTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/DocumentWorldTests.cpp) · [DocumentSceneTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Core/DocumentSceneTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="apariencia-de-personajes" aria-hidden="true"></span>
 
@@ -452,7 +452,7 @@ ctest --test-dir Build -R '^characters[.](appearance|representation)' --output-o
 
 两者都是 `headless`。`characters.representation.detects_failure` 通过 `AE_TEST_FORCE_FAIL` 强制失败。
 
-[AppearanceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/AppearanceTests.cpp) · [RepresentationTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/RepresentationTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[AppearanceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/AppearanceTests.cpp) · [RepresentationTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/RepresentationTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="catálogo-de-personajes" aria-hidden="true"></span>
 
@@ -472,7 +472,7 @@ ctest --test-dir Build -R '^characters[.](catalog|consumer)$' --output-on-failur
 
 `characters.catalog` 是 `headless`；`characters.consumer` 带有 `graphics` 和 `generator` 标签。
 
-[CatalogTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/CatalogTests.cpp) · [ConsumerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/ConsumerTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[CatalogTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/CatalogTests.cpp) · [ConsumerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/ConsumerTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="compositor-pistas-y-rigs-de-personajes" aria-hidden="true"></span>
 
@@ -495,7 +495,7 @@ ctest --test-dir Build -R '^characters[.](sprite|render|tracks|rigs|motion)$' --
 
 除了使用 OpenGL 绘制并带有 `graphics` 标签的 `characters.render` 之外，其余都是 `headless`。
 
-[SpriteTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/SpriteTests.cpp) · [RenderTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/RenderTests.cpp) · [TrackTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/TrackTests.cpp) · [RigTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/RigTests.cpp) · [MotionTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Characters/MotionTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[SpriteTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/SpriteTests.cpp) · [RenderTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/RenderTests.cpp) · [TrackTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/TrackTests.cpp) · [RigTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/RigTests.cpp) · [MotionTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Characters/MotionTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="frontera-del-motor" aria-hidden="true"></span>
 
@@ -513,7 +513,7 @@ ctest --test-dir Build -R '^engine[.]boundary' --output-on-failure --no-tests=er
 
 `engine.boundary` 检查引擎的目录树。`engine.boundary.detects_failure` 在一个 `Games/` 中放有文件的夹具上运行同一脚本，并确认它会失败，以免检查给出虚假的通过结果。另外四个负面测试各给它一个只含一处泄漏的夹具（编辑器的头文件、CharacterLab 的头文件、混在编辑器源文件中的 CharacterLab 文件，以及包含生成器或 SFML 的 Character System），并要求给出对应原因的消息。
 
-[检查脚本](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Boundary/CheckEngineBoundary.cmake) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[检查脚本](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Boundary/CheckEngineBoundary.cmake) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="generador-de-proyectos" aria-hidden="true"></span>
 
@@ -536,7 +536,7 @@ ctest --test-dir Build -R '^tools[.]project_generator$' --output-on-failure --no
 
 `tools.project_generator` 无需打开窗口即可检查这些用例，并且只链接工具的核心 `ae_project_core`，从不链接引擎。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/ProjectGenerator/GeneratorTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/ProjectGenerator/GeneratorTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="publicación-de-proyectos" aria-hidden="true"></span>
 
@@ -563,7 +563,7 @@ ctest --test-dir Build -R '^tools[.]project_publish$' --output-on-failure --no-t
 
 `tools.project_publish` 无需打开窗口即可检查这些用例。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/ProjectGenerator/PublishTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/ProjectGenerator/PublishTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="retirada-de-juegos" aria-hidden="true"></span>
 
@@ -580,7 +580,7 @@ ctest --test-dir Build -R '^tools[.]project_remove$' --output-on-failure --no-te
 
 `tools.project_remove` 无需打开窗口即可检查这些用例，并且与生成器的其他部分一样，只链接 `ae_project_core`。
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/ProjectGenerator/RemoveTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/ProjectGenerator/RemoveTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="órdenes-de-ae-project" aria-hidden="true"></span>
 
@@ -601,7 +601,7 @@ ctest --test-dir Build -R '^tools[.]project_cli$' --output-on-failure --no-tests
 ctest --test-dir Build -R '^tools[.]' --output-on-failure --no-tests=error
 ```
 
-[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/ProjectGenerator/CliTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[测试源码](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/ProjectGenerator/CliTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="muestras-de-los-perfiles-tácticos" aria-hidden="true"></span>
 
@@ -619,7 +619,7 @@ ctest --test-dir Build -R '^tools[.]project_(hex|stealth)_sample$' --output-on-f
 
 两者都带有 `tools`、`integration` 和 `graphics` 标签。`tools.project_cli` 会检查每个示例的描述符与 `ae-project create` 写出的描述符相同。
 
-[HexSampleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/ProjectGenerator/HexSample/HexSampleTests.cpp) · [StealthSampleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/ProjectGenerator/StealthSample/StealthSampleTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[HexSampleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/ProjectGenerator/HexSample/HexSampleTests.cpp) · [StealthSampleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/ProjectGenerator/StealthSample/StealthSampleTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="mensajes-y-códigos-de-sala" aria-hidden="true"></span>
 
@@ -639,7 +639,7 @@ ctest --test-dir Build -R '^network[.](compression|room_code)' --output-on-failu
 
 `network.compression.detects_failure` 通过 `AE_TEST_FORCE_FAIL` 强制失败：一个不可能失败的套件什么也证明不了。
 
-[CompressionTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/CompressionTests.cpp) · [RoomCodeTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/RoomCodeTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[CompressionTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/CompressionTests.cpp) · [RoomCodeTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/RoomCodeTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="transporte-en-la-red-local" aria-hidden="true"></span>
 
@@ -660,7 +660,7 @@ ctest --test-dir Build -R '^network[.](transport|discovery|port_mapping)$' --out
 
 三者都是 `headless`，并带有 `lan` 标签。
 
-[TransportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/TransportTests.cpp) · [DiscoveryTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/DiscoveryTests.cpp) · [PortMappingTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/PortMappingTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[TransportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/TransportTests.cpp) · [DiscoveryTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/DiscoveryTests.cpp) · [PortMappingTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/PortMappingTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="punto-de-encuentro" aria-hidden="true"></span>
 
@@ -681,7 +681,7 @@ ctest --test-dir Build -R '^(network[.]room_(protocol|server)|tools[.]room_serve
 
 所有监听和连接都在 `127.0.0.1` 上进行，模拟另一个 IPv4 地址时使用 `127.0.0.2`。`network.room_server.detects_failure` 通过 `AE_TEST_FORCE_FAIL` 强制失败。
 
-[RoomProtocolTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/RoomProtocolTests.cpp) · [ServerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/RoomServer/ServerTests.cpp) · [CliTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/RoomServer/CliTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[RoomProtocolTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/RoomProtocolTests.cpp) · [ServerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/RoomServer/ServerTests.cpp) · [CliTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/RoomServer/CliTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="transporte-por-el-punto-de-encuentro" aria-hidden="true"></span>
 
@@ -701,7 +701,7 @@ ctest --test-dir Build -R '^network[.](relay_transport|transport_parity)' --outp
 
 它们的时限为 300 秒。`network.relay_transport.detects_failure` 通过 `AE_TEST_FORCE_FAIL` 强制失败。
 
-[RelayTransportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/RelayTransportTests.cpp) · [TransportParityTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Network/TransportParityTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[RelayTransportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/RelayTransportTests.cpp) · [TransportParityTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Network/TransportParityTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="preferencias-y-distribuciones-del-editor" aria-hidden="true"></span>
 
@@ -722,7 +722,7 @@ ctest --test-dir Build -R '^editor[.](preferences|layout|monitor_layout)' --outp
 
 三者都是 `headless`。`editor.layout.detects_failure` 通过 `AE_TEST_FORCE_FAIL` 强制失败。
 
-[PreferencesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/PreferencesTests.cpp) · [LayoutTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/LayoutTests.cpp) · [MonitorLayoutTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/MonitorLayoutTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[PreferencesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/PreferencesTests.cpp) · [LayoutTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/LayoutTests.cpp) · [MonitorLayoutTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/MonitorLayoutTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="entrada-cursor-y-textos-del-editor" aria-hidden="true"></span>
 
@@ -745,7 +745,7 @@ ctest --test-dir Build -R '^editor[.](input|game_input|cursor|fonts|console)$' -
 
 五者都是 `headless`。
 
-[InputTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/InputTests.cpp) · [GameInputTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/GameInputTests.cpp) · [CursorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/CursorTests.cpp) · [FontsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/FontsTests.cpp) · [ConsoleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/ConsoleTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[InputTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/InputTests.cpp) · [GameInputTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/GameInputTests.cpp) · [CursorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/CursorTests.cpp) · [FontsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/FontsTests.cpp) · [ConsoleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/ConsoleTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="ventanas-del-editor" aria-hidden="true"></span>
 
@@ -766,7 +766,7 @@ ctest --test-dir Build -R '^editor[.](frame|viewports|monitors)' --output-on-fai
 
 它们只在 Windows 上存在，带有 `integration` 和 `graphics` 标签，并逐个运行（`RUN_SERIAL`），时限为 300 秒。`editor.frame.single_window` 只在启用 `AE_EDITOR_MULTIVIEWPORT` 时存在，该选项在 Windows 上默认开启；关闭它时，`editor.viewports` 会检查面板不会离开主窗口。
 
-[FrameTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/FrameTests.cpp) · [ViewportsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/ViewportsTests.cpp) · [MonitorsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/MonitorsTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[FrameTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/FrameTests.cpp) · [ViewportsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/ViewportsTests.cpp) · [MonitorsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/MonitorsTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="gestor-de-proyectos-y-editores-de-raíz" aria-hidden="true"></span>
 
@@ -789,7 +789,7 @@ ctest --test-dir Build -R '^editor[.](project_store|create_wizard|projects|root_
 
 前两个是 `headless`，可在任何系统上编译；其余的只在 Windows 上存在。在 `editor.projects` 和 `editor.root_editors` 中，由一个模拟器充当 CMake 和根目录的编辑器。
 
-[ProjectStoreTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/ProjectStoreTests.cpp) · [CreateWizardTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/CreateWizardTests.cpp) · [ProjectsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/ProjectsTests.cpp) · [RootEditorsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/RootEditorsTests.cpp) · [RootEditorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/RootEditorTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[ProjectStoreTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/ProjectStoreTests.cpp) · [CreateWizardTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/CreateWizardTests.cpp) · [ProjectsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/ProjectsTests.cpp) · [RootEditorsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/RootEditorsTests.cpp) · [RootEditorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/RootEditorTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="explorador-contenido-y-detalles" aria-hidden="true"></span>
 
@@ -811,7 +811,7 @@ ctest --test-dir Build -R '^editor[.](file_tree|asset_index|explorer|details)$' 
 
 前两个是 `headless`；带窗口的只在 Windows 上存在，并逐个运行（`RUN_SERIAL`）。
 
-[FileTreeTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/FileTreeTests.cpp) · [AssetIndexTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/AssetIndexTests.cpp) · [ExplorerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/ExplorerTests.cpp) · [DetailsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/DetailsTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[FileTreeTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/FileTreeTests.cpp) · [AssetIndexTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/AssetIndexTests.cpp) · [ExplorerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/ExplorerTests.cpp) · [DetailsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/DetailsTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="eliminar-sin-perder-nada" aria-hidden="true"></span>
 
@@ -833,7 +833,7 @@ ctest --test-dir Build -R '^editor[.](delete_guards|root_actions)$' --output-on-
 
 `editor.delete_guards` 是 `headless`；`editor.root_actions` 只在 Windows 上存在，并单独运行（`RUN_SERIAL`）。
 
-[DeleteGuardsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/DeleteGuardsTests.cpp) · [RootActionsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/RootActionsTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[DeleteGuardsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/DeleteGuardsTests.cpp) · [RootActionsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/RootActionsTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="compilar-y-ejecutar-desde-el-editor" aria-hidden="true"></span>
 
@@ -854,7 +854,7 @@ ctest --test-dir Build -R '^editor[.](process_runner|dialog_thread|build)$' --ou
 
 三者都只在 Windows 上存在；在 Windows 上，编辑器使用作业对象结束进程树。
 
-[ProcessRunnerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/ProcessRunnerTests.cpp) · [DialogThreadTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/DialogThreadTests.cpp) · [BuildTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/BuildTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[ProcessRunnerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/ProcessRunnerTests.cpp) · [DialogThreadTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/DialogThreadTests.cpp) · [BuildTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/BuildTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="muestras-opcionales" aria-hidden="true"></span>
 
@@ -876,7 +876,7 @@ ctest --test-dir Build -R '^editor[.]samples' --output-on-failure --no-tests=err
 
 它们只在 Windows 上存在，时限为 300 秒。
 
-[SamplesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/SamplesTests.cpp) · [SamplesUiTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/SamplesUiTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[SamplesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/SamplesTests.cpp) · [SamplesUiTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/SamplesUiTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="vista-de-juego-y-paneles-de-los-sistemas" aria-hidden="true"></span>
 
@@ -897,7 +897,7 @@ ctest --test-dir Build -R '^editor[.](game_view|system_views|system_panels)' --o
 
 `editor.system_views` 是 `headless`，并有 `detects_failure` 变体；另外两个只在 Windows 上存在，在测试根目录的编辑器文件夹中运行，并让其 `Content/` 保持原样。
 
-[GameViewTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/GameViewTests.cpp) · [SystemViewsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/SystemViewsTests.cpp) · [SystemPanelsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/SystemPanelsTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[GameViewTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/GameViewTests.cpp) · [SystemViewsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/SystemViewsTests.cpp) · [SystemPanelsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/SystemPanelsTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="editor-de-niveles" aria-hidden="true"></span>
 
@@ -919,7 +919,7 @@ ctest --test-dir Build -R '^editor[.]level_' --output-on-failure --no-tests=erro
 
 前两个是 `headless`，并各有 `detects_failure` 变体；带窗口的只在 Windows 上存在，在测试根目录的副本上工作，并逐个运行（`RUN_SERIAL`）。
 
-[LevelCommandsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/LevelCommandsTests.cpp) · [LevelPickingTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/LevelPickingTests.cpp) · [LevelEditorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/LevelEditorTests.cpp) · [LevelToolsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Editor/LevelToolsTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[LevelCommandsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/LevelCommandsTests.cpp) · [LevelPickingTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/LevelPickingTests.cpp) · [LevelEditorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/LevelEditorTests.cpp) · [LevelToolsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Editor/LevelToolsTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="dibujo-en-characterlab" aria-hidden="true"></span>
 
@@ -943,7 +943,7 @@ ctest --test-dir Build -R '^characterlab[.](document|drafts|raster|painter|palet
 
 除 `characterlab.workspace` 只在 Windows 上存在、单独运行（`RUN_SERIAL`）且时限为 300 秒之外，其余都是 `headless`。
 
-[DocumentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/DocumentTests.cpp) · [DraftTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/DraftTests.cpp) · [RasterTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/RasterTests.cpp) · [PainterTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/PainterTests.cpp) · [PaletteTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/PaletteTests.cpp) · [WorkbenchTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/WorkbenchTests.cpp) · [WorkspaceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/WorkspaceTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[DocumentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/DocumentTests.cpp) · [DraftTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/DraftTests.cpp) · [RasterTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/RasterTests.cpp) · [PainterTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/PainterTests.cpp) · [PaletteTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/PaletteTests.cpp) · [WorkbenchTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/WorkbenchTests.cpp) · [WorkspaceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/WorkspaceTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="piezas-de-characterlab" aria-hidden="true"></span>
 
@@ -965,7 +965,7 @@ ctest --test-dir Build -R '^characterlab[.](import|publish|parts|assembly)$' --o
 
 四者都是 `headless`。设置 `AE_TEST_PLAGUEFRONT_UNITS` 时，`characterlab.import` 还会用 Plaguefront 真实单位图集的副本进行演练。
 
-[ImportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/ImportTests.cpp) · [PublishTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/PublishTests.cpp) · [PartTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/PartTests.cpp) · [AssemblyTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/AssemblyTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[ImportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/ImportTests.cpp) · [PublishTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/PublishTests.cpp) · [PartTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/PartTests.cpp) · [AssemblyTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/AssemblyTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="apariencias-y-equipo" aria-hidden="true"></span>
 
@@ -986,7 +986,7 @@ ctest --test-dir Build -R '^characterlab[.](appearance|saved|equipment)$' --outp
 
 三者都是 `headless`。
 
-[AppearanceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/AppearanceTests.cpp) · [SavedTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/SavedTests.cpp) · [EquipmentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/EquipmentTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[AppearanceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/AppearanceTests.cpp) · [SavedTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/SavedTests.cpp) · [EquipmentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/EquipmentTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="rigs-y-animación-en-characterlab" aria-hidden="true"></span>
 
@@ -1010,7 +1010,7 @@ ctest --test-dir Build -R '^characterlab[.](rigs|rigparts|rigtemplates|pieces|ti
 
 六者都是 `headless`。设置 `AE_TEST_PIECES_RECIPE` 时，`characterlab.pieces` 还会读取仓库之外的配方。
 
-[RigTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/RigTests.cpp) · [RigPartsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/RigPartsTests.cpp) · [RigTemplateTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/RigTemplateTests.cpp) · [PiecesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/PiecesTests.cpp) · [TimelineTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/TimelineTests.cpp) · [ClipTemplateTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/ClipTemplateTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[RigTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/RigTests.cpp) · [RigPartsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/RigPartsTests.cpp) · [RigTemplateTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/RigTemplateTests.cpp) · [PiecesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/PiecesTests.cpp) · [TimelineTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/TimelineTests.cpp) · [ClipTemplateTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/ClipTemplateTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)
 
 <span id="biblioteca-perspectivas-y-maniquíes" aria-hidden="true"></span>
 
@@ -1032,4 +1032,4 @@ ctest --test-dir Build -R '^characterlab[.](library|perspectives|mannequins|jour
 
 `characterlab.library` 和 `characterlab.mannequins` 是 `headless`；`characterlab.perspectives` 和 `characterlab.journey` 会启动进程，并带有 `integration` 标签。
 
-[LibraryTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/LibraryTests.cpp) · [PerspectiveTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/PerspectiveTests.cpp) · [MannequinTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/MannequinTests.cpp) · [JourneyTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CharacterLab/JourneyTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/CMakeLists.txt)
+[LibraryTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/LibraryTests.cpp) · [PerspectiveTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/PerspectiveTests.cpp) · [MannequinTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/MannequinTests.cpp) · [JourneyTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CharacterLab/JourneyTests.cpp) · [CTest 注册配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/CMakeLists.txt)

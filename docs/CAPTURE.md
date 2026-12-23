@@ -4,7 +4,7 @@
 
 El proyecto referido como «Plagetale» fue confirmado por el usuario como **Plaguefront — La frontera gris**. El directorio público conserva el identificador solicitado `plagetale`; el nombre visible es Plaguefront.
 
-- AwesomeEngine: `D:/Proyectos/SFML/AwesomeEngine`, revisión `5a6dfacd86414c4cdfaa7157b533330f173a3126`, más cambios locales preexistentes.
+- AwesomeEngine: `D:/Proyectos/SFML/AwesomeEngine`, revisión `9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a`, más cambios locales preexistentes.
 - Plaguefront: `D:/Proyectos/SFML/Plagefront`, revisión `d23ad860eecbb702e82626f61dee8550cd2ae8bc`, con un cambio preexistente en `Content/Textures/Card.png`.
 - El conector GitHub confirmó público el repositorio [Arukado01/Plagefront](https://github.com/Arukado01/Plagefront).
 - Copias de fuentes, contenido, ejecutables, registros y originales de grabación: `.capture-work/`, excluido de Git y del directorio público.

@@ -118,7 +118,7 @@ The project uses RAII and standard containers. There is no custom memory manager
 | --- | --- |
 | `Engine/Include` | Core contracts and types, managers, scenes, effects, and utilities. |
 | `Engine/Source` | Implementations and entry point. |
-| `Games/Include` | Game classes, types, and configuration constants. Since commit `a706f69` they live in each project, not in the engine. |
+| `Games/Include` | Game classes, types, and configuration constants. Since commit `88783ce` they live in each project, not in the engine. |
 | `Games/Source` | Game logic and rendering, also in each project. |
 | `Content` | Graphics and audio assets, fonts, shaders, theme, and JSON. |
 | `Tools/ProjectGenerator` | The `ae-project` generator: catalog of profiles and modules, templates, and tool code. |
@@ -128,7 +128,7 @@ The project uses RAII and standard containers. There is no custom memory manager
 
 ## Sources
 
-- [Main loop](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Main.cpp).
-- [Engine coordination](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp).
-- [EngineContext definition](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Core/EngineContext.h).
-- [Scene ownership](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Scene/SceneFactory.h).
+- [Main loop](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Main.cpp).
+- [Engine coordination](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Core/Engine.cpp).
+- [EngineContext definition](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Include/Core/EngineContext.h).
+- [Scene ownership](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Include/Scene/SceneFactory.h).

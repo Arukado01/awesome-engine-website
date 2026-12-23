@@ -9,7 +9,7 @@ category: 入门
 
 ## 配置文件
 
-引擎在启动时读取 `Content/Config.json`。示例仅展示一条 `games` 记录。自提交 `a706f69` 起，引擎自带文件中的该列表为空。
+引擎在启动时读取 `Content/Config.json`。示例仅展示一条 `games` 记录。自提交 `88783ce` 起，引擎自带文件中的该列表为空。
 
 ```json
 {
@@ -82,9 +82,9 @@ category: 入门
 
 ## 源码参考
 
-- [Config.json 原始值](https://github.com/Arukado01/AwesomeEngine/blob/3e466f09476d2e6c8b757d5bd66ba5fd2439c008/Content/Config.json)。
-- [不含游戏的 Config.json](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Content/Config.json)。
-- [EngineConfig 读取逻辑](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/EngineConfig.cpp)。
-- [生成按钮的顺序](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tools/ProjectGenerator/Source/Registry.cpp)。
-- [启动时的场景注册](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp)。
-- [时间增量计算](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/TimeManager.cpp)。
+- [Config.json 原始值](https://github.com/Arukado01/AwesomeEngine/blob/843ff80279f1a12efdbd940d0ded5068246daf81/Content/Config.json)。
+- [不含游戏的 Config.json](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Content/Config.json)。
+- [EngineConfig 读取逻辑](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Core/EngineConfig.cpp)。
+- [生成按钮的顺序](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tools/ProjectGenerator/Source/Registry.cpp)。
+- [启动时的场景注册](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Core/Engine.cpp)。
+- [时间增量计算](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Managers/TimeManager.cpp)。

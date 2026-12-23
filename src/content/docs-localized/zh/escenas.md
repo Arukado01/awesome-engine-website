@@ -54,14 +54,14 @@ public:
 
 ## 游戏注册
 
-`SceneFactory::Scenes` 是将名称与 `unique_ptr<Scene>` 关联的 `unordered_map`。自提交 `a706f69` 起，引擎的工厂只注册菜单场景，随后注册 `Games/Projects/*.json` 中所描述项目的场景；九个游戏在 AwesomeDemos 项目中注册。
+`SceneFactory::Scenes` 是将名称与 `unique_ptr<Scene>` 关联的 `unordered_map`。自提交 `88783ce` 起，引擎的工厂只注册菜单场景，随后注册 `Games/Projects/*.json` 中所描述项目的场景；九个游戏在 AwesomeDemos 项目中注册。
 
 ```cpp
 scenes.emplace("Menu", std::make_unique<Menu::Game>(context));
 GeneratedProjects::RegisterScenes(scenes, context);
 ```
 
-如无其他指定，`Engine` 从 `Menu` 启动；`Config.json` 中的 `firstScene` 可以指定另一个已注册的场景。菜单读取 `Content/Config.json` 中的 `games` 列表。自提交 `a706f69` 起，引擎中的该列表为空；在其条目之后，菜单会为每个生成的项目添加一个按钮（使用 `--hidden` 创建的除外）：先按从小到大排列设置了 `menu.order` 的项目，其余按 ID 排在后面。没有按钮时，菜单显示“Sin juegos disponibles”。
+如无其他指定，`Engine` 从 `Menu` 启动；`Config.json` 中的 `firstScene` 可以指定另一个已注册的场景。菜单读取 `Content/Config.json` 中的 `games` 列表。自提交 `88783ce` 起，引擎中的该列表为空；在其条目之后，菜单会为每个生成的项目添加一个按钮（使用 `--hidden` 创建的除外）：先按从小到大排列设置了 `menu.order` 的项目，其余按 ID 排在后面。没有按钮时，菜单显示“Sin juegos disponibles”。
 
 <span id="transición-diferida" aria-hidden="true"></span>
 
@@ -95,7 +95,7 @@ ChangeScene(名称)
 
 [Bounce](https://github.com/Arukado01/AwesomeDemos/blob/72ae0d3159d045886da7620b1dc0b74ee2535458/Games/Source/Bounce.cpp) 展示了游戏类如何接收上下文、准备挡板和统计信息、请求音效与音乐，以及使用场景回调。
 
-自提交 `a706f69` 起，引擎自身的目录树中不再接受游戏场景：只要 `Games/` 中出现任何文件，`engine.boundary` 测试就会失败。要添加场景，请用 `ae-project` [创建自己的项目](/zh/docs/instalacion/#crear-un-proyecto-propio)：在项目的 `Games/Include` 中声明，在其 `Games/Source` 中实现，生成的注册表会在每次构建时根据描述符注册它。系统不存在运行时加载的场景插件。
+自提交 `88783ce` 起，引擎自身的目录树中不再接受游戏场景：只要 `Games/` 中出现任何文件，`engine.boundary` 测试就会失败。要添加场景，请用 `ae-project` [创建自己的项目](/zh/docs/instalacion/#crear-un-proyecto-propio)：在项目的 `Games/Include` 中声明，在其 `Games/Source` 中实现，生成的注册表会在每次构建时根据描述符注册它。系统不存在运行时加载的场景插件。
 
 <span id="limitación-del-acceso-al-menú" aria-hidden="true"></span>
 
@@ -111,9 +111,9 @@ ChangeScene(名称)
 
 ## 源码参考
 
-- [Scene 接口约定](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Scene/Scene.h)。
-- [场景工厂](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Scene/ProjectSceneFactory.cpp)。
-- [生成项目的注册表](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Scene/ProjectRegistry.h)。
-- [边界检查](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tests/Boundary/CheckEngineBoundary.cmake)。
-- [SceneManager 请求](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/SceneManager.cpp)。
-- [Engine 中的切换](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp)。
+- [Scene 接口约定](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Include/Scene/Scene.h)。
+- [场景工厂](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Scene/ProjectSceneFactory.cpp)。
+- [生成项目的注册表](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Include/Scene/ProjectRegistry.h)。
+- [边界检查](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tests/Boundary/CheckEngineBoundary.cmake)。
+- [SceneManager 请求](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Managers/SceneManager.cpp)。
+- [Engine 中的切换](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Core/Engine.cpp)。

@@ -11,7 +11,7 @@ category: はじめに
 
 Awesome Engine は、SFML を基盤とする **C++20** 製のゲームエンジンです。コアはシーンと、描画、リソース、入力、音声、UI、永続化のサービスを結び付けます。AwesomeDemos のデモは、それらのサービスを C++ コードから利用する方法を示しています。
 
-このドキュメントは公開リビジョン [コミット `5a9adff`](https://github.com/Arukado01/AwesomeEngine/tree/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52) を基準としています。コミット `a706f69` 以降、9本のゲームはエンジンに含まれず、エンジンに対してビルドされる AwesomeDemos プロジェクトになっています。
+このドキュメントは公開リビジョン [コミット `e0412a8`](https://github.com/Arukado01/AwesomeEngine/tree/e0412a8fa0ba5af11b1050eeb030f7232996882c) を基準としています。コミット `88783ce` 以降、9本のゲームはエンジンに含まれず、エンジンに対してビルドされる AwesomeDemos プロジェクトになっています。
 
 <span id="lo-que-encontrarás" aria-hidden="true"></span>
 
@@ -54,13 +54,13 @@ Awesome Engine は、SFML を基盤とする **C++20** 製のゲームエンジ�
 
 リポジトリには **Windows、MinGW、Ninja、GDB** 向けの作業設定が含まれています。今回の調査では、Linux、macOS、モバイル、ブラウザーでのビルドや実行は確認していません。利用ライブラリの対応範囲だけを根拠に、エンジン全体が対応しているとは判断できません。
 
-エンジンのコードは [MIT ライセンス](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/LICENSE.md)です。履歴の項目名は実際のコミットに対応しており、架空のリリースバージョンではありません。
+エンジンのコードは [MIT ライセンス](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/LICENSE.md)です。履歴の項目名は実際のコミットに対応しており、架空のリリースバージョンではありません。
 
 <span id="fuentes" aria-hidden="true"></span>
 
 ## 参照ソース
 
-- [依存関係とビルドオプション](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/CMakeLists.txt)。
-- [シーンの登録](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Scene/ProjectSceneFactory.cpp)。
-- [EngineContext のサービス](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Core/EngineContext.h)。
-- [デモの削除](https://github.com/Arukado01/AwesomeEngine/commit/a706f69fc004d4b9a53a1f00d7688fe926c48964)。
+- [依存関係とビルドオプション](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/CMakeLists.txt)。
+- [シーンの登録](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Scene/ProjectSceneFactory.cpp)。
+- [EngineContext のサービス](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Include/Core/EngineContext.h)。
+- [デモの削除](https://github.com/Arukado01/AwesomeEngine/commit/88783ce87d8877d51773cd222d7f34c0973eb523)。

@@ -1,4 +1,4 @@
-/** Datos verificados en AwesomeEngine, commit 5a9adff, 22 de diciembre de 2026. Las demos viven en AwesomeDemos, etiqueta v1.0.1. */
+/** Datos verificados en AwesomeEngine, commit e0412a8, 22 de diciembre de 2026. Las demos viven en AwesomeDemos, etiqueta v1.0.1. */
 const sourceRoot =
   'https://github.com/Arukado01/AwesomeDemos/blob/72ae0d3159d045886da7620b1dc0b74ee2535458';
 

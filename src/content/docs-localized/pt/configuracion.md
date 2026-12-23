@@ -9,7 +9,7 @@ category: Primeiros passos
 
 ## O arquivo de configuração
 
-O motor lê `Content/Config.json` ao iniciar. O exemplo mostra uma única entrada de `games`. Desde o commit `a706f69`, o arquivo do motor deixa essa lista vazia.
+O motor lê `Content/Config.json` ao iniciar. O exemplo mostra uma única entrada de `games`. Desde o commit `88783ce`, o arquivo do motor deixa essa lista vazia.
 
 ```json
 {
@@ -82,9 +82,9 @@ O seletor claro, escuro ou sistema deste site altera apenas sua interface web. O
 
 ## Fontes
 
-- [Valores originais de Config.json](https://github.com/Arukado01/AwesomeEngine/blob/3e466f09476d2e6c8b757d5bd66ba5fd2439c008/Content/Config.json).
-- [Config.json sem jogos](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Content/Config.json).
-- [Leitura do EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/EngineConfig.cpp).
-- [Ordem dos botões gerados](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Tools/ProjectGenerator/Source/Registry.cpp).
-- [Registro de cenas na inicialização](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp).
-- [Cálculo do delta time](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Managers/TimeManager.cpp).
+- [Valores originais de Config.json](https://github.com/Arukado01/AwesomeEngine/blob/843ff80279f1a12efdbd940d0ded5068246daf81/Content/Config.json).
+- [Config.json sem jogos](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Content/Config.json).
+- [Leitura do EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Core/EngineConfig.cpp).
+- [Ordem dos botões gerados](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tools/ProjectGenerator/Source/Registry.cpp).
+- [Registro de cenas na inicialização](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Core/Engine.cpp).
+- [Cálculo do delta time](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Managers/TimeManager.cpp).

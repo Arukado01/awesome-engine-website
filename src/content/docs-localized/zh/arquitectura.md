@@ -118,7 +118,7 @@ Bloom → Monitor
 | --- | --- |
 | `Engine/Include` | 核心、管理器、场景、效果和工具的接口约定与类型。 |
 | `Engine/Source` | 实现及程序入口。 |
-| `Games/Include` | 游戏类、类型及配置常量。自提交 `a706f69` 起位于各个项目中，而不在引擎中。 |
+| `Games/Include` | 游戏类、类型及配置常量。自提交 `88783ce` 起位于各个项目中，而不在引擎中。 |
 | `Games/Source` | 游戏逻辑与渲染，同样位于各个项目中。 |
 | `Content` | 图形和音频资源、字体、着色器、主题及 JSON。 |
 | `Tools/ProjectGenerator` | `ae-project` 生成器：配置文件与模块目录、模板及工具代码。 |
@@ -128,7 +128,7 @@ Bloom → Monitor
 
 ## 源码参考
 
-- [主循环](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Main.cpp)。
-- [Engine 协调逻辑](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Core/Engine.cpp)。
-- [EngineContext 定义](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Core/EngineContext.h)。
-- [场景所有权](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Scene/SceneFactory.h)。
+- [主循环](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Main.cpp)。
+- [Engine 协调逻辑](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Core/Engine.cpp)。
+- [EngineContext 定义](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Include/Core/EngineContext.h)。
+- [场景所有权](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Include/Scene/SceneFactory.h)。

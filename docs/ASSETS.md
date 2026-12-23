@@ -1,6 +1,6 @@
 # Procedencia de recursos visuales
 
-Auditoría de AwesomeEngine realizada el 1 de noviembre de 2026. Revisión del código: `5a6dfacd86414c4cdfaa7157b533330f173a3126`.
+Auditoría de AwesomeEngine realizada el 1 de noviembre de 2026. Revisión del código: `9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a`.
 
 ## Captura principal de Runner
 
@@ -54,13 +54,13 @@ ffmpeg -hide_banner -loglevel error -y -ss 0.8 -t 5.5 -i public/media/showcase/r
 
 - `Build/RunnerStress.png`: captura real de una prueba de resistencia. El programa de prueba retira obstáculos antes de que alcancen al jugador. No representa una partida normal ni demuestra un rendimiento garantizado.
 - `Build/RunnerTikTokPreview.png`: composición promocional preexistente con imagen del juego y textos añadidos. No es una captura íntegra de la ventana.
-- `Content/Textures/Runner*.png`: recursos usados por la escena Runner. Su incorporación está registrada en el commit `2672a328c2e415d6a844872d2c4bbc3954353a58`.
+- `Content/Textures/Runner*.png`: recursos usados por la escena Runner. Su incorporación está registrada en el commit `5cb924b0c1799a5a406fbe40431d08ce425aec38`.
 
 La presencia de estos archivos en el motor no implica que todos estén incluidos en el sitio. Después de la auditoría inicial se grabaron ejecuciones reales de Runner y Plaguefront; los originales, el procedimiento y los cuatro MP4 publicados se documentan en [CAPTURE.md](CAPTURE.md).
 
 ## Licencias y alcance
 
-El repositorio del motor contiene una licencia MIT con copyright 2026 Carlos Cortina: [LICENSE.md](https://github.com/Arukado01/AwesomeEngine/blob/5a6dfacd86414c4cdfaa7157b533330f173a3126/LICENSE.md).
+El repositorio del motor contiene una licencia MIT con copyright 2026 Carlos Cortina: [LICENSE.md](https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/LICENSE.md).
 
 No contiene un manifiesto de autoría o licencia individual para cada textura, fuente y sonido. Este documento registra el origen observable de los archivos, sin atribuir una licencia individual que no está documentada. La licencia MIT del código nuevo del sitio no cambia los derechos de recursos de terceros. Conservar las atribuciones originales y completar el registro de procedencia al incorporar nuevos materiales.
 

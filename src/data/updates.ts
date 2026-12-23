@@ -18,7 +18,7 @@ const commit = (sha: string) => `https://github.com/Arukado01/AwesomeEngine/comm
 /** Agregar nuevas entradas al principio, conservar la fecha y enlazar la evidencia del cambio. */
 export const updates: Update[] = [
   {
-    id: '5a9adff',
+    id: 'e0412a8',
     date: '2026-12-22T10:20:38-05:00',
     title: 'Correcciones de la entrega',
     description:
@@ -28,16 +28,16 @@ export const updates: Update[] = [
     added: [],
     fixed: [
       'ae_add_project_test recibía LABELS "demos;headless" como una sola etiqueta, con el punto y coma escapado, y ctest -L no encontraba la prueba. Ahora una lista entre comillas y las etiquetas sueltas dan las mismas.',
-      'La compilación copiaba Content/ junto al ejecutable sin ningún slot, así que el juego no encontraba la apariencia que CharacterLab guarda como un slot de Content/Slots/. Esos slots se copian ahora con el resto; Save.json, las capturas y los demás slots del jugador siguen solo donde corre el juego (09aeb5b).',
+      'La compilación copiaba Content/ junto al ejecutable sin ningún slot, así que el juego no encontraba la apariencia que CharacterLab guarda como un slot de Content/Slots/. Esos slots se copian ahora con el resto; Save.json, las capturas y los demás slots del jugador siguen solo donde corre el juego (389d0e0).',
     ],
     performance: [
-      'Validar una hoja, comprobar un rig o preparar una publicación copiaba todos los catálogos de la raíz con todas sus versiones, cientos de archivos en cada clic. Ahora copian la versión de trabajo, sus páginas y las versiones que importa, cada una una vez (1d9a2a8).',
+      'Validar una hoja, comprobar un rig o preparar una publicación copiaba todos los catálogos de la raíz con todas sus versiones, cientos de archivos en cada clic. Ahora copian la versión de trabajo, sus páginas y las versiones que importa, cada una una vez (1c35a5c).',
     ],
     architecture: ['ae_add_project_test · tools.project_hex_sample · characterlab.publish'],
-    source: commit('5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52'),
+    source: commit('e0412a8fa0ba5af11b1050eeb030f7232996882c'),
   },
   {
-    id: '434653c',
+    id: '8c45be5',
     date: '2026-12-22T10:01:55-05:00',
     title: 'Las muestras, en v1.0.1',
     description:
@@ -50,10 +50,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['Tools/Editor/Samples/samples.json'],
-    source: commit('434653ce467566180333903d437dd8f2afde5efb'),
+    source: commit('8c45be5fbb5c2e68eec2e02ae0348e77572398fb'),
   },
   {
-    id: '89aa453',
+    id: '963d454',
     date: '2026-12-22T09:43:01-05:00',
     title: 'El editor de cada raíz pesa menos',
     description:
@@ -66,10 +66,10 @@ export const updates: Update[] = [
       'El código del motor y del proyecto conserva siempre su información de depuración, y el build del propio motor no cambia.',
     ],
     architecture: ['AE_DEPENDENCY_DEBUG_INFO=ON la recupera para las dependencias.'],
-    source: commit('89aa453b5853d024c16f11e4bd5a95b3026882e5'),
+    source: commit('963d454e1d76c67c2a261616c96f78c1265e9f1b'),
   },
   {
-    id: 'ddb00d9',
+    id: 'df69bfd',
     date: '2026-12-22T09:26:55-05:00',
     title: 'Sondas de rendimiento',
     description:
@@ -86,10 +86,10 @@ export const updates: Update[] = [
     architecture: [
       'La opción está desactivada por defecto y solo existe en Windows, porque las sondas leen lo que el sistema guarda de cada proceso.',
     ],
-    source: commit('ddb00d96dd273319b87511eb9c95244cd055bf13'),
+    source: commit('df69bfd00e528f4f5a357bb1378d09e53cd6a723'),
   },
   {
-    id: '8ac7a43',
+    id: '50c8b55',
     date: '2026-12-22T09:26:54-05:00',
     title: 'Una apariencia se reabre sin el motor gráfico',
     description:
@@ -104,10 +104,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['Tests/Characters/RepresentationTests.cpp'],
-    source: commit('8ac7a43185ba6b10266b106823d7d6d7986e08b6'),
+    source: commit('50c8b55712c7ae461a2366fa877958215e577fa7'),
   },
   {
-    id: '15de35c',
+    id: '45d887d',
     date: '2026-12-22T09:26:52-05:00',
     title: 'Un eje del mando, por la entrada del motor',
     description:
@@ -120,10 +120,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['InputManager · GamepadAxis'],
-    source: commit('15de35c63ffe4858b4c9fb5a5390170f972794d2'),
+    source: commit('45d887d0d8f546227aa3f483126de4155b9feda8'),
   },
   {
-    id: '3e99d7a',
+    id: 'e94a21d',
     date: '2026-12-20T22:33:27-05:00',
     title: 'Una escena, veinte ciclos',
     description:
@@ -133,18 +133,18 @@ export const updates: Update[] = [
     added: [
       'Tras cada ciclo cuenta los recursos en caché, los grupos y fuentes de audio, los animadores, las partículas, los widgets, las texturas de OpenGL, la captura del ratón, la pausa, el cursor y las políticas, que deben ser iguales cada vez, y los objetos USER y GDI, los handles y la memoria privada del proceso, que no deben seguir creciendo.',
       'El código de medida vive en Tests/SceneCycles.h, para que las pruebas de los proyectos usen el mismo. Su gemela negativa deja widgets, sonidos, texturas y memoria atrás, y solo falla cuando la medida informa de cada uno.',
-      'Una sesión de prueba de la interfaz escribe una línea por cada clic, con los segundos y los frames desde que empezó: una prueba cortada por su tiempo dice dónde estaba y a qué ritmo iba (5a39387).',
+      'Una sesión de prueba de la interfaz escribe una línea por cada clic, con los segundos y los frames desde que empezó: una prueba cortada por su tiempo dice dónde estaba y a qué ritmo iba (8419b90).',
     ],
     fixed: [
-      'AudioGroup::Remove detiene una fuente y la saca de su grupo. DocumentScene la usa al destruir un objeto con audio, así que crear y destruir objetos que suenan ya no hace crecer el grupo del nivel (cec5f26).',
-      'Cada proceso de prueba tiene su propio espacio temporal: una prueba y su gemela, lanzadas a la vez por ctest, podían compartir carpeta (ace7aa1).',
+      'AudioGroup::Remove detiene una fuente y la saca de su grupo. DocumentScene la usa al destruir un objeto con audio, así que crear y destruir objetos que suenan ya no hace crecer el grupo del nivel (a4cd0b5).',
+      'Cada proceso de prueba tiene su propio espacio temporal: una prueba y su gemela, lanzadas a la vez por ctest, podían compartir carpeta (9f11047).',
     ],
     performance: [],
     architecture: ['Tests/SceneCycles.h · core.scene_cycles'],
-    source: commit('3e99d7a616ab9c791b3129b1804fe1190d629c0e'),
+    source: commit('e94a21d0827d8abe682b2fab4aa6c5becea4f17d'),
   },
   {
-    id: '387b4a1',
+    id: 'dc0657d',
     date: '2026-12-20T20:27:32-05:00',
     title: 'Correcciones de la ronda de pruebas',
     description:
@@ -155,17 +155,17 @@ export const updates: Update[] = [
     fixed: [
       'Windows rechaza una ruta de más de 259 caracteres, o de 247 para una carpeta, y lo hacía a mitad de una copia de catálogos de CharacterLab. Ahora se mide cada destino antes, y la copia entera se rechaza con la longitud, el límite y qué hacer.',
       'En el gestor de proyectos, el resultado de la última acción se parte en líneas y el pie crece con él: una ruta larga ya no saca un botón de la ventana.',
-      'El motor pasaba windowTitle a SFML como una cadena estrecha y las letras con tilde salían como pares de caracteres sueltos. EngineConfig::Title la decodifica como UTF-8 (258e227).',
-      'SFML no declara que FreeType usa HarfBuzz. El motor declara ahora esa dependencia, y un ejecutable definido fuera de su directorio enlaza sin el grupo de enlace que lo tapaba (2147224).',
-      'Las raíces nuevas reciben un .gitattributes con «*.json text eol=lf»: Git para Windows pasaba los JSON a CRLF al descargar (6c9ffff).',
-      'Los dos botones Examinar del primer arranque del gestor compartían el ID de Dear ImGui, y el de la raíz cambiaba la carpeta de proyectos (9e1973c).',
+      'El motor pasaba windowTitle a SFML como una cadena estrecha y las letras con tilde salían como pares de caracteres sueltos. EngineConfig::Title la decodifica como UTF-8 (1c27f01).',
+      'SFML no declara que FreeType usa HarfBuzz. El motor declara ahora esa dependencia, y un ejecutable definido fuera de su directorio enlaza sin el grupo de enlace que lo tapaba (d372848).',
+      'Las raíces nuevas reciben un .gitattributes con «*.json text eol=lf»: Git para Windows pasaba los JSON a CRLF al descargar (e54a392).',
+      'Los dos botones Examinar del primer arranque del gestor compartían el ID de Dear ImGui, y el de la raíz cambiaba la carpeta de proyectos (6c6b981).',
     ],
     performance: [],
     architecture: ['EngineConfig::Title · CMake · Dear ImGui'],
-    source: commit('387b4a16fe437ba91be62abe7bb08165e9454bff'),
+    source: commit('dc0657df341c60815e8d1bfacb6382246b90f7ac'),
   },
   {
-    id: '021ee11',
+    id: 'c72c82c',
     date: '2026-12-20T13:58:13-05:00',
     title: 'El editor, más ordenado',
     description:
@@ -173,18 +173,18 @@ export const updates: Update[] = [
     category: 'Herramientas',
     status: 'implemented',
     added: [
-      'El menú Ventana tiene tres secciones: los espacios de trabajo, los paneles en submenús por tarea y las distribuciones (fffe3f2).',
-      'Sobre los separadores y los bordes de los paneles aparecen las flechas de redimensionado; en el resto, el cursor del motor (6c10ee5).',
-      'La barra de título usa los colores del editor y el cursor del motor (86ce8a9), y las ventanas de paneles, como el gestor de proyectos, llevan el logo del motor (372a1df).',
-      'Los paneles de una columna lateral se apilan uno sobre otro en lugar de compartir pestañas (089f008).',
+      'El menú Ventana tiene tres secciones: los espacios de trabajo, los paneles en submenús por tarea y las distribuciones (afc4d23).',
+      'Sobre los separadores y los bordes de los paneles aparecen las flechas de redimensionado; en el resto, el cursor del motor (7dac092).',
+      'La barra de título usa los colores del editor y el cursor del motor (829bb4c), y las ventanas de paneles, como el gestor de proyectos, llevan el logo del motor (46a689e).',
+      'Los paneles de una columna lateral se apilan uno sobre otro en lugar de compartir pestañas (d4b5422).',
     ],
     fixed: [],
     performance: [],
     architecture: ['AwesomeEditor · Dear ImGui'],
-    source: commit('021ee11d98ad6c02c12470316813d0cbd45dea65'),
+    source: commit('c72c82cf0390ba6a40450aec081bcae23cb193b1'),
   },
   {
-    id: 'ae3934d',
+    id: '6f33644',
     date: '2026-12-18T19:28:33-05:00',
     title: 'Luciérnagas, la muestra del editor de niveles',
     description:
@@ -196,14 +196,14 @@ export const updates: Update[] = [
       'Con AE_TEST_NETWORK=1, la prueba de las muestras también la instala desde GitHub.',
     ],
     fixed: [
-      'Guardar un nivel o un prefab reinicia el juego de la Vista de juego cuando muestra el proyecto desde el disco, Jugar trae esa vista al frente y un número escrito en un campo con límites ya no se los salta (f5983ad).',
+      'Guardar un nivel o un prefab reinicia el juego de la Vista de juego cuando muestra el proyecto desde el disco, Jugar trae esa vista al frente y un número escrito en un campo con límites ya no se los salta (0eaf959).',
     ],
     performance: [],
     architecture: ['Tools/Editor/Samples/samples.json · AwesomeLevels'],
-    source: commit('ae3934dffb90e9e33f8773162e4ed98c3e97d117'),
+    source: commit('6f336440bc7ce8cb35e309bcc7f300edcb3ef73d'),
   },
   {
-    id: 'a36c81d',
+    id: '1f58c8c',
     date: '2026-12-18T13:46:34-05:00',
     title: 'Editar niveles en el editor de cada raíz',
     description:
@@ -212,8 +212,8 @@ export const updates: Update[] = [
     status: 'implemented',
     added: [
       'Guardar escribe bytes deterministas, nunca pisa un archivo cambiado fuera del editor y refresca las copias de ejecución. Jugar usa una copia en memoria del nivel, así que nada de lo que pasa al jugar llega al nivel editado.',
-      'Prefabs que el juego también crea al jugar, un panel de capas que se ocultan y se bloquean, las cajas y los marcadores a la vista y texturas arrastradas desde Contenido (0d9a35f).',
-      'Crear, duplicar, renombrar y borrar niveles mantiene al día las copias del editor y del juego (c2f1ee9).',
+      'Prefabs que el juego también crea al jugar, un panel de capas que se ocultan y se bloquean, las cajas y los marcadores a la vista y texturas arrastradas desde Contenido (85c351a).',
+      'Crear, duplicar, renombrar y borrar niveles mantiene al día las copias del editor y del juego (5d415d9).',
       'Cuatro suites nuevas: editor.level_commands, editor.level_picking, editor.level_editor y editor.level_tools.',
     ],
     fixed: [
@@ -221,10 +221,10 @@ export const updates: Update[] = [
     ],
     performance: [],
     architecture: ['Espacio de trabajo Niveles · DocumentScene'],
-    source: commit('a36c81d6ecaa5c321a6524bd93df46d5a9aa9035'),
+    source: commit('1f58c8cc209ea0bb1117f8866ecb8ad769bad2f4'),
   },
   {
-    id: 'c3a3dc0',
+    id: '0977f7a',
     date: '2026-12-17T13:36:31-05:00',
     title: 'Ventana sin bordes, sincronización vertical y límite de cuadros',
     description:
@@ -238,10 +238,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['WindowManager · engine.video'],
-    source: commit('c3a3dc03273419246ebe01b721d72b22c8c2d6d3'),
+    source: commit('0977f7aadbf25db3026780f40c6cdfbbf91a8f5c'),
   },
   {
-    id: 'd8151a4',
+    id: '72e4030',
     date: '2026-12-16T15:44:25-05:00',
     title: 'Los gatillos de Xbox, por separado',
     description:
@@ -254,10 +254,10 @@ export const updates: Update[] = [
     ],
     performance: [],
     architecture: ['InputManager · XInput'],
-    source: commit('d8151a4f57bcbd24468ee0544284eedbe52ca619'),
+    source: commit('72e40303a83585cda0da8dc879ab5766fa1659fe'),
   },
   {
-    id: 'e51bae0',
+    id: 'b398853',
     date: '2026-12-16T14:30:10-05:00',
     title: 'La carpeta Utils, como la escriben los includes',
     description:
@@ -268,10 +268,10 @@ export const updates: Update[] = [
     fixed: ['La carpeta se llama ahora Engine/Include/Utils.'],
     performance: [],
     architecture: ['Engine/Include/Utils'],
-    source: commit('e51bae07b863dcd45f074df492ab10501a4e7f04'),
+    source: commit('b3988535e6dff92e92b1102959f3de1f8191dbe7'),
   },
   {
-    id: 'f9d4247',
+    id: 'a71ef14',
     date: '2026-12-09T18:33:56-05:00',
     title: 'Salas por internet con ae-rooms',
     description:
@@ -286,10 +286,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['ae-rooms · Transport · RelayTransport · RoomProtocol · AE_ENABLE_LAN'],
-    source: commit('f9d424759984be7869fd339088ba4641a5b8ec54'),
+    source: commit('a71ef145b6de82c97f767cd78b381ecc6d5c57ef'),
   },
   {
-    id: '7913f09',
+    id: 'ae658fd',
     date: '2026-12-09T15:58:47-05:00',
     title: 'La interfaz, a toda la ventana',
     description:
@@ -298,16 +298,16 @@ export const updates: Update[] = [
     status: 'implemented',
     added: [
       'La pausa y la pregunta del cambio de pantalla se centran con GuiManager::AddCenteredGroup, y su velo cubre la ventana de borde a borde.',
-      'Una escena puede hacer ella misma la pregunta del cambio de pantalla, con su aspecto (e58f7b7), y el cursor del motor tiene su propia textura y expone su forma a las escenas (444d24d).',
+      'Una escena puede hacer ella misma la pregunta del cambio de pantalla, con su aspecto (4df0842), y el cursor del motor tiene su propia textura y expone su forma a las escenas (0ff168b).',
       'core.interface_dialogs comprueba que TGUI ocupa el diseño extendido y que los diálogos del motor se centran en él.',
     ],
     fixed: [],
     performance: [],
     architecture: ['RenderPolicy · GuiManager · CursorManager'],
-    source: commit('7913f0985f8ef507d19dc8a44fba854beaf46326'),
+    source: commit('ae658fda6c59582b45acafee692d57581497412e'),
   },
   {
-    id: '633123d',
+    id: 'b4b6218',
     date: '2026-12-09T08:32:26-05:00',
     title: 'Red local opcional',
     description:
@@ -316,16 +316,16 @@ export const updates: Update[] = [
     status: 'implemented',
     added: [
       'RoomBeacon y RoomFinder listan las partidas de la red local, PortMapping pide al router que abra el puerto por UPnP desde su propio hilo, y un código de sala de doce caracteres, fácil de dictar, lleva la dirección y el puerto.',
-      'Scene::OnService corre una vez por Update aunque la ventana no tenga el foco o estén abiertos la pausa o un diálogo, para que una partida en red siga intercambiando mensajes (a1a6d8c).',
+      'Scene::OnService corre una vez por Update aunque la ventana no tenga el foco o estén abiertos la pausa o un diálogo, para que una partida en red siga intercambiando mensajes (b756725).',
       'Seis suites nuevas: network.compression, network.room_code, network.transport, network.discovery, network.port_mapping y core.scene_service.',
     ],
     fixed: [],
     performance: [],
     architecture: ['AE_ENABLE_LAN · el módulo lan de ae-project, también con enableWhen'],
-    source: commit('633123d6529884722fd9611a31feb0622d527b16'),
+    source: commit('b4b621818d6f9aba705233df0211eb446dc4f3c7'),
   },
   {
-    id: 'b5cfc7b',
+    id: '530bd0a',
     date: '2026-12-03T19:09:37-05:00',
     title: 'Un ejecutable que arranca desde cualquier carpeta',
     description:
@@ -336,10 +336,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['Runner · Content/ junto al ejecutable'],
-    source: commit('b5cfc7b9d2b9578bda50022a2796436747716e16'),
+    source: commit('530bd0a9e5e6e1cadb215514cd4830bd5b03869e'),
   },
   {
-    id: '6f5596d',
+    id: 'e8174a8',
     date: '2026-12-02T19:25:23-05:00',
     title: 'Sigilo con dos alturas: el perfil tactical-stealth',
     description:
@@ -350,10 +350,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['ae-project · tactical-stealth@1'],
-    source: commit('6f5596dee7188de17075b80dad9a09c3a42aa898'),
+    source: commit('e8174a81b68c2cd1b0cf6dd0d7055522ddede929'),
   },
   {
-    id: 'e3fff05',
+    id: '94783ce',
     date: '2026-11-30T11:08:30-05:00',
     title: 'Preferencias del mando',
     description:
@@ -367,10 +367,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['InputManager · GamepadPreferences'],
-    source: commit('e3fff055fca3083c21c9528c0bd02b797302c7f6'),
+    source: commit('94783ce7c81b3e28c87ce70399d0bd331127d959'),
   },
   {
-    id: '7ab5258',
+    id: 'bbecd87',
     date: '2026-11-30T10:32:11-05:00',
     title: 'Lo que decide cada escena',
     description:
@@ -378,18 +378,18 @@ export const updates: Update[] = [
     category: 'Arquitectura',
     status: 'implemented',
     added: [
-      'Con handlesPause, Esc, Start, R, M y Select le llegan como cualquier tecla: el motor no abre su pausa, no reinicia la escena ni vuelve al menú. Con handlesClose, el cierre de la ventana también es suyo (42b676d).',
-      'La primera escena es la que pide un anfitrión o, si no pide ninguna, la de firstScene en el Config.json del proyecto; si esa no existe, el menú del motor. M vuelve a esa misma escena de inicio (f64e566).',
-      'Un proyecto fija su tamaño mínimo de ventana (555e635).',
+      'Con handlesPause, Esc, Start, R, M y Select le llegan como cualquier tecla: el motor no abre su pausa, no reinicia la escena ni vuelve al menú. Con handlesClose, el cierre de la ventana también es suyo (1be164b).',
+      'La primera escena es la que pide un anfitrión o, si no pide ninguna, la de firstScene en el Config.json del proyecto; si esa no existe, el menú del motor. M vuelve a esa misma escena de inicio (f74f8fe).',
+      'Un proyecto fija su tamaño mínimo de ventana (23be1a9).',
       'core.engine_shortcuts comprueba los atajos de siempre y lo que cambia cuando la escena los atiende.',
     ],
     fixed: [],
     performance: [],
     architecture: ['ScenePolicy · RenderPolicy · firstScene'],
-    source: commit('7ab5258f3a95b26bff13832e85f5369e17400b42'),
+    source: commit('bbecd87cd3ba4ee27cadb523f88ce7774094a109'),
   },
   {
-    id: '210e0df',
+    id: '170426a',
     date: '2026-11-28T18:20:29-05:00',
     title: 'Un servicio de ventana',
     description:
@@ -402,10 +402,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['WindowManager'],
-    source: commit('210e0dffd0a688a10b979615dec74b2bceb6d494'),
+    source: commit('170426a1664c4dd2c9fccb9a80ab9b15b5428b9d'),
   },
   {
-    id: 'bff21dc',
+    id: '499ac2b',
     date: '2026-11-27T16:26:01-05:00',
     title: 'Tableros hexagonales: el perfil tactical-hex',
     description:
@@ -416,10 +416,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['ae-project · tactical-hex@1'],
-    source: commit('bff21dc0227f55bdbb2b2912b55ef3b099981077'),
+    source: commit('499ac2b9c3f1ec8f397f54ea590c6f064300cc34'),
   },
   {
-    id: '1c3e68b',
+    id: '1c31f5f',
     date: '2026-11-27T10:34:35-05:00',
     title: 'Dos maniquíes de prueba',
     description:
@@ -433,10 +433,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['ae-mannequins · paquete compartido'],
-    source: commit('1c3e68bb633183b0c40047ca6838732ee95da460'),
+    source: commit('1c31f5f2e1f67d21bfa137c58c02e64070c0cb1b'),
   },
   {
-    id: '09b7501',
+    id: '6e26ff8',
     date: '2026-11-27T08:58:45-05:00',
     title: 'Línea de tiempo, biblioteca y perspectivas en CharacterLab',
     description:
@@ -444,19 +444,19 @@ export const updates: Update[] = [
     category: 'Herramientas',
     status: 'implemented',
     added: [
-      'Exporta la hoja de contacto de una acción, con la versión publicada encima para compararlas (53f8614).',
-      'Una acción, o varias a la vez, se guarda como plantilla de clip y se deriva en otro rig compatible (c20c55f, 7ca2cd7).',
-      'La Biblioteca reúne lo que publican el catálogo del proyecto y los paquetes compartidos de la raíz, y cada juego decide cuándo pasa a la versión nueva de un paquete (c20c55f).',
+      'Exporta la hoja de contacto de una acción, con la versión publicada encima para compararlas (a1079c8).',
+      'Una acción, o varias a la vez, se guarda como plantilla de clip y se deriva en otro rig compatible (cf2f09d, 6c97072).',
+      'La Biblioteca reúne lo que publican el catálogo del proyecto y los paquetes compartidos de la raíz, y cada juego decide cuándo pasa a la versión nueva de un paquete (cf2f09d).',
       'Una familia tiene una variante por perspectiva, cenital, isométrica o lateral, sin conversión automática entre ellas.',
       'characterlab.timeline, characterlab.cliptemplates, characterlab.library y characterlab.perspectives.',
     ],
     fixed: [],
     performance: [],
     architecture: ['CharacterLab · plantillas de clip · paquetes compartidos'],
-    source: commit('09b75013c64b580953ca6fac0836711f32f89782'),
+    source: commit('6e26ff8c98ad2b5ac0761189ef0709589b9c0271'),
   },
   {
-    id: '8309433',
+    id: '3eb18c7',
     date: '2026-11-26T17:07:02-05:00',
     title: 'Rigs que se comprueban cuadro a cuadro',
     description:
@@ -464,7 +464,7 @@ export const updates: Update[] = [
     category: 'Personajes',
     status: 'implemented',
     added: [
-      'Plantillas de rig: un rig derivado conserva la revisión, la escala y el árbol de sockets de su plantilla (f7b91ef).',
+      'Plantillas de rig: un rig derivado conserva la revisión, la escala y el árbol de sockets de su plantilla (a4298bf).',
       'CharacterSprite2D da el avance y la velocidad que mantiene quieto el pie de apoyo, para mover al actor al paso de su animación.',
       'Un catálogo publica plantillas de clip, y cada pieza dice para qué proyección está dibujada. Todo es opcional: los catálogos anteriores cargan igual.',
       'characters.rigs y characters.motion.',
@@ -472,10 +472,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['CharacterCatalog2D · CharacterSprite2D'],
-    source: commit('830943330734210030110b41de861f892713685e'),
+    source: commit('3eb18c7038c6b1259bb139e8725f47b55a7cb61f'),
   },
   {
-    id: '61789e2',
+    id: '95fb772',
     date: '2026-11-26T15:50:45-05:00',
     title: 'Rigs sin escribir JSON en CharacterLab',
     description:
@@ -483,18 +483,18 @@ export const updates: Update[] = [
     category: 'Herramientas',
     status: 'implemented',
     added: [
-      'Valida con el Character System antes de publicar: un rig nuevo es MINOR, y uno publicado se cambia con su mismo ID como PATCH o MINOR (92c2220).',
-      'La ficha de pieza coloca cada fragmento en su socket y su capa, y el panel marca las uniones que se abren al mover un socket (f2d1120).',
-      'Un rig se guarda como plantilla y se aplica a las definiciones compatibles; una plantilla también se construye desde imágenes separadas por pieza (da6a951).',
+      'Valida con el Character System antes de publicar: un rig nuevo es MINOR, y uno publicado se cambia con su mismo ID como PATCH o MINOR (cce1136).',
+      'La ficha de pieza coloca cada fragmento en su socket y su capa, y el panel marca las uniones que se abren al mover un socket (8c94829).',
+      'Un rig se guarda como plantilla y se aplica a las definiciones compatibles; una plantilla también se construye desde imágenes separadas por pieza (862d8f2).',
       'characterlab.rigs, characterlab.rigparts, characterlab.rigtemplates y characterlab.pieces.',
     ],
     fixed: [],
     performance: [],
     architecture: ['CharacterLab · panel Rig'],
-    source: commit('61789e2d661f4e5c9164d48f05a80452a6959c42'),
+    source: commit('95fb7720d3c15e1e60a7d262c913cba12c203801'),
   },
   {
-    id: 'de76d9d',
+    id: 'e284aeb',
     date: '2026-11-26T15:30:24-05:00',
     title: 'Guardar espera a los bloqueos breves',
     description:
@@ -504,14 +504,14 @@ export const updates: Update[] = [
     added: [],
     fixed: [
       'El reemplazo se reintenta durante medio segundo. Si el otro programa no lo suelta, Flush informa del mismo error que antes y el guardado anterior queda intacto.',
-      'Mover y quitar carpetas, como al instalar una versión nueva de un catálogo o una muestra, también reintenta un momento (f8be835).',
+      'Mover y quitar carpetas, como al instalar una versión nueva de un catálogo o una muestra, también reintenta un momento (3547fc7).',
     ],
     performance: [],
     architecture: ['SaveManager · FileLock'],
-    source: commit('de76d9d65d4fc01770353ba7f42aeedb723728be'),
+    source: commit('e284aeba908ee3a03a9ded97b8d1a6bb955e61f5'),
   },
   {
-    id: 'd39dc66',
+    id: '8f8f85d',
     date: '2026-11-25T14:42:52-05:00',
     title: 'Apariencias que el juego lee sin CharacterLab',
     description:
@@ -519,20 +519,20 @@ export const updates: Update[] = [
     category: 'Herramientas',
     status: 'implemented',
     added: [
-      'Guardar, abrir y migrar apariencias (2b17a12).',
-      'La ficha de pieza dice quién usa una pieza publicada y la cambia con su mismo ID, como versión PATCH o MINOR (724a548).',
-      'El inspector de equipo comprueba vista a vista dónde cae cada socket y cada fragmento, con el ejemplo de una linterna (fa918a8).',
+      'Guardar, abrir y migrar apariencias (c11b6d2).',
+      'La ficha de pieza dice quién usa una pieza publicada y la cambia con su mismo ID, como versión PATCH o MINOR (b9e575d).',
+      'El inspector de equipo comprueba vista a vista dónde cae cada socket y cada fragmento, con el ejemplo de una linterna (93cfeb3).',
       'characterlab.journey: un proceso de juego sin CharacterLab reproduce la apariencia guardada.',
     ],
     fixed: [],
     performance: [
-      'Los dibujos se guardan fuera del frame del editor: una instantánea en un hilo aparte, y el PNG de cada capa solo cuando cambia (7de97d4).',
+      'Los dibujos se guardan fuera del frame del editor: una instantánea en un hilo aparte, y el PNG de cada capa solo cuando cambia (955c219).',
     ],
     architecture: ['SaveManager · slots de la raíz'],
-    source: commit('d39dc66e01e3f272790ecf3a1ff0a1ced3fadcb3'),
+    source: commit('8f8f85df02282c701a2a459cbf72643af05c734b'),
   },
   {
-    id: 'befc778',
+    id: '6c279a0',
     date: '2026-11-24T11:12:17-05:00',
     title: 'Importar, publicar y ensamblar en CharacterLab',
     description:
@@ -540,18 +540,18 @@ export const updates: Update[] = [
     category: 'Herramientas',
     status: 'implemented',
     added: [
-      'Corta por cuadrícula, a mano o por transparencia, conserva el pivote de cada celda al recortar y etiqueta fragmento, variante, acción, vista y cuadro (e5da678).',
-      'Al publicar cambia solo characterCatalog en el descriptor del juego, sin pisar lo que haya cambiado otro editor o ae-project (8d46c30).',
-      'Piezas por capas con vistas previas ensambladas, y un panel Personaje que ensambla un personaje con las piezas publicadas (cc45825, befc778).',
+      'Corta por cuadrícula, a mano o por transparencia, conserva el pivote de cada celda al recortar y etiqueta fragmento, variante, acción, vista y cuadro (08a6651).',
+      'Al publicar cambia solo characterCatalog en el descriptor del juego, sin pisar lo que haya cambiado otro editor o ae-project (57ab08d).',
+      'Piezas por capas con vistas previas ensambladas, y un panel Personaje que ensambla un personaje con las piezas publicadas (a552ce1, 6c279a0).',
       'characterlab.import, characterlab.publish, characterlab.assembly y characterlab.appearance.',
     ],
     fixed: [],
     performance: [],
     architecture: ['CharacterLab · catálogos inmutables'],
-    source: commit('befc778efd20a743db275d13e57c69f5054e1a35'),
+    source: commit('6c279a0c8bda51466816d62ff9d6b320310c3e52'),
   },
   {
-    id: 'f42697f',
+    id: 'feaad82',
     date: '2026-11-23T17:57:03-05:00',
     title: 'Pistas unidas por un socket',
     description:
@@ -565,10 +565,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['CharacterSprite2D · pistas'],
-    source: commit('f42697fb28e8d0721951df93e3e502c0f1b1b4e0'),
+    source: commit('feaad82f7b812fa32c8b6b4d3005e961ce1023e1'),
   },
   {
-    id: '779b793',
+    id: '8fa6474',
     date: '2026-11-23T16:09:02-05:00',
     title: 'CharacterLab: dibujar por capas',
     description:
@@ -584,12 +584,12 @@ export const updates: Update[] = [
     ],
     performance: [],
     architecture: [
-      'Tools/CharacterLab · la frontera del motor prohíbe sus cabeceras en Engine y en ae-project (dcdb51f, 307e12d).',
+      'Tools/CharacterLab · la frontera del motor prohíbe sus cabeceras en Engine y en ae-project (cdf39be, 3c9380d).',
     ],
-    source: commit('779b7931aec00472a37bd955ecaa34deaba8abe3'),
+    source: commit('8fa647403ca1eefcb22846197dce8193be5fcfd4'),
   },
   {
-    id: 'ee8ce56',
+    id: '93da0b5',
     date: '2026-11-23T15:02:39-05:00',
     title: 'Niveles como documentos de escena',
     description:
@@ -597,16 +597,16 @@ export const updates: Update[] = [
     category: 'Arquitectura',
     status: 'implemented',
     added: [
-      'Leer, validar y escribir documentos de escena (b4f2945).',
+      'Leer, validar y escribir documentos de escena (5ec5378).',
       'core.scene_document, core.document_world y core.document_scene.',
     ],
     fixed: [],
     performance: [],
     architecture: ['SceneDocument · DocumentScene · level-2d@1'],
-    source: commit('ee8ce5601304e13c21c0661f08afbab5120514f4'),
+    source: commit('93da0b59ac12d8f0bea869d97cbd913d9935d0f5'),
   },
   {
-    id: '37a6042',
+    id: '84248bc',
     date: '2026-11-21T15:04:59-05:00',
     title: 'Character System',
     description:
@@ -614,19 +614,19 @@ export const updates: Update[] = [
     category: 'Personajes',
     status: 'implemented',
     added: [
-      'Un núcleo portable, sin SFML, juegos ni herramientas, con apariencias, definiciones y piezas como valores (a195d19).',
-      'CharacterCatalog2D lee un catálogo fijado a una versión, comprueba las huellas de sus páginas y que cada acción y vista se pueda dibujar con cualquier combinación de piezas (3f90e39).',
-      'CharacterSprite2D compone y dibuja: un animador por actor, acciones que se repiten o van una vez con sus marcas, selector de vista con histéresis, espejo, capas ocultas y tintes (d801f90).',
+      'Un núcleo portable, sin SFML, juegos ni herramientas, con apariencias, definiciones y piezas como valores (b36afb7).',
+      'CharacterCatalog2D lee un catálogo fijado a una versión, comprueba las huellas de sus páginas y que cada acción y vista se pueda dibujar con cualquier combinación de piezas (4e8d95a).',
+      'CharacterSprite2D compone y dibuja: un animador por actor, acciones que se repiten o van una vez con sus marcas, selector de vista con histéresis, espejo, capas ocultas y tintes (ca95f78).',
       'La capacidad character-2d de ae-project: validate y registry comprueban el manifiesto del catálogo de cada proyecto.',
       'characters.appearance, characters.catalog, characters.sprite, characters.render y characters.consumer.',
     ],
     fixed: [],
     performance: [],
-    architecture: ['El código SHA-256 se comparte entre el motor y ae-project (98c287f).'],
-    source: commit('37a604211755a3a0aa8057f02049325140ce26c1'),
+    architecture: ['El código SHA-256 se comparte entre el motor y ae-project (860ff70).'],
+    source: commit('84248bcfc815882329a9580753c62c7a5f8b334a'),
   },
   {
-    id: '2e2c71b',
+    id: '39b6188',
     date: '2026-11-20T18:03:56-05:00',
     title: 'El editor de cada raíz, más firme',
     description:
@@ -635,17 +635,17 @@ export const updates: Update[] = [
     status: 'implemented',
     added: [],
     fixed: [
-      'Cada proceso del editor tiene su propio bloqueo sobre una raíz abierta (b770fb6).',
-      'Limpiar una compilación conserva los archivos del jugador del editor de la raíz (104cbc2).',
-      'Detalles conserva lo que no se ha guardado cuando otro escritor cambia la raíz (71547d7).',
-      'Un panel pasa al frente aunque otro de su zona tenga el foco (39e5fcf).',
+      'Cada proceso del editor tiene su propio bloqueo sobre una raíz abierta (6ce3529).',
+      'Limpiar una compilación conserva los archivos del jugador del editor de la raíz (8f0caa1).',
+      'Detalles conserva lo que no se ha guardado cuando otro escritor cambia la raíz (40f1f62).',
+      'Un panel pasa al frente aunque otro de su zona tenga el foco (5d562c6).',
     ],
-    performance: ['Una sola pasada por carpeta al buscar cambios (98c4f33).'],
+    performance: ['Una sola pasada por carpeta al buscar cambios (b82d08d).'],
     architecture: ['AwesomeEditor · compositor del escritorio'],
-    source: commit('2e2c71b946cdec8d907cf4bafe96aaa482168fd6'),
+    source: commit('39b6188a85c38c6422037a64c5acf701b0e18736'),
   },
   {
-    id: '1a62d78',
+    id: 'b062275',
     date: '2026-11-19T18:56:04-05:00',
     title: 'Los sistemas del motor, en vivo',
     description:
@@ -654,17 +654,17 @@ export const updates: Update[] = [
     status: 'implemented',
     added: [
       'Los volúmenes se cambian desde su panel y la política de render desde el botón «Vista»; las claves de Save.json se editan siempre con confirmación.',
-      'Las herramientas leen el estado de los gestores del motor sin cambiarlo (a4ee186).',
-      'Proyecto → Ajustes del proyecto edita Content/Config.json y marca, antes de guardar, cada valor que el motor no aceptaría, con su campo y su causa (65a0e42).',
+      'Las herramientas leen el estado de los gestores del motor sin cambiarlo (27b2660).',
+      'Proyecto → Ajustes del proyecto edita Content/Config.json y marca, antes de guardar, cada valor que el motor no aceptaría, con su campo y su causa (cc5e263).',
       'core.manager_queries, editor.system_views y editor.system_panels.',
     ],
     fixed: [],
     performance: [],
     architecture: ['Espacio de trabajo Depuración · consultas de los gestores'],
-    source: commit('1a62d78b24ba2097f36b73e9ff191e488cf3e8e4'),
+    source: commit('b0622754d74905be6b7fe4aba309af88556d2f63'),
   },
   {
-    id: '80ef629',
+    id: '0f14e83',
     date: '2026-11-18T15:42:31-05:00',
     title: 'Monitores recordados y ratón encerrado',
     description:
@@ -672,16 +672,16 @@ export const updates: Update[] = [
     category: 'Herramientas',
     status: 'implemented',
     added: [
-      'Si un juego encierra el ratón, el editor lo encierra en la Vista de juego, esté donde esté, y esconde el cursor; Mayús + F1 o Esc lo sueltan (ffdadec).',
-      'editor.monitor_layout y editor.monitors (9d9f24d).',
+      'Si un juego encierra el ratón, el editor lo encierra en la Vista de juego, esté donde esté, y esconde el cursor; Mayús + F1 o Esc lo sueltan (bb847a0).',
+      'editor.monitor_layout y editor.monitors (acee63c).',
     ],
     fixed: [],
     performance: [],
     architecture: ['EngineHost · Vista de juego'],
-    source: commit('80ef62914e2346df8de49c24a211806438ee395e'),
+    source: commit('0f14e834463505615ca4d4500ce47d03561bb450'),
   },
   {
-    id: '29feffc',
+    id: 'f36a64b',
     date: '2026-11-18T14:01:10-05:00',
     title: 'Las pruebas de ventana dejan en paz al usuario',
     description:
@@ -690,14 +690,14 @@ export const updates: Update[] = [
     status: 'implemented',
     added: [],
     fixed: [
-      'Sueltan las teclas modificadoras tras cada tecla (a546ff8), distinguen una fuga de un paso puntual en los ciclos de paneles (c5efafe), aceptan una compilación que ya terminó (bbabb03) y siguen por su handle los procesos cancelados (14652b5).',
+      'Sueltan las teclas modificadoras tras cada tecla (126fbc1), distinguen una fuga de un paso puntual en los ciclos de paneles (b9bab90), aceptan una compilación que ya terminó (37b7d92) y siguen por su handle los procesos cancelados (c1452d0).',
     ],
     performance: [],
     architecture: ['Tests/Editor'],
-    source: commit('29feffcf205200e69c621a83129a2ce4378b899c'),
+    source: commit('f36a64bd202c09f24a35d437ed7cb34d1f63f75e'),
   },
   {
-    id: '348875a',
+    id: '22588a7',
     date: '2026-11-17T14:01:47-05:00',
     title: 'Un editor por raíz, con la Vista de juego',
     description:
@@ -705,19 +705,19 @@ export const updates: Update[] = [
     category: 'Herramientas',
     status: 'implemented',
     added: [
-      'La barra de reproducción tiene Jugar, Pausa, Paso y Detener, y el selector de juego, con el menú y todos los juegos de la raíz (5306bec).',
-      'Un clic en la vista le da el teclado y el ratón al juego; Mayús + F1 o un clic fuera se los devuelven al editor (f63bc96).',
-      'Compilar y reabrir cierra el editor, lo vuelve a compilar y lo abre con la misma distribución y la misma escena (950a5a6).',
-      'Un proyecto añade paneles propios a su editor desde su CMakeLists.txt, sin tocar el motor (c288422).',
+      'La barra de reproducción tiene Jugar, Pausa, Paso y Detener, y el selector de juego, con el menú y todos los juegos de la raíz (47d25a3).',
+      'Un clic en la vista le da el teclado y el ratón al juego; Mayús + F1 o un clic fuera se los devuelven al editor (3cfc6fd).',
+      'Compilar y reabrir cierra el editor, lo vuelve a compilar y lo abre con la misma distribución y la misma escena (5f40f59).',
+      'Un proyecto añade paneles propios a su editor desde su CMakeLists.txt, sin tocar el motor (a635a00).',
       'editor.root_editor, editor.game_input, editor.game_view y editor.root_editors.',
     ],
     fixed: [],
     performance: [],
     architecture: ['ae_add_project · EDITOR_SOURCES · EDITOR_REGISTER'],
-    source: commit('348875a13ebecc63f2b13a12c408dbd366fb5519'),
+    source: commit('22588a79d84be0bb728d57f0556f7cc5b79fe2fa'),
   },
   {
-    id: 'e599da5',
+    id: '75bfd4d',
     date: '2026-11-16T15:44:12-05:00',
     title: 'El motor, en la ventana de otro programa',
     description:
@@ -725,17 +725,17 @@ export const updates: Update[] = [
     category: 'Arquitectura',
     status: 'implemented',
     added: [
-      'Una superficie de presentación lleva las coordenadas de la ventana a las del juego (d1f9554).',
+      'Una superficie de presentación lleva las coordenadas de la ventana a las del juego (d262f0f).',
       'Sin anfitrión, como en el ejecutable de cada proyecto, el motor se comporta igual que siempre.',
       'graphics.presentation_surface y core.engine_host.',
     ],
     fixed: [],
     performance: [],
     architecture: ['EngineHost · superficie de presentación'],
-    source: commit('e599da569b0912dd7a1b313a49724592f8260f19'),
+    source: commit('75bfd4de8562f169df915db39ad4682df3e20a28'),
   },
   {
-    id: '4749c97',
+    id: '2d31eae',
     date: '2026-11-16T09:58:32-05:00',
     title: 'Muestras opcionales',
     description:
@@ -743,16 +743,16 @@ export const updates: Update[] = [
     category: 'Herramientas',
     status: 'implemented',
     added: [
-      'Se bajan por git en la etiqueta que fija un manifiesto, se comprueba el commit y solo entonces se instalan en la carpeta de proyectos. Para quitarlas, van a la papelera (9d31315).',
+      'Se bajan por git en la etiqueta que fija un manifiesto, se comprueba el commit y solo entonces se instalan en la carpeta de proyectos. Para quitarlas, van a la papelera (901d6b4).',
       'editor.samples y editor.samples_ui; con AE_TEST_NETWORK=1, la descarga de verdad desde GitHub.',
     ],
     fixed: [],
     performance: [],
     architecture: ['Tools/Editor/Samples/samples.json'],
-    source: commit('4749c9714a9c673453507ffc102119ad4ecf29a4'),
+    source: commit('2d31eae09c7b7af06a18a2fd2b79f0d20e4e6f9b'),
   },
   {
-    id: '82cdbf6',
+    id: 'da70b94',
     date: '2026-11-14T16:19:18-05:00',
     title: 'Compilar, probar y jugar desde el editor',
     description:
@@ -761,17 +761,17 @@ export const updates: Update[] = [
     status: 'implemented',
     added: [
       'La salida se ve mientras compila, y los errores aparecen con su archivo y su línea y se abren con un clic.',
-      'Cada compilación es un proceso hijo que se puede cancelar sin dejar procesos a medias (f998282).',
+      'Cada compilación es un proceso hijo que se puede cancelar sin dejar procesos a medias (de9d504).',
       'Si falta CMake, Ninja o el compilador en el PATH, el editor lo dice al arrancar.',
       'editor.process_runner y editor.build.',
     ],
     fixed: [],
     performance: [],
     architecture: ['Panel Compilación · CMake · CTest'],
-    source: commit('82cdbf64491496042d793cb90f0ab52c8982e762'),
+    source: commit('da70b941bc629c365c3917faa58edf3388b17659'),
   },
   {
-    id: 'b48a31c',
+    id: '77e5db7',
     date: '2026-11-14T11:58:31-05:00',
     title: 'Quitar sin perder nada',
     description:
@@ -779,16 +779,16 @@ export const updates: Update[] = [
     category: 'Herramientas',
     status: 'implemented',
     added: [
-      'Desde Detalles, un juego se retira de su raíz y vuelve desde el Explorador. Por línea de órdenes, ae-project remove y ae-project restore mueven sus archivos a Games/Projects/.ae-trash/ y los devuelven, sin borrar nada (97ae957).',
+      'Desde Detalles, un juego se retira de su raíz y vuelve desde el Explorador. Por línea de órdenes, ae-project remove y ae-project restore mueven sus archivos a Games/Projects/.ae-trash/ y los devuelven, sin borrar nada (d0faf69).',
       'tools.project_remove, editor.delete_guards y editor.root_actions.',
     ],
     fixed: [],
     performance: [],
     architecture: ['ae-project remove · ae-project restore · papelera de Windows'],
-    source: commit('b48a31ca01a06d55fd3b9db4cfd8684c43581216'),
+    source: commit('77e5db71231a11eb3156de4f3ad3e9a9507671b6'),
   },
   {
-    id: '5ad8bc2',
+    id: 'e6c3408',
     date: '2026-11-13T18:13:54-05:00',
     title: 'Explorador, Contenido y Detalles',
     description:
@@ -797,16 +797,16 @@ export const updates: Update[] = [
     status: 'implemented',
     added: [
       'Un doble clic abre el archivo en el editor de código que se configure en Preferencias.',
-      'Las herramientas cambian un solo campo de un descriptor sin tocar el resto (c333831).',
-      'editor.file_tree, editor.asset_index y editor.explorer (c40f85e).',
+      'Las herramientas cambian un solo campo de un descriptor sin tocar el resto (97cba09).',
+      'editor.file_tree, editor.asset_index y editor.explorer (f17b0be).',
     ],
     fixed: [],
     performance: [],
     architecture: ['Explorador · Contenido · Detalles'],
-    source: commit('5ad8bc2e4a1803228f09759d296c382cef7549e6'),
+    source: commit('e6c3408ec8cb3abf22fe70dc1404f8c4cab15ad3'),
   },
   {
-    id: '5122dca',
+    id: '56e9873',
     date: '2026-11-13T16:12:55-05:00',
     title: 'El gestor de proyectos',
     description:
@@ -814,16 +814,16 @@ export const updates: Update[] = [
     category: 'Herramientas',
     status: 'implemented',
     added: [
-      'El generador construye los descriptores desde una sola petición del autor, la misma para la línea de órdenes y para el asistente (eeff3e0).',
-      'editor.project_store, editor.create_wizard y editor.projects (f65d386).',
+      'El generador construye los descriptores desde una sola petición del autor, la misma para la línea de órdenes y para el asistente (1b6f23f).',
+      'editor.project_store, editor.create_wizard y editor.projects (b420009).',
     ],
     fixed: [],
     performance: [],
     architecture: ['Gestor de proyectos · asistente · ae-project'],
-    source: commit('5122dca9874298ebd030af432e41be7b2e6b0fd9'),
+    source: commit('56e9873a2b9f9019f58d820b8f04b5492a40b80c'),
   },
   {
-    id: '522cb1a',
+    id: '3c8fc96',
     date: '2026-11-12T14:05:37-05:00',
     title: 'Un editor para el motor',
     description:
@@ -831,18 +831,18 @@ export const updates: Update[] = [
     category: 'Herramientas',
     status: 'implemented',
     added: [
-      'Los paneles también salen de la ventana principal a ventanas propias (bd12467).',
+      'Los paneles también salen de la ventana principal a ventanas propias (d55af30).',
       'editor.preferences, editor.layout, editor.console, editor.fonts, editor.cursor, editor.input y editor.frame; editor.viewports llega con los paneles fuera.',
     ],
-    fixed: ['El editor mira su propia ventana para saber si está minimizado (05e8012).'],
+    fixed: ['El editor mira su propia ventana para saber si está minimizado (5567b87).'],
     performance: [],
     architecture: [
-      'Dear ImGui (rama docking) · ImGui-SFML. La frontera del motor impide que una fuente del motor incluya cabeceras del editor (8e46249).',
+      'Dear ImGui (rama docking) · ImGui-SFML. La frontera del motor impide que una fuente del motor incluya cabeceras del editor (3fd633d).',
     ],
-    source: commit('522cb1aa9f99e265cb76919bfedcedce8017e5ac'),
+    source: commit('3c8fc96239657787afb7553a5a5219ce903cf03a'),
   },
   {
-    id: '1b383fc',
+    id: 'd431fc4',
     date: '2026-11-12T11:18:06-05:00',
     title: 'Dependencias fijadas por commit',
     description:
@@ -853,12 +853,12 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [
-      'CMake · FetchContent por git. El motor y ae-project comparten el mismo FileLock (66c3a1d).',
+      'CMake · FetchContent por git. El motor y ae-project comparten el mismo FileLock (5802506).',
     ],
-    source: commit('1b383fc5fe2b403c8beba15c2b06d021b6378033'),
+    source: commit('d431fc4272b474bcd9101547a339bde19b7684f0'),
   },
   {
-    id: 'ddcc611',
+    id: '09f90a8',
     date: '2026-11-12T10:36:56-05:00',
     title: 'Orden del menú y pruebas de proyecto',
     description:
@@ -875,10 +875,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['menu.order · --project · ae_add_project_test'],
-    source: commit('ddcc6115792a60eb759f9349dc7b97fd10fe4966'),
+    source: commit('09f90a8db7f613aab982895a3bdeabf6e5c8289b'),
   },
   {
-    id: '4228690',
+    id: 'ed64a93',
     date: '2026-11-11T19:10:10-05:00',
     title: 'El motor comprueba que no contiene juegos',
     description:
@@ -886,15 +886,15 @@ export const updates: Update[] = [
     category: 'Pruebas',
     status: 'implemented',
     added: [
-      'Tests/Boundary/CheckEngineBoundary.cmake se ejecuta con cmake -P, y un fixture con un archivo en Games/ comprueba que la verificación falla cuando debe. Su registro en CTest llegó con ddcc611.',
+      'Tests/Boundary/CheckEngineBoundary.cmake se ejecuta con cmake -P, y un fixture con un archivo en Games/ comprueba que la verificación falla cuando debe. Su registro en CTest llegó con 09f90a8.',
     ],
     fixed: [],
     performance: [],
     architecture: ['CMake · Tests/Boundary'],
-    source: commit('42286905ddb29b60fee8a2712e63537213bae69e'),
+    source: commit('ed64a9374a8acabdf6d5c59fdf6be49d570c22f2'),
   },
   {
-    id: 'a706f69',
+    id: '88783ce',
     date: '2026-11-11T17:35:52-05:00',
     title: 'Las demos salen del motor',
     description:
@@ -908,10 +908,10 @@ export const updates: Update[] = [
       'Se eliminan Games/, SceneFactory.cpp y las texturas, músicas y sonidos de los juegos; Content/ conserva la base del motor.',
       'Content/Config.json deja games vacío: los botones del menú salen de los descriptores de cada proyecto.',
     ],
-    source: commit('a706f69fc004d4b9a53a1f00d7688fe926c48964'),
+    source: commit('88783ce87d8877d51773cd222d7f34c0973eb523'),
   },
   {
-    id: 'ef73821',
+    id: '2a32bc0',
     date: '2026-11-11T16:16:14-05:00',
     title: 'La rejilla del menú se puede probar',
     description:
@@ -919,15 +919,15 @@ export const updates: Update[] = [
     category: 'Arquitectura',
     status: 'implemented',
     added: [
-      'Tests/Core/MenuLayoutTests.cpp comprueba la rejilla sin ventana con 0, 1, 8, 9 y de 1 a 20 juegos; su registro en CTest llegó con ddcc611.',
+      'Tests/Core/MenuLayoutTests.cpp comprueba la rejilla sin ventana con 0, 1, 8, 9 y de 1 a 20 juegos; su registro en CTest llegó con 09f90a8.',
     ],
     fixed: [],
     performance: [],
     architecture: ['Menu · MenuLayout'],
-    source: commit('ef73821b30335bdfb5b88c9c393b3d86b6474369'),
+    source: commit('2a32bc07c7fb6e57d7fad528d4e9cc44311e80a7'),
   },
   {
-    id: 'eab6f07',
+    id: '2162083',
     date: '2026-11-11T15:47:50-05:00',
     title: 'Proyectos propios con ae-project',
     description:
@@ -943,10 +943,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['AwesomeEngine::Engine · ae-project · CMake'],
-    source: commit('eab6f0736b9af765ec5bd528a4f986d9c6720349'),
+    source: commit('21620830b70989ba54240adf93c346273faea67a'),
   },
   {
-    id: '9a046dd',
+    id: '59a698e',
     date: '2026-11-11T15:20:43-05:00',
     title: 'Cambiar de pantalla pide confirmación',
     description:
@@ -961,10 +961,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['DisplayPrompt · DisplaySettings · CTest'],
-    source: commit('9a046ddecb28aee030f733a44919a63ec0d56df8'),
+    source: commit('59a698ec4a120f85d1224abc3f73c2e89a5b85fe'),
   },
   {
-    id: '2c5dd82',
+    id: 'a6897c0',
     date: '2026-11-11T09:19:09-05:00',
     title: 'Políticas de render, ratón capturado y movimiento relativo',
     description:
@@ -979,10 +979,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['RenderPolicy · ViewFit · MouseDelta'],
-    source: commit('2c5dd826bb2cd11257a2b83a237ec03de9a0bb8d'),
+    source: commit('a6897c06f59cad2e262b50b214854c34c19b78a9'),
   },
   {
-    id: '8fd0a90',
+    id: 'edef05a',
     date: '2026-11-10T16:10:55-05:00',
     title: 'Los nombres de escena se validan antes del cambio',
     description:
@@ -996,10 +996,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['SceneManager · ChangeScene'],
-    source: commit('8fd0a906cb8fb37fac5b63f7440add215b938665'),
+    source: commit('edef05a51e13eac1ff32d80f4ebea42cb7b11bd9'),
   },
   {
-    id: '93648c2',
+    id: '253f008',
     date: '2026-11-10T11:13:07-05:00',
     title: 'La configuración arranca con diagnósticos y valores por defecto',
     description:
@@ -1012,10 +1012,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['EngineConfig · nlohmann/json'],
-    source: commit('93648c21efa312d7c89bd6abfa7925af4149129c'),
+    source: commit('253f008b6cc639ea634ed33c141477ed8eade702'),
   },
   {
-    id: '3218f8e',
+    id: '54a3b87',
     date: '2026-11-10T09:36:03-05:00',
     title: 'Rejilla hexagonal, búsqueda ponderada y proyección axonométrica',
     description:
@@ -1031,10 +1031,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['HexGrid · WeightedSearch · Axonometric2D'],
-    source: commit('3218f8e2896c9914cede67d44da20f429f63b9f9'),
+    source: commit('54a3b87f4f4d4698a320be15deff59246e338ffe'),
   },
   {
-    id: '98a9eb0',
+    id: 'f35b618',
     date: '2026-11-10T09:08:37-05:00',
     title: 'La entrada se verifica frame a frame',
     description:
@@ -1047,10 +1047,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['InputManager · CTest'],
-    source: commit('98a9eb0b56ee4ef3443284b441f6bd96134743b3'),
+    source: commit('f35b618acddcda3f6524e16cc76fa8018d784e44'),
   },
   {
-    id: 'c32ea3f',
+    id: 'a899861',
     date: '2026-11-09T18:40:38-05:00',
     title: 'El bucle del motor alimenta la entrada',
     description:
@@ -1061,10 +1061,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['Engine · InputManager'],
-    source: commit('c32ea3f04aa97c2959c3cc2db7895a9f90d6ed10'),
+    source: commit('a899861674e49bb47e29fad1c68b3ae5cf8371d5'),
   },
   {
-    id: '827a95e',
+    id: 'f4d0a4d',
     date: '2026-11-09T17:29:20-05:00',
     title: 'Flancos, rueda y pausa en la entrada',
     description:
@@ -1078,10 +1078,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['InputManager · InputDevice'],
-    source: commit('827a95ee31ea347be8286dedaa6026e0cb88b5bb'),
+    source: commit('f4d0a4d4aa2f28c5d73e57c0a71e807d7d5a3a1d'),
   },
   {
-    id: '19ae809',
+    id: '5bf7820',
     date: '2026-11-09T16:40:42-05:00',
     title: 'La caché de recursos vuelve a intentar las cargas fallidas',
     description:
@@ -1094,10 +1094,10 @@ export const updates: Update[] = [
     fixed: ['FetchTexture y FetchFont ya no guardan recursos vacíos cuando la carga falla.'],
     performance: [],
     architecture: ['ResourceManager · CTest · OpenGL'],
-    source: commit('19ae809431e13d07ec2c5c49c48884ef970452e0'),
+    source: commit('5bf7820fe627df7d82ba6727a5a9619077b908cb'),
   },
   {
-    id: 'dfb1996',
+    id: 'e17adf6',
     date: '2026-11-09T15:08:31-05:00',
     title: 'Guardado atómico con slots versionados',
     description:
@@ -1115,10 +1115,10 @@ export const updates: Update[] = [
     ],
     performance: [],
     architecture: ['std::filesystem · FileLock · CTest'],
-    source: commit('dfb19960ece6fd62f802849a5a42bff38fec94be'),
+    source: commit('e17adf687dc3eb64be335e922735ba918e62c6b5'),
   },
   {
-    id: '33f26b4',
+    id: '1a2ea6b',
     date: '2026-11-09T14:38:50-05:00',
     title: 'Bloqueo de archivos para un único escritor',
     description:
@@ -1132,10 +1132,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['C++20 · Win32 · POSIX'],
-    source: commit('33f26b4cf81897683846b556fb8f3a80b4c1b8e0'),
+    source: commit('1a2ea6b3a7cf3dce8c7e8404f333023b19da0855'),
   },
   {
-    id: 'ee35b34',
+    id: '3ebe042',
     date: '2026-11-09T11:06:15-05:00',
     title: 'Perfilador de frames opcional',
     description:
@@ -1149,10 +1149,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['C++20 · steady_clock · CSV'],
-    source: commit('ee35b34a04a516a18a4258dc076720c031271873'),
+    source: commit('3ebe042d3d6239fbb4010b2f5b32f873d5cd1e20'),
   },
   {
-    id: '0e9bfc4',
+    id: 'a55a0b4',
     date: '2026-11-09T09:09:29-05:00',
     title: 'Pruebas unitarias de configuración',
     description:
@@ -1166,10 +1166,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['CTest · Fixtures/Config'],
-    source: commit('0e9bfc4564914a70cb20291db1a99af8e112d75f'),
+    source: commit('a55a0b40117e29da1daeafc36e180280a6673cb0'),
   },
   {
-    id: 'cc53638',
+    id: 'c19b63e',
     date: '2026-11-09T08:55:07-05:00',
     title: 'Pruebas unitarias de guardado',
     description:
@@ -1182,10 +1182,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['CTest · TempWorkspace'],
-    source: commit('cc536380b97297325dd293ab364682cdb8af5ac2'),
+    source: commit('c19b63ea77300ededc5eea3e193af11f182b3981'),
   },
   {
-    id: 'cb087ee',
+    id: 'a07ce9c',
     date: '2026-11-07T18:25:55-05:00',
     title: 'Pruebas unitarias de animación de sprites',
     description:
@@ -1196,10 +1196,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['CTest · TestSupport'],
-    source: commit('cb087ee9a7c0a810dad5bef23ff3928b6abe0dfc'),
+    source: commit('a07ce9c5a063c585499b8bead0fe6170801005ad'),
   },
   {
-    id: '3e466f0',
+    id: '843ff80',
     date: '2026-11-07T18:05:58-05:00',
     title: 'Pruebas unitarias de colisión 2D',
     description:
@@ -1210,10 +1210,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['CTest · TestSupport'],
-    source: commit('3e466f09476d2e6c8b757d5bd66ba5fd2439c008'),
+    source: commit('843ff80279f1a12efdbd940d0ded5068246daf81'),
   },
   {
-    id: '70f60be',
+    id: '65591e5',
     date: '2026-11-07T14:56:56-05:00',
     title: 'Pantalla completa y ajuste al tamaño de la ventana',
     description:
@@ -1224,10 +1224,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['RenderManager::Resize · GetFitView'],
-    source: commit('70f60be0f76deb1488274da3c05c5a9ddc82173e'),
+    source: commit('65591e5f2756e7a977926223dfb28459469f30d3'),
   },
   {
-    id: '65768aa',
+    id: '18938c9',
     date: '2026-11-07T11:32:29-05:00',
     title: 'Botones redondeados en el menú principal',
     description:
@@ -1238,10 +1238,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('65768aa9ffca286a744571f1d90baaea5d1c1dfa'),
+    source: commit('18938c95838c235b0c239ce5d48922e5e679d0e9'),
   },
   {
-    id: '4c9f0f7',
+    id: 'b4e10b1',
     date: '2026-11-07T09:37:29-05:00',
     title: 'El catálogo del menú se configura en JSON',
     description:
@@ -1252,10 +1252,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['GameEntry · Config.json'],
-    source: commit('4c9f0f7d3ae41b76227b87a5a6d55520ca46040f'),
+    source: commit('b4e10b14b1a925b4eab604c4973146bf43520b39'),
   },
   {
-    id: 'e784968',
+    id: 'd002855',
     date: '2026-11-07T09:16:15-05:00',
     title: 'Nuevo diseño del panel de pausa',
     description:
@@ -1266,10 +1266,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('e784968298604f58275aa5b6007c892a7556a9da'),
+    source: commit('d0028559e9bb5e6846c6e79233d77900fb124687'),
   },
   {
-    id: 'ff8af10',
+    id: '3ef17b1',
     date: '2026-11-07T08:50:27-05:00',
     title: 'El icono del motor se usa como cursor',
     description:
@@ -1280,10 +1280,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('ff8af10987157ce2fc3ee8bcd9ae03d1edf60aff'),
+    source: commit('3ef17b10783421b2e417dbaa65405c4bf3a84f3a'),
   },
   {
-    id: 'c36298a',
+    id: '755d6ef',
     date: '2026-11-06T19:29:35-05:00',
     title: 'La pausa solo abre durante un juego',
     description:
@@ -1294,10 +1294,10 @@ export const updates: Update[] = [
     fixed: ['SceneManager::CurrentScene'],
     performance: [],
     architecture: [],
-    source: commit('c36298a39b8a57acc1d9682fa2173f08a980a684'),
+    source: commit('755d6ef947240f8915c11a31be85ad4beff77fbb'),
   },
   {
-    id: '26edc53',
+    id: 'fc1a6b8',
     date: '2026-11-06T18:53:56-05:00',
     title: 'Un menú principal para elegir juego',
     description:
@@ -1308,10 +1308,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('26edc53804ad309431f10267d74f0796bc5b0ccd'),
+    source: commit('fc1a6b83858750e09a73cc082211cea94a65c572'),
   },
   {
-    id: '6a0cab8',
+    id: '69c5211',
     date: '2026-11-06T16:47:30-05:00',
     title: 'Breakout llega al motor',
     description:
@@ -1322,10 +1322,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('6a0cab810d6d84239eaafd9c7d75f1fcb645898b'),
+    source: commit('69c521184627f5e0be27d333f01dc401f9303ff0'),
   },
   {
-    id: '59ebc89',
+    id: 'd0320d8',
     date: '2026-11-06T15:26:17-05:00',
     title: 'Pong suma modos de juego y vidas',
     description:
@@ -1336,10 +1336,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('59ebc89c0099bec92d280faad1c718ad3ea0ab34'),
+    source: commit('d0320d8edf08c98e399ebf8544f45c083c72ef61'),
   },
   {
-    id: 'e49ff54',
+    id: 'c5e1c5b',
     date: '2026-11-06T10:54:44-05:00',
     title: 'Primera escena de Pong',
     description:
@@ -1350,10 +1350,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('e49ff54ca6a10159497788c72a8c6beeaf584828'),
+    source: commit('c5e1c5bce5284b66d14c66ef2d82b34a3575120b'),
   },
   {
-    id: '369d38f',
+    id: '3cfed74',
     date: '2026-11-06T09:45:48-05:00',
     title: 'Cómo se calcula la rotación en Tetris',
     description:
@@ -1364,10 +1364,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('369d38f91c6b2ee2b1ac5f2f30e0a31462ca545c'),
+    source: commit('3cfed7462867e5bd0ecd98d6588b625e37339093'),
   },
   {
-    id: '84d5119',
+    id: '3a7505d',
     date: '2026-11-06T08:37:39-05:00',
     title: 'El código de Tetris explica sus mecánicas',
     description:
@@ -1378,10 +1378,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('84d5119e3dd32484313896bf714ee5d1d4ef68e7'),
+    source: commit('3a7505da399d61319fe4bbc4fb9a59d5300fd9e2'),
   },
   {
-    id: '19264a1',
+    id: 'e169504',
     date: '2026-11-02T21:03:51-05:00',
     title: 'Tetris mejora su audio y su pantalla de derrota',
     description:
@@ -1392,10 +1392,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('19264a196804f54b09fd50baefe23e0eb5705d0d'),
+    source: commit('e169504f8463912d42fb4aec98c5f24fccd61584'),
   },
   {
-    id: 'f0e88ed',
+    id: '6f373cb',
     date: '2026-11-02T20:37:55-05:00',
     title: 'Runner y Bounce integran los gestores',
     description:
@@ -1406,10 +1406,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('f0e88edffae35efb3cc208e8eea651d1b559cbaa'),
+    source: commit('6f373cb6eb7cd0a1b39ea9b49613dabf00e4c40e'),
   },
   {
-    id: '8e733f0',
+    id: '9ba9246',
     date: '2026-11-02T20:37:55-05:00',
     title: 'Temporizadores conscientes de la pausa',
     description: 'Relojes de juego y tiempo real; los cooldowns vinculados respetan la pausa.',
@@ -1419,10 +1419,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('8e733f0b18beb001e060c72211924a9ee89cfd05'),
+    source: commit('9ba92467583de212351d9155bf22153272b3b103'),
   },
   {
-    id: '5387503',
+    id: '413775e',
     date: '2026-11-02T20:37:54-05:00',
     title: 'Ráfagas de partículas configurables',
     description: 'Emisión de ráfagas con rangos configurables y límite compartido de partículas.',
@@ -1432,10 +1432,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('538750379ced843fe1fdbb7647274f424e6fa49e'),
+    source: commit('413775e1e548a59c84646013717a1b9d7bc0b105'),
   },
   {
-    id: '67f81e3',
+    id: 'c243727',
     date: '2026-11-02T20:37:54-05:00',
     title: 'Audio agrupado por escena',
     description:
@@ -1446,10 +1446,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('67f81e3a9048968700706b9bdd833a712b4678e1'),
+    source: commit('c243727f9da1f4451c501cecd42a56c2c2858cc1'),
   },
   {
-    id: '509f0bf',
+    id: '20d7bf4',
     date: '2026-11-02T20:37:53-05:00',
     title: 'Colisiones continuas 2D',
     description: 'Intersección y barrido continuo de cajas AABB con tiempo de impacto y normal.',
@@ -1459,10 +1459,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('509f0bf2141c3c7556448d216350d8105bd40428'),
+    source: commit('20d7bf4ba05b02272ba6d460e81e5b1b7a411010'),
   },
   {
-    id: '315669a',
+    id: 'd35eaad',
     date: '2026-11-02T20:37:32-05:00',
     title: 'Animación de sprites reutilizable',
     description:
@@ -1473,10 +1473,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('315669ae53a189b8887ff87b656283c18e6edc66'),
+    source: commit('d35eaad8b06698d9a5efc80cc3e752d4af9aad72'),
   },
   {
-    id: '5a6dfac',
+    id: '9a3f177',
     date: '2026-11-01T22:38:24-05:00',
     title: 'Tetris se une a las escenas del motor',
     description:
@@ -1491,10 +1491,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['Registro de Tetris en SceneFactory.'],
-    source: commit('5a6dfacd86414c4cdfaa7157b533330f173a3126'),
+    source: commit('9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a'),
   },
   {
-    id: 'c4a9f07',
+    id: '8b2a8b0',
     date: '2026-11-01T21:17:58-05:00',
     title: 'Un gestor compartido para las partículas',
     description:
@@ -1508,10 +1508,10 @@ export const updates: Update[] = [
       'Integración de ParticleManager en EngineContext.',
       'Runner utiliza el gestor para sus partículas de polvo.',
     ],
-    source: commit('c4a9f07058550105c2b82f6f24d507417f919fd4'),
+    source: commit('8b2a8b0bf289ecdb425ba8feefc1a30cfb63f6f8'),
   },
   {
-    id: 'd183e6d',
+    id: '7e98196',
     date: '2026-11-01T20:53:24-05:00',
     title: 'Pausa de escenas sincronizada',
     description: 'El motor coordina el estado de pausa al cambiar el foco o la escena.',
@@ -1521,10 +1521,10 @@ export const updates: Update[] = [
     fixed: ['Sincronización del estado de pausa en Engine.'],
     performance: [],
     architecture: [],
-    source: commit('d183e6ddd6e8e7cd512a3d9ce49f84886d9497c9'),
+    source: commit('7e98196dacb5823c7a50342a93b3e145a3333fae'),
   },
   {
-    id: '548e2df',
+    id: '2737ac5',
     date: '2026-11-01T17:57:20-05:00',
     title: 'Límite de cuadros y ajustes de Runner',
     description:
@@ -1538,10 +1538,10 @@ export const updates: Update[] = [
       'El límite de cuadros permite acotar el trabajo del bucle de renderizado.',
     ],
     architecture: ['EngineConfig y Engine aplican la configuración de tasa de cuadros.'],
-    source: commit('548e2dfafe5a1e6f2a6a097a3f3063ac2bd457f5'),
+    source: commit('2737ac5058b0b2f6db21921f923119ca21d1d181'),
   },
   {
-    id: '7b54814',
+    id: '313d1e8',
     date: '2026-11-01T17:20:57-05:00',
     title: 'Runner encuentra su sonido',
     description: 'La escena incorpora música y efectos asociados a las acciones del personaje.',
@@ -1551,10 +1551,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('7b5481451c9d0149a6d8a14b3bdbde7906e2b9ff'),
+    source: commit('313d1e8f4e94406ba59c6466cba3316412453607'),
   },
   {
-    id: '2672a32',
+    id: '5cb924b',
     date: '2026-11-01T13:59:36-05:00',
     title: 'Una ciudad para Runner',
     description:
@@ -1569,10 +1569,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('2672a328c2e415d6a844872d2c4bbc3954353a58'),
+    source: commit('5cb924b0c1799a5a406fbe40431d08ce425aec38'),
   },
   {
-    id: '87659f4',
+    id: '0f5c6bc',
     date: '2026-11-01T10:11:32-05:00',
     title: 'Primera implementación de Runner',
     description: 'El catálogo de escenas suma un juego de carrera y obstáculos.',
@@ -1582,10 +1582,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('87659f49971e373aa5cb1b790958a8aada86247f'),
+    source: commit('0f5c6bc28d69761e52a30c4f3c5707885203f0f9'),
   },
   {
-    id: '4ce0111',
+    id: 'b5d1e6e',
     date: '2026-10-31T21:21:43-05:00',
     title: 'MineSweeper: lógica sobre una cuadrícula',
     description: 'Una nueva escena incorpora el juego de búsqueda de minas.',
@@ -1595,10 +1595,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('4ce0111354b7761a16fc2ce158e7d4a2cc557828'),
+    source: commit('b5d1e6ea22a38c5a2f4bd250062d8e21082b9ae4'),
   },
   {
-    id: 'eaa5427',
+    id: '5bc35d3',
     date: '2026-10-31T19:44:14-05:00',
     title: 'TicTacToe para dos o contra la máquina',
     description:
@@ -1609,10 +1609,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('eaa54278bc7f2f31265dae96ade3883965f66ea6'),
+    source: commit('5bc35d3e90abba32b1568300f5688dfe42bfba7d'),
   },
   {
-    id: 'c3a1c24',
+    id: '2ffc239',
     date: '2026-10-28T21:08:23-05:00',
     title: 'TicTacToe llega al motor',
     description: 'El tres en raya añade un ejemplo de juego por turnos al proyecto.',
@@ -1622,10 +1622,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('c3a1c24656490780e1bdef1f07f5eb5aaf5175f0'),
+    source: commit('2ffc23991f387b244613ce0afe0105facee4e047'),
   },
   {
-    id: 'a6ec9dd',
+    id: '8fd9b1b',
     date: '2026-10-20T22:24:47-05:00',
     title: 'Memoria, cartas y pares',
     description:
@@ -1636,10 +1636,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('a6ec9dde129bcad84b9113232d8480a28d6f85d3'),
+    source: commit('8fd9b1bf085a9e4649550c31a6dd15f5974ce01d'),
   },
   {
-    id: '206a44c',
+    id: 'd552b27',
     date: '2026-10-13T12:28:30-05:00',
     title: 'Precisión contra el reloj con Clicker',
     description:
@@ -1650,10 +1650,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('206a44c8b8968d9400b7311bd33e8336a26b4536'),
+    source: commit('d552b273f3549b293731d1de899f2157624ca59d'),
   },
   {
-    id: 'cfaebf3',
+    id: '9a4b5fd',
     date: '2026-09-26T22:02:15-05:00',
     title: 'Posprocesado sobre el renderizado 2D',
     description: 'El pipeline gráfico incorpora efectos aplicados a la imagen renderizada.',
@@ -1666,10 +1666,10 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: ['Abstracción Effect e integración de efectos en RenderManager.'],
-    source: commit('cfaebf34920f8f1bd0209080ee0771e677500daa'),
+    source: commit('9a4b5fd5a4d832aec73ca12df30233a222b96c97'),
   },
   {
-    id: '0c5f8f9',
+    id: '6d3a59b',
     date: '2026-09-20T18:47:52-05:00',
     title: 'Bounce, el primer juego',
     description:
@@ -1680,6 +1680,6 @@ export const updates: Update[] = [
     fixed: [],
     performance: [],
     architecture: [],
-    source: commit('0c5f8f9415139d7759537a82b38569b1c260fc4f'),
+    source: commit('6d3a59b3417eb51033129c845feee521244fc585'),
   },
 ];

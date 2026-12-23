@@ -11,7 +11,7 @@ category: 入门
 
 Awesome Engine 是使用 **C++20** 编写、基于 SFML 构建的游戏引擎。其核心把场景与渲染、资源、输入、音频、界面和持久化服务连接起来。AwesomeDemos 中的演示展示了如何通过 C++ 代码使用这些服务。
 
-本文档以公开修订 [提交 `5a9adff`](https://github.com/Arukado01/AwesomeEngine/tree/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52) 为参考。自提交 `a706f69` 起，这九个游戏不再属于引擎，而是组成基于引擎编译的 AwesomeDemos 项目。
+本文档以公开修订 [提交 `e0412a8`](https://github.com/Arukado01/AwesomeEngine/tree/e0412a8fa0ba5af11b1050eeb030f7232996882c) 为参考。自提交 `88783ce` 起，这九个游戏不再属于引擎，而是组成基于引擎编译的 AwesomeDemos 项目。
 
 <span id="lo-que-encontrarás" aria-hidden="true"></span>
 
@@ -54,13 +54,13 @@ Awesome Engine 是使用 **C++20** 编写、基于 SFML 构建的游戏引擎。
 
 仓库包含适用于 **Windows、MinGW、Ninja 和 GDB** 的开发配置。本次审查未验证 Linux、macOS、移动设备或浏览器上的编译和运行情况。仅凭所用库支持这些平台，不能认定整个引擎完全兼容。
 
-引擎代码采用 [MIT 许可证](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/LICENSE.md)。历史记录中的条目对应真实提交，并非虚构的发行版本。
+引擎代码采用 [MIT 许可证](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/LICENSE.md)。历史记录中的条目对应真实提交，并非虚构的发行版本。
 
 <span id="fuentes" aria-hidden="true"></span>
 
 ## 源码参考
 
-- [依赖项与编译选项](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/CMakeLists.txt)。
-- [场景注册](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Source/Scene/ProjectSceneFactory.cpp)。
-- [EngineContext 服务](https://github.com/Arukado01/AwesomeEngine/blob/5a9adff77ebc2a9d86c13f94fa03e0d64a8a2d52/Engine/Include/Core/EngineContext.h)。
-- [移除演示游戏](https://github.com/Arukado01/AwesomeEngine/commit/a706f69fc004d4b9a53a1f00d7688fe926c48964)。
+- [依赖项与编译选项](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/CMakeLists.txt)。
+- [场景注册](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Scene/ProjectSceneFactory.cpp)。
+- [EngineContext 服务](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Include/Core/EngineContext.h)。
+- [移除演示游戏](https://github.com/Arukado01/AwesomeEngine/commit/88783ce87d8877d51773cd222d7f34c0973eb523)。
