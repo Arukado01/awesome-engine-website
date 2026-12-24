@@ -43,6 +43,60 @@ select,
 summary {
   touch-action: manipulation;
 }
+/* The engine's own pointer, as in the engine: its logo tipped like an arrow, clicking with the tip of the A. */
+:root {
+  cursor:
+    url('/images/awesome-engine-cursor.png') 2 2,
+    auto;
+  cursor:
+    -webkit-image-set(
+        url('/images/awesome-engine-cursor.png') 1x,
+        url('/images/awesome-engine-cursor@2x.png') 2x
+      )
+      2 2,
+    auto;
+  cursor:
+    image-set(
+        url('/images/awesome-engine-cursor.png') 1x,
+        url('/images/awesome-engine-cursor@2x.png') 2x
+      )
+      2 2,
+    auto;
+}
+:root[data-theme='light'] {
+  cursor:
+    url('/images/awesome-engine-cursor-dark.png') 2 2,
+    auto;
+  cursor:
+    -webkit-image-set(
+        url('/images/awesome-engine-cursor-dark.png') 1x,
+        url('/images/awesome-engine-cursor-dark@2x.png') 2x
+      )
+      2 2,
+    auto;
+  cursor:
+    image-set(
+        url('/images/awesome-engine-cursor-dark.png') 1x,
+        url('/images/awesome-engine-cursor-dark@2x.png') 2x
+      )
+      2 2,
+    auto;
+}
+/* Text fields keep the I-beam instead of inheriting the logo. */
+input:not(
+    [type='button'],
+    [type='checkbox'],
+    [type='color'],
+    [type='file'],
+    [type='image'],
+    [type='radio'],
+    [type='range'],
+    [type='reset'],
+    [type='submit']
+  ),
+textarea {
+  cursor: text;
+}
 button,
 summary {
   cursor: pointer;

@@ -129,6 +129,43 @@ test('el color móvil guardado se aplica antes de cargar los scripts externos', 
   await expect(page.locator('.site-header')).toHaveCSS('background-color', 'rgb(247, 247, 250)');
 });
 
+test('el cursor es el logo del motor del tono contrario al tema, y enlaces, botones y campos conservan el suyo', async ({
+  page,
+  request,
+}) => {
+  for (const [theme, file] of [
+    ['dark', 'awesome-engine-cursor'],
+    ['light', 'awesome-engine-cursor-dark'],
+  ] as const) {
+    await page.addInitScript((value) => localStorage.setItem('ae-theme', value), theme);
+    await page.goto('/contacto/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    const cursorOf = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((node) => getComputedStyle(node).cursor);
+    for (const selector of ['html', 'main p']) {
+      const cursor = await cursorOf(selector);
+      expect(cursor, theme + ' ' + selector).toContain('/images/' + file + '.png');
+      expect(cursor, theme + ' ' + selector).toContain('/images/' + file + '@2x.png');
+      expect(cursor, theme + ' ' + selector).toMatch(/ 2 2, auto$/);
+      if (theme === 'dark') expect(cursor).not.toContain('cursor-dark');
+    }
+    expect(await cursorOf('main a[href]')).toBe('pointer');
+    expect(await cursorOf('.theme-trigger')).toBe('pointer');
+    expect(await cursorOf('#contact-submit')).toBe('not-allowed');
+    for (const field of ['#name', '#email', '#subject', '#message']) {
+      expect(await cursorOf(field), field).toBe('text');
+    }
+    for (const name of [file + '.png', file + '@2x.png']) {
+      const response = await request.get('/images/' + name);
+      expect(response.status(), name).toBe(200);
+      expect(response.headers()['content-type']).toContain('image/png');
+    }
+  }
+});
+
 test('menú móvil y navegación por teclado', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');

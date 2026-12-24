@@ -6,6 +6,7 @@ import { updates } from '../../src/data/updates';
 // The home page shows the newest entry of the history first.
 const latest = updates[0];
 const commits = [
+  '5833f9c',
   'e0412a8',
   '8c45be5',
   '963d454',

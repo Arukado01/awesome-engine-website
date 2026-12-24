@@ -8,8 +8,8 @@ test('el historial conserva commits únicos, fuentes y fechas descendentes', () 
   assert.deepEqual(
     updates.slice(0, 16).map((u) => u.id),
     [
-      'e0412a8', '8c45be5', '963d454', 'df69bfd', '50c8b55', '45d887d', 'e94a21d', 'dc0657d',
-      'c72c82c', '6f33644', '1f58c8c', '0977f7a', '72e4030', 'b398853', 'a71ef14', 'ae658fd',
+      '5833f9c', 'e0412a8', '8c45be5', '963d454', 'df69bfd', '50c8b55', '45d887d', 'e94a21d',
+      'dc0657d', 'c72c82c', '6f33644', '1f58c8c', '0977f7a', '72e4030', 'b398853', 'a71ef14',
     ],
   );
   assert.equal(new Set(updates.map((u) => u.id)).size, updates.length);

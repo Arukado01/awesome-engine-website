@@ -22,6 +22,7 @@ for (const phrase of [
   'Japonés',
   'Chino simplificado',
   'El idioma se indica en la dirección de cada página. No se guarda como un identificador personal.',
+  'Preparando verificación de seguridad…',
 ])
   phrases.add(phrase);
 mkdirSync('src/i18n/catalogs', { recursive: true });

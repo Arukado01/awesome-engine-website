@@ -140,7 +140,7 @@ test('deployment: idiomas, guías y enlaces de repositorios publicados', async (
       expect(html).toContain('/' + locale + '/docs/');
       expect(html).not.toContain('Herramientas concretas.');
       if (route === '/motor/') {
-        expect((html.match(/class="text-link technology-link"/g) || []).length).toBe(8);
+        expect((html.match(/class="text-link technology-link"/g) || []).length).toBe(10);
         expect(html).toContain('https://github.com/SFML/SFML');
         expect(html).toContain('https://gitlab.kitware.com/cmake/cmake');
       }
@@ -149,6 +149,7 @@ test('deployment: idiomas, guías y enlaces de repositorios publicados', async (
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/en/docs/renderizado/?from=language#views-and-coordinates');
   await page.locator('#language-picker summary').click();
+  await expect(page.locator('#language-search')).toBeFocused();
   await page.locator('#language-search').fill('日本語');
   await expect(page.locator('[data-locale-link]:visible')).toHaveCount(1);
   await page.locator('[data-locale-link="ja"]').click();

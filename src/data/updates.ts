@@ -18,6 +18,24 @@ const commit = (sha: string) => `https://github.com/Arukado01/AwesomeEngine/comm
 /** Agregar nuevas entradas al principio, conservar la fecha y enlazar la evidencia del cambio. */
 export const updates: Update[] = [
   {
+    id: '5833f9c',
+    date: '2026-12-24T09:25:30-05:00',
+    title: 'El editor de cada raíz se enlaza en un segundo',
+    description:
+      'Con LLVM instalado, el juego, el editor y las pruebas de cada raíz se enlazan con ld.lld en lugar de con el enlazador de GCC. En Debug, tras tocar una fuente del motor, el editor de la muestra Luciérnagas se rehace en 8 s en lugar de unos 24 s, porque enlazarlo pasa de unos 17 s a 1 s.',
+    category: 'Rendimiento',
+    status: 'implemented',
+    added: [
+      'La prueba editor.fast_linker comprueba qué enlazador firmó el juego y el editor de una raíz de prueba, con su gemela que falla a propósito.',
+    ],
+    fixed: [],
+    performance: [
+      'Tras el mismo cambio, el juego de la raíz se rehace en 8 s en lugar de 15 s. Sin LLVM, todo se enlaza como antes.',
+    ],
+    architecture: ['AE_FAST_LINKER=OFF vuelve al enlazador de GCC.'],
+    source: commit('5833f9c0f3803c3e87e891b89a0e80bad1ecea29'),
+  },
+  {
     id: 'e0412a8',
     date: '2026-12-22T10:20:38-05:00',
     title: 'Correcciones de la entrega',
