@@ -2,52 +2,46 @@
 
 Auditoría de AwesomeEngine realizada el 1 de noviembre de 2026. Revisión del código: `9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a`.
 
-## Captura principal de Runner
+## Imagen fija de la portada
 
-Origen local:
+`public/images/runner-hero-v2.webp` es la foto `public/media/showcase/runner/screenshots/runner-city.png` en WebP con calidad 90; la genera `scripts/optimize-images.mjs`. La foto es de la carrera de Runner grabada el **25 de diciembre de 2026, hora de Colombia**, a los 4 s de la toma `runner-carrera` (herramienta y procedencia en [CAPTURE.md](CAPTURE.md)). Mide 800 × 800 y muestra al personaje de Runner, obstáculos, la ciudad nocturna y el HUD. Es el mismo instante que el primer cuadro del GIF, así que pasar de la imagen fija a la animación no da saltos. El sitio la usa también al pausar la animación y cuando se prefiere movimiento reducido. No debe rotularse como captura de otra escena, un editor visual o una función nueva del motor.
 
-`Content/Screenshots/Screenshot_20261101_161342_465.png`
-
-Ruta del proyecto original: `D:/Proyectos/SFML/AwesomeEngine/Content/Screenshots/Screenshot_20261101_161342_465.png`.
-
-La imagen es una captura real existente, de 800 × 800 píxeles. Muestra al personaje de Runner, obstáculos, escenario y HUD. Fue inspeccionada durante la auditoría. El directorio de capturas está ignorado por Git en el motor, por lo que la captura no forma parte del commit enlazado. La versión web se copia desde este archivo y puede comprimirse conservando su contenido. De ella sale `public/images/runner-hero.webp`, la imagen fija de la portada. Hasta diciembre de 2026 también se publicaba como `runner-gameplay.png` en el showcase; esa ruta guarda ahora una foto de las tomas nuevas, así que `scripts/optimize-images.mjs` ya no reproduce la imagen fija publicada. No debe rotularse como captura de otra escena, un editor visual o una función nueva del motor.
+Sustituye a `runner-hero.webp`, que salía de una captura de noviembre (`Content/Screenshots/Screenshot_20261101_161342_465.png` del motor, revisada en la auditoría) y sigue en la historia de Git.
 
 Atribución sugerida: «Runner · captura real de Awesome Engine. Carlos Cortina, 2026».
 
 ## GIF de Runner en la portada
 
-Creado y ajustado el **2 de noviembre de 2026, hora de Colombia**, a partir de gameplay auténtico. El usuario pidió **8,5 segundos por ciclo** y una unión suave entre final e inicio. Se montaron dos fragmentos distintos de la grabación real, con fundidos breves; no se generaron imágenes con IA ni se recreó el juego.
+Rehecho el **25 de diciembre de 2026, hora de Colombia**, con la misma toma que la imagen fija. Conserva lo que pidió el usuario en noviembre: **8,5 segundos por ciclo** y una unión suave entre final e inicio. Ahora es un solo tramo continuo de la partida, con un fundido de medio segundo en el punto de bucle; no se generaron imágenes con IA ni se recreó el juego.
 
-- Archivo publicado: `public/images/runner-hero-loop-8-5s.gif`. El nombre nuevo evita reutilizar en caché las versiones anteriores más cortas.
-- Fuente: la versión de noviembre de `public/media/showcase/runner/videos/runner-gameplay.mp4`, fragmento **A: 00:00.800–00:06.300** (5,5 s) y fragmento **B: 00:09.500–00:13.500** (4 s). Ambos corresponden a los mismos intervalos de `.capture-work/runner-overview-master.mp4`, en la primera toma de aquel montaje. En diciembre de 2026 ese MP4 pasó a ser una toma nueva; el GIF no cambió. Tomas y procedimiento en [CAPTURE.md](CAPTURE.md).
-- Se revisaron las tres tomas originales de Runner y no se encontró un tramo continuo suficientemente largo sin derrota. Esta versión es un **montaje de dos momentos reales**, no una partida continua ni la duplicación del GIF anterior. Muestra carrera, salto, obstáculos, ciudad nocturna y HUD; excluye pantallas de derrota, escritorio y ventanas externas.
+- Archivo publicado: `public/images/runner-hero-loop-v2.gif`. El nombre cambia para que nadie vea la versión anterior desde la caché: las imágenes se guardan un día (`firebase.json`).
+- Fuente: `public/media/showcase/runner/videos/runner-gameplay.mp4`, tramo **00:03.500–00:12.500** (9 s). Ese MP4 son los primeros 34,6 s de la toma, sin cortes. El tramo muestra carrera, saltos, obstáculos, ciudad nocturna y HUD; el primer choque llega a los 32 s, fuera del tramo.
 - Lienzo: **800 × 800**, sin reescalar. Salida: **102 fotogramas a 12 FPS nominales**, **8500 ms exactos por ciclo** y repetición infinita (extensión NETSCAPE2.0, loop 0).
-- La velocidad y el sentido de avance se conservan. Pasar a 12 FPS descarta cuadros de la grabación, sin ralentizar ni acelerar el gameplay. Dos solapamientos de 0,5 s reducen los 9,5 s de material seleccionado a los 8,5 s solicitados.
+- La velocidad y el sentido de avance se conservan. Pasar a 12 FPS descarta cuadros de la grabación, sin ralentizar ni acelerar el gameplay. El fundido de 0,5 s reduce los 9 s del tramo a los 8,5 s del ciclo.
 
-La edición usa índices base cero a 12 FPS. A contiene 66 cuadros y B contiene 48. La secuencia de salida es:
+La edición usa índices base cero a 12 FPS. El tramo A contiene 108 cuadros. La secuencia de salida es:
 
 | Tramo | Fotogramas fuente | Cuadros de salida | Duración |
 |---|---|---:|---:|
-| Centro de A | A 6–59 | 54 | 4,5 s |
-| Fundido A → B | A 60–65 con B 0–5 | 6 | 0,5 s |
-| Centro de B | B 6–41 | 36 | 3 s |
-| Fundido B → A | B 42–47 con A 0–5 | 6 | 0,5 s |
+| Carrera | A 6–101 | 96 | 8 s |
+| Fundido final → inicio | A 102–107 con A 0–5 | 6 | 0,5 s |
 
-En cada fundido, el peso del fragmento entrante es `alpha = min(2,4 × t, 1)`, con tiempo local `t = 0, 1/12, …, 5/12` segundos. Pasa del cuadro saliente puro al entrante puro. El último cuadro del ciclo corresponde a A 5; al repetir continúa con A 6. No hay reversa, cuadro de parada ni duplicación del límite. Los fundidos son una edición visible, no una escena naturalmente periódica.
+En el fundido, el peso del inicio es `alpha = min(2,4 × t, 1)`, con tiempo local `t = 0, 1/12, …, 5/12` segundos: pasa del final puro al inicio puro. El último cuadro del ciclo es A 5; al repetir continúa con A 6, el cuadro del segundo 4 de la toma. No hay reversa, cuadro de parada ni duplicación del límite. El fundido es una edición visible, no una escena naturalmente periódica.
 
-- Optimización: paleta de 64 colores, sin dithering y codificación de diferencias. No se reescala ni se reconstruye movimiento. Las demoras de 80/90 ms del GIF suman exactamente **8500 ms**, sin parchear el último cuadro. Solo se mezclan los extremos durante los fundidos; no se cambia la lógica del juego.
-- Tamaño: **18.124.532 bytes** (17,29 MiB). Se conserva la resolución nativa y la legibilidad del arte; la paleta reducida puede introducir bandas suaves en el cielo oscuro.
-- La imagen estática `public/images/runner-hero.webp` y los videos originales se conservan. El sitio usa la imagen estática al pausar o respetar una preferencia de movimiento reducido.
+- Optimización: paleta de 64 colores, sin dithering y codificación de diferencias. No se reescala ni se reconstruye movimiento. Las demoras de 80/90 ms del GIF suman exactamente **8500 ms**.
+- Tamaño: **17.830.524 bytes** (17,00 MiB). Se conserva la resolución nativa y la legibilidad del arte; la paleta reducida puede introducir bandas suaves en el cielo oscuro.
 
-Se inspeccionaron hojas de los fragmentos originales, el ciclo completo y los ocho últimos cuadros seguidos de los ocho primeros. El GIF se decodificó completo sin errores y se verificaron dimensiones, cantidad de cuadros, demoras y extensión de repetición.
+Se inspeccionaron hojas del ciclo completo y de los ocho últimos cuadros seguidos de los ocho primeros. El GIF se decodificó completo sin errores y se verificaron dimensiones, cantidad de cuadros, demoras y extensión de repetición.
 
-Comando reproducible desde la raíz del sitio (FFmpeg 8.1.1). Lee el MP4 de noviembre; como esa ruta guarda ahora otro video, para repetir el GIF hay que leer en su lugar `.capture-work/runner-overview-master.mp4`, que tiene los mismos intervalos. El resultado es equivalente, aunque no idéntico byte a byte:
+Sustituye al GIF de noviembre (`runner-hero-loop-8-5s.gif`), un montaje de dos fragmentos de las tomas de entonces que sigue en la historia de Git.
+
+Comando reproducible desde la raíz del sitio (FFmpeg 8.1.1):
 
 ```powershell
 $loopFilter = @"
-[0:v]fps=12,trim=end_frame=66,setpts=N/(12*TB),split=3[ahs][ams][ats];[ahs]trim=end_frame=6,setpts=PTS-STARTPTS[ah];[ams]trim=start_frame=6:end_frame=60,setpts=PTS-STARTPTS[am];[ats]trim=start_frame=60:end_frame=66,setpts=PTS-STARTPTS[at];[1:v]fps=12,trim=end_frame=48,setpts=N/(12*TB),split=3[bhs][bms][bts];[bhs]trim=end_frame=6,setpts=PTS-STARTPTS[bh];[bms]trim=start_frame=6:end_frame=42,setpts=PTS-STARTPTS[bm];[bts]trim=start_frame=42:end_frame=48,setpts=PTS-STARTPTS[bt];[at][bh]blend=all_expr='A*(1-min(T*2.4,1))+B*min(T*2.4,1)':shortest=1[ab];[bt][ah]blend=all_expr='A*(1-min(T*2.4,1))+B*min(T*2.4,1)':shortest=1[ba];[am][ab][bm][ba]concat=n=4:v=1:a=0,setpts=N/(12*TB),split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle
+[0:v]fps=12,trim=end_frame=108,setpts=N/(12*TB),split=3[hs][ms][ts];[hs]trim=end_frame=6,setpts=PTS-STARTPTS[h];[ms]trim=start_frame=6:end_frame=102,setpts=PTS-STARTPTS[m];[ts]trim=start_frame=102:end_frame=108,setpts=PTS-STARTPTS[t];[t][h]blend=all_expr='A*(1-min(T*2.4,1))+B*min(T*2.4,1)':shortest=1[x];[m][x]concat=n=2:v=1:a=0,setpts=N/(12*TB),split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle
 "@
-ffmpeg -hide_banner -loglevel error -y -ss 0.8 -t 5.5 -i public/media/showcase/runner/videos/runner-gameplay.mp4 -ss 9.5 -t 4 -i public/media/showcase/runner/videos/runner-gameplay.mp4 -filter_complex $loopFilter -loop 0 public/images/runner-hero-loop-8-5s.gif
+ffmpeg -hide_banner -loglevel error -y -ss 3.5 -t 9 -i public/media/showcase/runner/videos/runner-gameplay.mp4 -filter_complex $loopFilter -loop 0 public/images/runner-hero-loop-v2.gif
 ```
 
 ## Otros recursos existentes

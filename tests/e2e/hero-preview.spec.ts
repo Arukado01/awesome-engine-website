@@ -10,7 +10,7 @@ for (const width of [390, 1440]) {
     const preview = page.locator('#runner-preview');
     const toggle = page.locator('.hero-motion-toggle');
     await preview.scrollIntoViewIfNeeded();
-    await expect(preview).toHaveAttribute('src', '/images/runner-hero-loop-8-5s.gif');
+    await expect(preview).toHaveAttribute('src', '/images/runner-hero-loop-v2.gif');
     await expect
       .poll(() =>
         preview.evaluate(
@@ -24,23 +24,23 @@ for (const width of [390, 1440]) {
     expect(Math.abs(bounds!.width - bounds!.height)).toBeLessThanOrEqual(1);
     await expect(toggle).toHaveAccessibleName('Pausar animaci√≥n de Runner');
     await toggle.click();
-    await expect(preview).toHaveAttribute('src', '/images/runner-hero.webp');
+    await expect(preview).toHaveAttribute('src', '/images/runner-hero-v2.webp');
     await expect(toggle).toHaveAccessibleName('Reproducir animaci√≥n de Runner');
     await toggle.click();
-    await expect(preview).toHaveAttribute('src', '/images/runner-hero-loop-8-5s.gif');
+    await expect(preview).toHaveAttribute('src', '/images/runner-hero-loop-v2.gif');
     await page.locator('footer').scrollIntoViewIfNeeded();
-    await expect(preview).toHaveAttribute('src', '/images/runner-hero.webp');
+    await expect(preview).toHaveAttribute('src', '/images/runner-hero-v2.webp');
     await preview.scrollIntoViewIfNeeded();
-    await expect(preview).toHaveAttribute('src', '/images/runner-hero-loop-8-5s.gif');
+    await expect(preview).toHaveAttribute('src', '/images/runner-hero-loop-v2.gif');
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await expect(preview).toHaveAttribute('src', '/images/runner-hero.webp');
+    await expect(preview).toHaveAttribute('src', '/images/runner-hero-v2.webp');
     await expect(toggle).toHaveAccessibleName('Reproducir animaci√≥n de Runner');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await expect(preview).toHaveAttribute('src', '/images/runner-hero-loop-8-5s.gif');
+    await expect(preview).toHaveAttribute('src', '/images/runner-hero-loop-v2.gif');
     await toggle.click();
     await page.locator('footer').scrollIntoViewIfNeeded();
     await preview.scrollIntoViewIfNeeded();
-    await expect(preview).toHaveAttribute('src', '/images/runner-hero.webp');
+    await expect(preview).toHaveAttribute('src', '/images/runner-hero-v2.webp');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
       true,
     );
@@ -52,7 +52,7 @@ test('el movimiento reducido evita descargar el GIF y permite reproducirlo expl√
 }) => {
   const animationRequests: string[] = [];
   page.on('request', (request) => {
-    if (request.url().endsWith('/runner-hero-loop-8-5s.gif')) animationRequests.push(request.url());
+    if (request.url().endsWith('/runner-hero-loop-v2.gif')) animationRequests.push(request.url());
   });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/en/');
@@ -60,10 +60,10 @@ test('el movimiento reducido evita descargar el GIF y permite reproducirlo expl√
   const toggle = page.locator('.hero-motion-toggle');
   await preview.scrollIntoViewIfNeeded();
   await expect(toggle).toBeVisible();
-  await expect(preview).toHaveAttribute('src', '/images/runner-hero.webp');
+  await expect(preview).toHaveAttribute('src', '/images/runner-hero-v2.webp');
   await expect(toggle).toHaveAccessibleName('Play Runner animation');
   expect(animationRequests).toEqual([]);
   await toggle.click();
-  await expect(preview).toHaveAttribute('src', '/images/runner-hero-loop-8-5s.gif');
+  await expect(preview).toHaveAttribute('src', '/images/runner-hero-loop-v2.gif');
   await expect(toggle).toHaveAccessibleName('Pause Runner animation');
 });

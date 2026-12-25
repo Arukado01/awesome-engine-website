@@ -1,8 +1,8 @@
 import { Buffer } from 'node:buffer';
 import sharp from 'sharp';
-await sharp('public/media/showcase/runner/screenshots/runner-gameplay.png')
+await sharp('public/media/showcase/runner/screenshots/runner-city.png')
   .webp({ quality: 90 })
-  .toFile('public/images/runner-hero.webp');
+  .toFile('public/images/runner-hero-v2.webp');
 await sharp('public/images/awesome-engine-mark.svg')
   .resize(512, 512)
   .png()

@@ -64,6 +64,10 @@ La página del motor muestra cuatro capturas del editor de AwesomeEngine, en `pu
 - `editor-plaguefront.png` y `editor-depuracion.png`: Plaguefront en la vista de juego y con el panel de recursos.
 - `editor-niveles.png` y `editor-luciernagas.png`: Luciérnagas, de AwesomeLevels, en el editor de niveles (nivel Prado) y en la vista de juego.
 
+### Portada del sitio
+
+La portada usa la misma carrera de Runner: `public/images/runner-hero-v2.webp` es la foto `runner-city.png`, y `public/images/runner-hero-loop-v2.gif` recorre de 3,5 a 12,5 s de `runner-gameplay.mp4`, con un fundido en el punto de bucle. El detalle y el comando están en [ASSETS.md](ASSETS.md).
+
 ## Procedimiento reproducible
 
 1. Compilar cada juego en Release con el contenido de su revisión y el motor de la tabla, y añadir las herramientas de captura desde fuera de su repositorio.
@@ -86,6 +90,6 @@ La primera toma de «Los tres pasos» abrió «La frontera gris»: la herramient
 
 En la Cacería, reponer la salud no evita un daño que mata en una sola imagen. Por eso el video usa solo los tramos con el agente vivo. La toma del derribo de noTrace se repitió hasta que el guardia quedó sometido.
 
-Las tomas de noviembre de 2026 (Runner a 800 × 800 y Plaguefront a 1440 × 900, grabadas con gdigrab desde la ventana de cada juego) ya no se publican. Sus originales siguen fuera de Git, en `.capture-work/`; el GIF de la portada del sitio sale de ellas, como explica [ASSETS.md](ASSETS.md).
+Las tomas de noviembre de 2026 (Runner a 800 × 800 y Plaguefront a 1440 × 900, grabadas con gdigrab desde la ventana de cada juego) ya no se publican. Sus originales siguen fuera de Git, en `.capture-work/`.
 
 La licencia y procedencia de arte se documentan en [ASSETS.md](ASSETS.md). La presencia de una captura no amplía las capacidades del motor base: Plaguefront y noTrace contienen sistemas propios de cada juego que no deben anunciarse como managers generales de AwesomeEngine.
