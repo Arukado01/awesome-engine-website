@@ -24,7 +24,7 @@
     "@fontsource-variable/space-grotesk": "^5.3.0",
     "@fontsource/jersey-10": "^5.3.0",
     "astro": "^7.4.4",
-    "parse5": "8.1.0"
+    "parse5": "8.1.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -41,6 +41,15 @@
     "typescript-eslint": "^8.72.1"
   },
   "overrides": {
-    "minimatch": "^11.0.3"
+    "minimatch": "^11.0.3",
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
+  },
+  "resolutions": {
+    "minimatch": "^11.0.3",
+    "svgo/css-select": "^7.0.0",
+    "svgo/css-what": "^8.1.0"
   }
 }

@@ -118,7 +118,7 @@ firebase emulators:start --config firebase.functions.json --only functions,fires
 
 Endpoint local: `http://127.0.0.1:5001/demo-awesome-engine/us-central1/contact`. El prefijo `demo-` evita usar por accidente servicios Firebase reales, pero SMTP/Turnstile siguen siendo externos si se aportan credenciales reales. Las pruebas unitarias no hacen estas llamadas.
 
-Se fijan transitoriamente `glob` 14.0.3 y `minimatch` 11.0.3 mediante `overrides` para corregir vulnerabilidades transitivas en Google Cloud y las herramientas de lint. Revisar los overrides al actualizar dependencias y conservar el lockfile.
+Se fijan transitoriamente `glob` 14.0.9 y `minimatch` 11.0.23 mediante `overrides` para corregir vulnerabilidades transitivas en Google Cloud y las herramientas de lint. Revisar los overrides al actualizar dependencias y conservar el lockfile.
 
 ## Activación y verificación final
 

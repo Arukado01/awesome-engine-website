@@ -23,13 +23,13 @@
   "devDependencies": {
     "@types/node": "^22.19.0",
     "@types/nodemailer": "8.0.2",
-    "eslint": "10.14.0",
+    "eslint": "10.17.0",
     "tsx": "^4.20.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "8.72.1"
+    "typescript-eslint": "8.77.0"
   },
   "overrides": {
-    "glob": "14.0.3",
-    "minimatch": "11.0.3"
+    "glob": "14.0.9",
+    "minimatch": "11.0.23"
   }
 }

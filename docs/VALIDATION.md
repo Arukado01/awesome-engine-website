@@ -42,6 +42,8 @@ La función `contact` está desplegada con los secretos configurados y el domini
 
 Los videos no contienen audio: las herramientas de captura graban sin sonido. Mantienen las dimensiones nativas: 800 × 800 en Runner y 1920 × 1080 en Plaguefront y noTrace. Procedencia y límites: [CAPTURE.md](CAPTURE.md).
 
+`package.json` fuerza versiones corregidas de dependencias transitivas que no tienen arreglo dentro de su rango: `minimatch` y, solo bajo `svgo`, `css-select` 7 y `css-what` 8.1 (svgo 4.1.0, la última, aún pide `css-select` 6). Lo hace con `overrides` para npm y con `resolutions` para Yarn. Con Yarn, `yarn npm audit` sigue marcando `tar` 7: lo arrastra `node-gyp`, que Yarn añade por su cuenta a `fsevents`, un paquete opcional solo para macOS que trae binarios ya compilados. No hay versión corregida dentro de su rango, y npm, el gestor de la CI, no lo instala.
+
 El usuario eligió el logo A del sitio y autorizó sustituir al finalizar únicamente `Content/Textures/icon.png` del motor por su PNG transparente. El icono anterior se respalda en `.capture-work/originals/engine-icon-original.png`. No se modifican lógica, configuración ni cambios locales previos de los videojuegos.
 
 La primera prueba de PR detectó un runner con Node 22.23.3, inferior al mínimo real de Astro. Se corrigió fijando Node 22.23.4 en .nvmrc y haciendo que todos los jobs lean ese archivo; esa es la versión que aprobó el primer despliegue. No se redujo la versión mínima ni se omitió TypeScript.
