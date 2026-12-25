@@ -74,7 +74,7 @@ test('deployment: temas persistentes y menú móvil bajo los headers públicos',
   ).toBeTruthy();
 });
 
-test('deployment: galería y cuatro videos se sirven y reproducen desde Hosting', async ({
+test('deployment: galería y seis videos se sirven y reproducen desde Hosting', async ({
   page,
 }) => {
   await page.goto('/showcase/');
@@ -84,7 +84,7 @@ test('deployment: galería y cuatro videos se sirven y reproducen desde Hosting'
   await expect(page.locator('#gallery-count')).toContainText('2 /');
   await page.keyboard.press('Escape');
   const videos = page.locator('video');
-  await expect(videos).toHaveCount(4);
+  await expect(videos).toHaveCount(6);
   for (const video of await videos.all()) {
     await video.scrollIntoViewIfNeeded();
     await video.evaluate(async (node) => {

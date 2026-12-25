@@ -10,7 +10,7 @@ Origen local:
 
 Ruta del proyecto original: `D:/Proyectos/SFML/AwesomeEngine/Content/Screenshots/Screenshot_20261101_161342_465.png`.
 
-La imagen es una captura real existente, de 800 × 800 píxeles. Muestra al personaje de Runner, obstáculos, escenario y HUD. Fue inspeccionada durante la auditoría. El directorio de capturas está ignorado por Git en el motor, por lo que la captura no forma parte del commit enlazado. La versión web se copia desde este archivo y puede comprimirse conservando su contenido. No debe rotularse como captura de otra escena, un editor visual o una función nueva del motor.
+La imagen es una captura real existente, de 800 × 800 píxeles. Muestra al personaje de Runner, obstáculos, escenario y HUD. Fue inspeccionada durante la auditoría. El directorio de capturas está ignorado por Git en el motor, por lo que la captura no forma parte del commit enlazado. La versión web se copia desde este archivo y puede comprimirse conservando su contenido. De ella sale `public/images/runner-hero.webp`, la imagen fija de la portada. Hasta diciembre de 2026 también se publicaba como `runner-gameplay.png` en el showcase; esa ruta guarda ahora una foto de las tomas nuevas, así que `scripts/optimize-images.mjs` ya no reproduce la imagen fija publicada. No debe rotularse como captura de otra escena, un editor visual o una función nueva del motor.
 
 Atribución sugerida: «Runner · captura real de Awesome Engine. Carlos Cortina, 2026».
 
@@ -19,7 +19,7 @@ Atribución sugerida: «Runner · captura real de Awesome Engine. Carlos Cortina
 Creado y ajustado el **2 de noviembre de 2026, hora de Colombia**, a partir de gameplay auténtico. El usuario pidió **8,5 segundos por ciclo** y una unión suave entre final e inicio. Se montaron dos fragmentos distintos de la grabación real, con fundidos breves; no se generaron imágenes con IA ni se recreó el juego.
 
 - Archivo publicado: `public/images/runner-hero-loop-8-5s.gif`. El nombre nuevo evita reutilizar en caché las versiones anteriores más cortas.
-- Fuente: `public/media/showcase/runner/videos/runner-gameplay.mp4`, fragmento **A: 00:00.800–00:06.300** (5,5 s) y fragmento **B: 00:09.500–00:13.500** (4 s). Ambos corresponden a los mismos intervalos de `.capture-work/runner-overview-master.mp4`, en la primera toma del montaje publicado. Procedimiento y revisión del juego en [CAPTURE.md](CAPTURE.md).
+- Fuente: la versión de noviembre de `public/media/showcase/runner/videos/runner-gameplay.mp4`, fragmento **A: 00:00.800–00:06.300** (5,5 s) y fragmento **B: 00:09.500–00:13.500** (4 s). Ambos corresponden a los mismos intervalos de `.capture-work/runner-overview-master.mp4`, en la primera toma de aquel montaje. En diciembre de 2026 ese MP4 pasó a ser una toma nueva; el GIF no cambió. Tomas y procedimiento en [CAPTURE.md](CAPTURE.md).
 - Se revisaron las tres tomas originales de Runner y no se encontró un tramo continuo suficientemente largo sin derrota. Esta versión es un **montaje de dos momentos reales**, no una partida continua ni la duplicación del GIF anterior. Muestra carrera, salto, obstáculos, ciudad nocturna y HUD; excluye pantallas de derrota, escritorio y ventanas externas.
 - Lienzo: **800 × 800**, sin reescalar. Salida: **102 fotogramas a 12 FPS nominales**, **8500 ms exactos por ciclo** y repetición infinita (extensión NETSCAPE2.0, loop 0).
 - La velocidad y el sentido de avance se conservan. Pasar a 12 FPS descarta cuadros de la grabación, sin ralentizar ni acelerar el gameplay. Dos solapamientos de 0,5 s reducen los 9,5 s de material seleccionado a los 8,5 s solicitados.
@@ -41,7 +41,7 @@ En cada fundido, el peso del fragmento entrante es `alpha = min(2,4 × t, 1)`, c
 
 Se inspeccionaron hojas de los fragmentos originales, el ciclo completo y los ocho últimos cuadros seguidos de los ocho primeros. El GIF se decodificó completo sin errores y se verificaron dimensiones, cantidad de cuadros, demoras y extensión de repetición.
 
-Comando reproducible desde la raíz del sitio (FFmpeg 8.1.1):
+Comando reproducible desde la raíz del sitio (FFmpeg 8.1.1). Lee el MP4 de noviembre; como esa ruta guarda ahora otro video, para repetir el GIF hay que leer en su lugar `.capture-work/runner-overview-master.mp4`, que tiene los mismos intervalos. El resultado es equivalente, aunque no idéntico byte a byte:
 
 ```powershell
 $loopFilter = @"
@@ -56,7 +56,7 @@ ffmpeg -hide_banner -loglevel error -y -ss 0.8 -t 5.5 -i public/media/showcase/r
 - `Build/RunnerTikTokPreview.png`: composición promocional preexistente con imagen del juego y textos añadidos. No es una captura íntegra de la ventana.
 - `Content/Textures/Runner*.png`: recursos usados por la escena Runner. Su incorporación está registrada en el commit `5cb924b0c1799a5a406fbe40431d08ce425aec38`.
 
-La presencia de estos archivos en el motor no implica que todos estén incluidos en el sitio. Después de la auditoría inicial se grabaron ejecuciones reales de Runner y Plaguefront; los originales, el procedimiento y los cuatro MP4 publicados se documentan en [CAPTURE.md](CAPTURE.md).
+La presencia de estos archivos en el motor no implica que todos estén incluidos en el sitio. Después de la auditoría inicial se grabaron ejecuciones reales de Runner y Plaguefront. En diciembre de 2026 se grabaron de nuevo, junto con noTrace y el editor del motor; las revisiones, el procedimiento y los seis MP4 publicados se documentan en [CAPTURE.md](CAPTURE.md). El arte que muestran es el de cada juego y viaja en su repositorio.
 
 ## Licencias y alcance
 

@@ -65,11 +65,21 @@ test('manifest multimedia: solo archivos reales, rutas seguras y duraciones soli
   const entries = JSON.parse(
     readFileSync('src/data/showcase-media.json', 'utf8').replace(/^\uFEFF/, ''),
   );
+  assert.deepEqual(
+    entries.map((g) => g.id),
+    ['runner', 'plagetale', 'notrace'],
+  );
+  assert.deepEqual(
+    Object.fromEntries(entries.filter((g) => g.store).map((g) => [g.id, g.store])),
+    {
+      plagetale: 'https://arukado01.itch.io/plaguefront',
+      notrace: 'https://arukado01.itch.io/leave-no-trace',
+    },
+  );
   for (const g of entries) {
-    assert.ok(['runner', 'plagetale'].includes(g.id));
     assert.ok(g.screenshots.length >= 1);
     for (const s of g.screenshots) {
-      assert.match(s.src, /^\/media\/showcase\/(runner|plagetale)\/screenshots\/[\w-]+\.png$/);
+      assert.match(s.src, /^\/media\/showcase\/(runner|plagetale|notrace)\/screenshots\/[\w-]+\.png$/);
       assert.ok(existsSync(`public${s.src}`));
       assert.ok(s.alt && s.title);
     }

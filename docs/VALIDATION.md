@@ -14,7 +14,7 @@ El sitio es independiente del motor. La referencia técnica auditada es `9a3f177
 | Interacciones              | Menú móvil, teclado, filtros, búsquedas, estados vacíos, 404, temas claro/oscuro/sistema y persistencia.                                                          |
 | Accesibilidad              | Axe con WCAG 2 A/AA y 2.1 A/AA, siete rutas en claro y oscuro, sin infracciones detectadas. No equivale a una certificación de accesibilidad.                     |
 | Contacto                   | Ocho pruebas de navegador con respuestas controladas verifican validación, éxito condicionado, error, timeout, CAPTCHA e idempotencia.                            |
-| Medios                     | Diez capturas PNG y cuatro videos H.264; ffprobe y decodificación completa sin errores. Reproducción en escritorio, 390 px y 768 px; galerías con foco y teclado. |
+| Medios                     | Quince capturas PNG y seis videos H.264; ffprobe y decodificación completa sin errores. Reproducción en escritorio, 390 px y 768 px; galerías con foco y teclado. |
 | Dependencias               | npm audit sin vulnerabilidades conocidas en frontend y backend durante la entrega.                                                                                |
 | Privacidad del repositorio | Sin secretos, credenciales, .env reales, ejecutables del motor ni originales privados de grabación versionados.                                                   |
 
@@ -40,7 +40,7 @@ Las imágenes tienen dimensiones explícitas, el hero usa WebP, las fuentes se s
 
 La función `contact` está desplegada con los secretos configurados y el dominio personalizado autorizado. Sus pruebas automatizadas no envían correo real; el propietario confirmó la recepción tanto del correo principal como de la copia al remitente en una prueba de extremo a extremo el 2 de noviembre de 2026. Ver [CONTACT.md](CONTACT.md) y [DEPLOYMENT.md](DEPLOYMENT.md).
 
-Los videos no contienen audio: el entorno no expuso un dispositivo de captura de audio. Mantienen las dimensiones nativas, 800 × 800 en Runner y 1440 × 900 en Plaguefront. Procedencia y límites: [CAPTURE.md](CAPTURE.md).
+Los videos no contienen audio: las herramientas de captura graban sin sonido. Mantienen las dimensiones nativas: 800 × 800 en Runner y 1920 × 1080 en Plaguefront y noTrace. Procedencia y límites: [CAPTURE.md](CAPTURE.md).
 
 El usuario eligió el logo A del sitio y autorizó sustituir al finalizar únicamente `Content/Textures/icon.png` del motor por su PNG transparente. El icono anterior se respalda en `.capture-work/originals/engine-icon-original.png`. No se modifican lógica, configuración ni cambios locales previos de los videojuegos.
 

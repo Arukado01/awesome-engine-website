@@ -246,7 +246,17 @@ for (const theme of ['light', 'dark'])
       ).toEqual([]);
     }
   });
-test('galerías accesibles y cuatro videos reales se pueden reproducir', async ({ page }) => {
+test('el showcase enlaza las páginas de itch.io de Plaguefront y noTrace', async ({ page }) => {
+  await page.goto('/showcase/');
+  await expect(
+    page.locator('#plagetale a[href="https://arukado01.itch.io/plaguefront"]'),
+  ).toHaveText(/Descargar en itch\.io/);
+  await expect(
+    page.locator('#notrace a[href="https://arukado01.itch.io/leave-no-trace"]'),
+  ).toHaveText(/Descargar en itch\.io/);
+  await expect(page.locator('a[href*="itch.io"]')).toHaveCount(2);
+});
+test('galerías accesibles y seis videos reales se pueden reproducir', async ({ page }) => {
   await page.goto('/showcase/');
   const triggers = page.locator('[data-gallery]');
   expect(await triggers.count()).toBeGreaterThanOrEqual(4);
@@ -259,7 +269,7 @@ test('galerías accesibles y cuatro videos reales se pueden reproducir', async (
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(triggers.first()).toBeFocused();
   const videos = page.locator('video');
-  await expect(videos).toHaveCount(4);
+  await expect(videos).toHaveCount(6);
   for (const video of await videos.all()) {
     await video.scrollIntoViewIfNeeded();
     await video.evaluate(async (v) => {

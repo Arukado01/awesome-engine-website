@@ -86,6 +86,29 @@ const systems = [
     '/evolucion/#840273f',
   ],
 ];
+// Real editor captures with two projects that use the engine.
+const editorShots = [
+  {
+    src: '/media/editor/editor-plaguefront.png',
+    title: 'Plaguefront en la vista de juego',
+    alt: 'Editor real de Awesome Engine con Plaguefront abierto: su portada en la vista de juego y el panel del mapa con el tablero hexagonal.',
+  },
+  {
+    src: '/media/editor/editor-niveles.png',
+    title: 'Editor de niveles',
+    alt: 'Editor de niveles real de Awesome Engine con el nivel Prado de Luciérnagas: jerarquía, cámara, luciérnagas e inspector.',
+  },
+  {
+    src: '/media/editor/editor-depuracion.png',
+    title: 'Depuración y recursos',
+    alt: 'Editor real de Awesome Engine con Plaguefront en marcha y el panel de recursos con las texturas que cargó el juego.',
+  },
+  {
+    src: '/media/editor/editor-luciernagas.png',
+    title: 'Luciérnagas, de AwesomeLevels',
+    alt: 'Editor real de Awesome Engine con Luciérnagas en la vista de juego y los detalles de su proyecto.',
+  },
+];
 ---
 
 <Base
@@ -246,6 +269,33 @@ const systems = [
       </div>
     </div>
   </section>
+  <section class="section container editor-section" id="editor">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">El editor en acción</span>
+        <h2>Proyectos reales, abiertos en el editor.</h2>
+      </div>
+      <p>
+        Capturas del editor del motor con Plaguefront y con Luciérnagas, de AwesomeLevels: la vista
+        de juego, el panel de recursos y el editor de niveles.
+      </p>
+    </div>
+    <div class="editor-shots">
+      {editorShots.map((shot) => (
+        <figure>
+          <img
+            src={shot.src}
+            alt={shot.alt}
+            width="1600"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>{shot.title}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
   <section class="section tech-section" id="tecnologias">
     <div class="container">
       <div class="section-heading">
@@ -343,6 +393,27 @@ const systems = [
   .tech-section {
     border-block: 1px solid var(--border);
     background: var(--surface);
+  }
+  .editor-shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 0.5rem + 2vw, 2rem);
+  }
+  .editor-shots figure {
+    margin: 0;
+  }
+  .editor-shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+  }
+  .editor-shots figcaption {
+    margin-top: 0.625rem;
+    color: var(--muted);
+    font-size: var(--text-sm);
   }
   .system-row {
     display: grid;
@@ -572,6 +643,9 @@ const systems = [
       text-align: left;
     }
     .technology-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .editor-shots {
       grid-template-columns: minmax(0, 1fr);
     }
   }

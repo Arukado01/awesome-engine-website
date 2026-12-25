@@ -11,12 +11,12 @@
       "Colisiones",
       "Entrada y audio"
     ],
-    "source": "https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Games/Source/Runner.cpp",
+    "source": "https://github.com/Arukado01/AwesomeDemos/blob/d9621ec9f2ab9792eebb4f41e2d3c3a817bea990/Games/Source/Runner.cpp",
     "screenshots": [
       {
         "src": "/media/showcase/runner/screenshots/runner-jump.png",
         "title": "Salto entre obstáculos",
-        "alt": "Fotograma real de Runner con el personaje saltando sobre una plataforma y un obstáculo aéreo naranja."
+        "alt": "Fotograma real de Runner con el personaje en pleno salto sobre un obstáculo del suelo."
       },
       {
         "src": "/media/showcase/runner/screenshots/runner-city.png",
@@ -26,7 +26,7 @@
       {
         "src": "/media/showcase/runner/screenshots/runner-gameplay.png",
         "title": "Obstáculos aéreos",
-        "alt": "Captura real de Runner con dos obstáculos naranjas sobre el recorrido y edificios en varias capas."
+        "alt": "Captura real de Runner con el personaje deslizándose bajo un obstáculo aéreo naranja."
       },
       {
         "src": "/media/showcase/runner/screenshots/runner-obstacles.png",
@@ -36,7 +36,7 @@
       {
         "src": "/media/showcase/runner/screenshots/runner-gameover.png",
         "title": "Fin de partida y reinicio",
-        "alt": "Pantalla real Game Over de Runner mostrando distancia de 63 y cuenta atrás para reiniciar."
+        "alt": "Pantalla real Game Over de Runner mostrando distancia de 117 y cuenta atrás para reiniciar."
       }
     ],
     "videos": [
@@ -51,7 +51,7 @@
         "src": "/media/showcase/runner/videos/runner-systems.mp4",
         "poster": "/media/showcase/runner/thumbnails/runner-systems.png",
         "title": "Escenario, HUD y reinicio",
-        "duration": 25,
+        "duration": 24,
         "audio": false
       }
     ],
@@ -61,7 +61,7 @@
   {
     "id": "plagetale",
     "name": "Plaguefront",
-    "description": "La frontera gris: un juego táctico por turnos construido sobre AwesomeEngine. Dos ejércitos disputan un tablero hexagonal con alturas, edificios y un territorio que conserva las consecuencias del combate.",
+    "description": "La frontera gris: táctica por turnos sobre un tablero hexagonal con relieve. Contra la IA, con tres dificultades, o dos jugadores en la misma pantalla. Siete clases, reglas de altura, economía, capturas, fuego y plaga, tres escenarios y un editor de mapas dentro del juego.",
     "systems": [
       "Tablero hexagonal",
       "Turnos e IA",
@@ -71,12 +71,13 @@
       "Economía y captura",
       "Guardado JSON"
     ],
-    "source": "https://github.com/Arukado01/Plagefront",
+    "source": "",
+    "store": "https://arukado01.itch.io/plaguefront",
     "screenshots": [
       {
         "src": "/media/showcase/plagetale/screenshots/plaguefront-orders.png",
         "title": "Órdenes y movimiento",
-        "alt": "Captura nativa de Plaguefront con Saber después de moverse, estadísticas y panel de órdenes."
+        "alt": "Captura nativa de Plaguefront en Los tres pasos: Saber elegido, sus estadísticas y el panel de órdenes."
       },
       {
         "src": "/media/showcase/plagetale/screenshots/plaguefront-armies.png",
@@ -89,9 +90,9 @@
         "alt": "Vista general real del tablero hexagonal de Plaguefront, con río, puentes, edificios y ambos ejércitos."
       },
       {
-        "src": "/media/showcase/plagetale/screenshots/plaguefront-abilities.png",
-        "title": "Habilidades de la unidad",
-        "alt": "Panel real de habilidades de Rider junto al tablero y sus estadísticas, con disponibilidad contextual de las acciones."
+        "src": "/media/showcase/plagetale/screenshots/plaguefront-route.png",
+        "title": "Ruta hacia el rival",
+        "alt": "Captura real de Plaguefront con la ruta de Saber trazada sobre el tablero hasta una tropa rival."
       },
       {
         "src": "/media/showcase/plagetale/screenshots/plaguefront-menu.png",
@@ -104,18 +105,79 @@
         "src": "/media/showcase/plagetale/videos/plaguefront-gameplay.mp4",
         "poster": "/media/showcase/plagetale/thumbnails/plaguefront-gameplay.png",
         "title": "Campaña y primer movimiento",
-        "duration": 40,
+        "duration": 44,
         "audio": false
       },
       {
         "src": "/media/showcase/plagetale/videos/plaguefront-tactics.mp4",
         "poster": "/media/showcase/plagetale/thumbnails/plaguefront-tactics.png",
-        "title": "Órdenes, rutas y habilidades",
-        "duration": 29,
+        "title": "Los tres pasos: órdenes y turno de la IA",
+        "duration": 34,
         "audio": false
       }
     ],
-    "width": 1440,
-    "height": 900
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": "notrace",
+    "name": "noTrace",
+    "description": "Infiltración táctica en pixel art para uno a cuatro agentes, en red local o por internet, con vista axonométrica y primera persona. Una campaña de diez operaciones, quince armas con accesorios, un posible topo en el equipo y la Cacería, todos contra todos. Su arte lo dibujan guiones que viajan con el juego.",
+    "systems": [
+      "Simulación a paso fijo",
+      "Vista axonométrica y primera persona",
+      "Red local e internet",
+      "Campaña y progresión",
+      "Arsenal con accesorios",
+      "Arte por guion",
+      "Mando completo"
+    ],
+    "source": "",
+    "store": "https://arukado01.itch.io/leave-no-trace",
+    "screenshots": [
+      {
+        "src": "/media/showcase/notrace/screenshots/notrace-menu.png",
+        "title": "Portada y menú",
+        "alt": "Menú real de noTrace con su portada de pixel art: dos agentes ante una base iluminada de noche."
+      },
+      {
+        "src": "/media/showcase/notrace/screenshots/notrace-takedown.png",
+        "title": "Derribo sin alarma",
+        "alt": "Captura real de noTrace: el agente somete a un guardia entre contenedores sin que salte la alerta."
+      },
+      {
+        "src": "/media/showcase/notrace/screenshots/notrace-firstperson.png",
+        "title": "Primera persona",
+        "alt": "Captura real de noTrace en primera persona: el agente avanza con la pistola junto a un muro, con un camión al fondo."
+      },
+      {
+        "src": "/media/showcase/notrace/screenshots/notrace-hunt.png",
+        "title": "La Cacería",
+        "alt": "Captura real de la Cacería de noTrace: un duelo entre agentes en el patio de maniobras, todos contra todos."
+      },
+      {
+        "src": "/media/showcase/notrace/screenshots/notrace-editor.png",
+        "title": "Editor de niveles",
+        "alt": "Editor de niveles real de noTrace con el plano de una operación y el cono de visión de una cámara."
+      }
+    ],
+    "videos": [
+      {
+        "src": "/media/showcase/notrace/videos/notrace-campaign.mp4",
+        "poster": "/media/showcase/notrace/thumbnails/notrace-campaign.png",
+        "title": "Campaña: sigilo, derribo y primera persona",
+        "duration": 54,
+        "audio": false
+      },
+      {
+        "src": "/media/showcase/notrace/videos/notrace-hunt.mp4",
+        "poster": "/media/showcase/notrace/thumbnails/notrace-hunt.png",
+        "title": "La Cacería y el editor de niveles",
+        "duration": 31,
+        "audio": false
+      }
+    ],
+    "width": 1920,
+    "height": 1080
   }
 ]
