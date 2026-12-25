@@ -9,7 +9,7 @@ category: Premiers pas
 
 ## Le fichier de configuration
 
-Le moteur lit `Content/Config.json` au démarrage. Cet exemple montre une seule entrée de `games`. Depuis le commit `88783ce`, le fichier du moteur laisse cette liste vide.
+Le moteur lit `Content/Config.json` au démarrage. Cet exemple montre une seule entrée de `games`. Depuis le commit `90c8a77`, le fichier du moteur laisse cette liste vide.
 
 ```json
 {
@@ -82,9 +82,9 @@ Le sélecteur clair, sombre ou système de ce site ne modifie que son interface 
 
 ## Sources
 
-- [Valeurs d’origine de Config.json](https://github.com/Arukado01/AwesomeEngine/blob/843ff80279f1a12efdbd940d0ded5068246daf81/Content/Config.json).
-- [Config.json sans jeux](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Content/Config.json).
-- [Lecture d’EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Core/EngineConfig.cpp).
-- [Ordre des boutons générés](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tools/ProjectGenerator/Source/Registry.cpp).
-- [Enregistrement des scènes au démarrage](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Core/Engine.cpp).
-- [Calcul du delta time](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Managers/TimeManager.cpp).
+- [Valeurs d’origine de Config.json](https://github.com/Arukado01/AwesomeEngine/blob/ac217def71f218546c04777161952b91ec9fe2b0/Content/Config.json).
+- [Config.json sans jeux](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Content/Config.json).
+- [Lecture d’EngineConfig](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Core/EngineConfig.cpp).
+- [Ordre des boutons générés](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tools/ProjectGenerator/Source/Registry.cpp).
+- [Enregistrement des scènes au démarrage](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Core/Engine.cpp).
+- [Calcul du delta time](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Managers/TimeManager.cpp).

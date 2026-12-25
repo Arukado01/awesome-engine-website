@@ -29,7 +29,7 @@ cd AwesomeEngine
 Para consultar exactamente el código descrito en esta documentación, puedes seleccionar la revisión auditada en una copia nueva:
 
 ```sh
-git checkout e0412a8fa0ba5af11b1050eeb030f7232996882c
+git checkout 9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf
 ```
 
 Este último comando deja la copia en un commit concreto. Si vas a desarrollar cambios, crea tu propia rama antes de trabajar. La documentación también enlaza cada fuente con esa revisión para que puedas comparar con futuras actualizaciones.
@@ -41,7 +41,7 @@ cmake -S . -B Build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build Build --parallel
 ```
 
-Desde el commit `2162083`, CMake compila `Engine/Source` como una biblioteca estática y el mismo build genera `ae-project`, el generador de proyectos. Desde `88783ce`, los juegos ya no están en el motor: `AwesomeEngine` es un ejecutable mínimo con solo el menú. Al compilar el motor por sí solo, `AE_BUILD_EDITOR` está activa y el build genera también el editor, `AwesomeEditor`; `-DAE_ENABLE_LAN=ON` añade la red y el servidor de salas `ae-rooms`. Las dependencias se obtienen mediante `FetchContent`:
+Desde el commit `341e902`, CMake compila `Engine/Source` como una biblioteca estática y el mismo build genera `ae-project`, el generador de proyectos. Desde `90c8a77`, los juegos ya no están en el motor: `AwesomeEngine` es un ejecutable mínimo con solo el menú. Al compilar el motor por sí solo, `AE_BUILD_EDITOR` está activa y el build genera también el editor, `AwesomeEditor`; `-DAE_ENABLE_LAN=ON` añade la red y el servidor de salas `ae-rooms`. Las dependencias se obtienen mediante `FetchContent`:
 
 - SFML 3.1.0.
 - nlohmann/json 3.12.0.
@@ -71,13 +71,13 @@ Mantén la terminal en la **raíz del repositorio**, junto a `Content`:
 .\Build\AwesomeEngine.exe
 ```
 
-El motor inicia en el menú principal. Desde el commit `88783ce` no trae juegos: sin proyectos, el menú muestra «Sin juegos disponibles». Cuando un proyecto aporta juegos, usa clic izquierdo o el botón Sur del mando para abrir el juego bajo el cursor, y clic derecho o el botón Oeste para consultar sus controles.
+El motor inicia en el menú principal. Desde el commit `90c8a77` no trae juegos: sin proyectos, el menú muestra «Sin juegos disponibles». Cuando un proyecto aporta juegos, usa clic izquierdo o el botón Sur del mando para abrir el juego bajo el cursor, y clic derecho o el botón Oeste para consultar sus controles.
 
 El directorio de trabajo importa. La configuración, los shaders, la fuente y los demás recursos se cargan mediante rutas relativas como `Content/Config.json`. Ejecutar desde `Build` puede impedir que el motor los encuentre.
 
 ## Crear un proyecto propio
 
-`ae-project` existe desde el commit `2162083` y crea un proyecto en su propia carpeta, fuera del motor, a partir de un perfil del catálogo. El catálogo trae cuatro perfiles: `minimal@1`, una escena 2D navegable que se abre desde el menú, se pausa, se reinicia y vuelve al menú; `level-2d@1`, con niveles como datos en `Content/Scenes`; `tactical-hex@1`, un tablero hexagonal con rutas por coste; y `tactical-stealth@1`, un escenario en dos alturas con un observador. Desde la raíz del motor, `list` muestra el catálogo, `plan` enseña los archivos que publicaría sin escribir nada y `create` los publica:
+`ae-project` existe desde el commit `341e902` y crea un proyecto en su propia carpeta, fuera del motor, a partir de un perfil del catálogo. El catálogo trae cuatro perfiles: `minimal@1`, una escena 2D navegable que se abre desde el menú, se pausa, se reinicia y vuelve al menú; `level-2d@1`, con niveles como datos en `Content/Scenes`; `tactical-hex@1`, un tablero hexagonal con rutas por coste; y `tactical-stealth@1`, un escenario en dos alturas con un observador. Desde la raíz del motor, `list` muestra el catálogo, `plan` enseña los archivos que publicaría sin escribir nada y `create` los publica:
 
 ```sh
 ./Build/ae-project list
@@ -87,7 +87,7 @@ El directorio de trabajo importa. La configuración, los shaders, la fuente y lo
 
 `create` publica `CMakeLists.txt`, `Content/Config.json` y los archivos de la escena en `Games/Include` y `Games/Source`; por último, el descriptor `Games/Projects/IslaDemo.json`, que marca el proyecto como completo. Repetir la orden con las mismas opciones no cambia nada, y `create` nunca sobrescribe un archivo que hayas editado. Para cambiar el proyecto, edita el descriptor en lugar de repetir `create`. `add-part` añade un par `.h`/`.cpp` al proyecto y `validate --all` comprueba sus descriptores y archivos.
 
-Dos opciones de `create` deciden cómo aparece el proyecto: `--order` fija la posición de su botón en el menú, de 1 a 999, y los proyectos sin posición van detrás, por ID; `--project` da nombre al proyecto CMake y al ejecutable cuando la raíz aún no tiene `CMakeLists.txt`, y sin él se usa el ID. Así se construyen también las nueve demos: desde `88783ce` forman el proyecto AwesomeDemos.
+Dos opciones de `create` deciden cómo aparece el proyecto: `--order` fija la posición de su botón en el menú, de 1 a 999, y los proyectos sin posición van detrás, por ID; `--project` da nombre al proyecto CMake y al ejecutable cuando la raíz aún no tiene `CMakeLists.txt`, y sin él se usa el ID. Así se construyen también las nueve demos: desde `90c8a77` forman el proyecto AwesomeDemos.
 
 Compila el proyecto contra tu copia del motor y ejecútalo desde su carpeta `Build`, donde CMake copia los recursos base de `Content/` del motor y el `Content/` del proyecto:
 
@@ -120,10 +120,10 @@ Revisa [Solución de problemas](/docs/problemas/): ahí se separan problemas de 
 
 ## Fuentes
 
-- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/CMakeLists.txt).
-- [Tareas de construcción](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/.vscode/tasks.json).
-- [Depuración y directorio de trabajo](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/.vscode/launch.json).
-- [Órdenes de ae-project](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tools/ProjectGenerator/Source/Cli.cpp).
-- [Función `ae_add_project`](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/cmake/AwesomeEngineProject.cmake).
-- [Plantilla CMake de los proyectos](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Tools/ProjectGenerator/Templates/scene-basic@1/CMakeLists.txt.in).
-- [Texto del menú sin juegos](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Include/Scene/Menu/MenuConfig.h).
+- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/CMakeLists.txt).
+- [Tareas de construcción](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/.vscode/tasks.json).
+- [Depuración y directorio de trabajo](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/.vscode/launch.json).
+- [Órdenes de ae-project](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tools/ProjectGenerator/Source/Cli.cpp).
+- [Función `ae_add_project`](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/cmake/AwesomeEngineProject.cmake).
+- [Plantilla CMake de los proyectos](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tools/ProjectGenerator/Templates/scene-basic@1/CMakeLists.txt.in).
+- [Texto del menú sin juegos](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Scene/Menu/MenuConfig.h).

@@ -8,8 +8,8 @@ test('el historial conserva commits únicos, fuentes y fechas descendentes', () 
   assert.deepEqual(
     updates.slice(0, 16).map((u) => u.id),
     [
-      '5833f9c', 'e0412a8', '8c45be5', '963d454', 'df69bfd', '50c8b55', '45d887d', 'e94a21d',
-      'dc0657d', 'c72c82c', '6f33644', '1f58c8c', '0977f7a', '72e4030', 'b398853', 'a71ef14',
+      '965b5eb', '9d63e66', '96e0ea9', 'bf09cae', '6f7dcbd', '7d9e89b', '06aaa22', '4d12ffd',
+      'c69a7b9', '2009570', '6b3dcfb', '8440bbd', '2fc6d20', 'eb92562', '2438745', '840273f',
     ],
   );
   assert.equal(new Set(updates.map((u) => u.id)).size, updates.length);
@@ -43,7 +43,7 @@ test('las diez guías tienen orden único, enlaces de fuente y destinos internos
     orders.push(text.match(/^order:\s*(\d+)/m)?.[1]);
     assert.match(
       text,
-      /github.com\/Arukado01\/AwesomeEngine\/blob\/e0412a8fa0ba5af11b1050eeb030f7232996882c/,
+      /github.com\/Arukado01\/AwesomeEngine\/blob\/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/,
     );
     for (const match of text.matchAll(/\]\(\/docs\/([\w-]+)\//g))
       assert.ok(names.includes(`${match[1]}.md`), `${name}: ${match[1]}`);

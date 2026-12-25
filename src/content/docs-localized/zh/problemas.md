@@ -35,13 +35,13 @@ CMake 使用 FetchContent 下载依赖项。连接、代理或 Git 错误可能�
 
 不要先切换到 `Build` 目录。配置、着色器、纹理、字体和音效都使用相对路径。还要确认名称与当前副本中的文件完全一致。用 `ae-project` 创建的项目则相反：请在其 `Build` 文件夹中运行，CMake 会把引擎的基础资源和项目的 `Content/` 复制到那里。请参阅[创建自己的项目](/zh/docs/instalacion/#crear-un-proyecto-propio)。
 
-缺少 `Config.json` 或 JSON 无效时，引擎仍会以默认值启动，并在日志中说明；例如在根目录之外运行时会出现 `Content/Config.json: cannot open the file; using default settings`。类型不同或超出范围的键只会失去自身的值。请对照[参考文件](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Content/Config.json)，并保持预期的数据类型。
+缺少 `Config.json` 或 JSON 无效时，引擎仍会以默认值启动，并在日志中说明；例如在根目录之外运行时会出现 `Content/Config.json: cannot open the file; using default settings`。类型不同或超出范围的键只会失去自身的值。请对照[参考文件](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Content/Config.json)，并保持预期的数据类型。
 
 <span id="fallos-en-sistemas-sensibles-a-mayúsculas" aria-hidden="true"></span>
 
 ## 区分大小写的系统上出现错误
 
-在提交 `b398853` 之前，Git 中的 `Engine/Include/utils` 为小写，而 include 写作 `Utils`，因此引擎无法在区分大小写的系统上编译。自该提交起，Git 中的文件夹也命名为 `Utils`。
+在提交 `2fc6d20` 之前，Git 中的 `Engine/Include/utils` 为小写，而 include 写作 `Utils`，因此引擎无法在区分大小写的系统上编译。自该提交起，Git 中的文件夹也命名为 `Utils`。
 
 Windows 的常见配置允许这种差异，其他系统则可能拒绝：请检查你新增路径的大小写。除了在 WSL 上的 Ubuntu 24.04 中编译并测试过的房间服务器 `ae-rooms`，本文档没有认证 Linux/macOS 兼容性，也没有声称已验证在这些系统上构建。
 
@@ -53,7 +53,7 @@ Windows 的常见配置允许这种差异，其他系统则可能拒绝：请检
 
 ## 菜单中看不到某款游戏
 
-自提交 `88783ce` 起，引擎不再自带游戏：没有项目时，菜单显示“Sin juegos disponibles”。生成项目的按钮来自其描述符：请确认它不是用 `--hidden` 创建的，并用 `ae-project validate --all` 检查。如果游戏来自 `Content/Config.json` 的 `games`，请确认 `name`、`title` 和 `controls` 都是文本：类型不同的条目会被跳过，日志会指出是哪一项。保存后重启引擎。
+自提交 `90c8a77` 起，引擎不再自带游戏：没有项目时，菜单显示“Sin juegos disponibles”。生成项目的按钮来自其描述符：请确认它不是用 `--hidden` 创建的，并用 `ae-project validate --all` 检查。如果游戏来自 `Content/Config.json` 的 `games`，请确认 `name`、`title` 和 `controls` 都是文本：类型不同的条目会被跳过，日志会指出是哪一项。保存后重启引擎。
 
 如果游戏出现了但按钮不起作用，说明 `name` 与 `SceneFactory` 的注册键不完全一致；引擎会在启动时在日志中发出警告。
 
@@ -112,8 +112,8 @@ F12 将截图保存在 `Content/Screenshots`。请检查写入权限和可用空
 
 ## 源码参考
 
-- [构建配置](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/CMakeLists.txt)。
-- [Engine 行为](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Core/Engine.cpp)。
-- [Config.json 诊断](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Core/EngineConfig.cpp)。
-- [实际场景注册](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Scene/ProjectSceneFactory.cpp)。
-- [SaveManager 持久化](https://github.com/Arukado01/AwesomeEngine/blob/e0412a8fa0ba5af11b1050eeb030f7232996882c/Engine/Source/Managers/SaveManager.cpp)。
+- [构建配置](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/CMakeLists.txt)。
+- [Engine 行为](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Core/Engine.cpp)。
+- [Config.json 诊断](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Core/EngineConfig.cpp)。
+- [实际场景注册](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Scene/ProjectSceneFactory.cpp)。
+- [SaveManager 持久化](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Managers/SaveManager.cpp)。
