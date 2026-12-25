@@ -118,7 +118,7 @@ Bloom → Monitor
 | --- | --- |
 | `Engine/Include` | コア、マネージャー、シーン、エフェクト、ユーティリティの契約と型。 |
 | `Engine/Source` | 実装とエントリーポイント。 |
-| `Games/Include` | ゲームクラス、型、設定定数。コミット `90c8a77` 以降はエンジンではなく各プロジェクトにあります。 |
+| `Games/Include` | ゲームクラス、型、設定定数。コミット `bdddbb4` 以降はエンジンではなく各プロジェクトにあります。 |
 | `Games/Source` | ゲームのロジックと描画。これも各プロジェクトにあります。 |
 | `Content` | 画像、音声、フォント、シェーダー、テーマ、JSON。 |
 | `Tools/ProjectGenerator` | ジェネレーター `ae-project`。プロファイルとモジュールのカタログ、テンプレート、ツールのコード。 |
@@ -128,7 +128,7 @@ Bloom → Monitor
 
 ## 参照ソース
 
-- [メインループ](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Main.cpp)。
-- [Engine による調整](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Core/Engine.cpp)。
-- [EngineContext の定義](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Core/EngineContext.h)。
-- [シーンの所有権](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Scene/SceneFactory.h)。
+- [メインループ](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Main.cpp)。
+- [Engine による調整](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Core/Engine.cpp)。
+- [EngineContext の定義](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Core/EngineContext.h)。
+- [シーンの所有権](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Scene/SceneFactory.h)。

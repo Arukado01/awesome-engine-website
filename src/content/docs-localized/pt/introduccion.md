@@ -11,7 +11,7 @@ category: Primeiros passos
 
 Awesome Engine é um motor de jogos escrito em **C++20**, construído sobre o SFML. O núcleo conecta cenas a serviços de renderização, recursos, entrada, áudio, interfaces e persistência. As demos do AwesomeDemos mostram como usar esses serviços a partir de código C++.
 
-A documentação usa o [commit `9d63e66`](https://github.com/Arukado01/AwesomeEngine/tree/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf) como referência pública. Desde o commit `90c8a77`, os nove jogos já não fazem parte do motor: formam o projeto AwesomeDemos, que é compilado contra ele.
+A documentação usa o [commit `e2efa3a`](https://github.com/Arukado01/AwesomeEngine/tree/e2efa3af6776169ba3b1bc3e364cb14fb134fed5) como referência pública. Desde o commit `bdddbb4`, os nove jogos já não fazem parte do motor: formam o projeto AwesomeDemos, que é compilado contra ele.
 
 <span id="lo-que-encontrarás" aria-hidden="true"></span>
 
@@ -54,13 +54,13 @@ Esses sistemas se conectam por meio de `EngineContext`. Cada jogo implementa a i
 
 O repositório inclui configuração de trabalho para **Windows com MinGW, Ninja e GDB**. A auditoria não comprova compilação ou execução em Linux, macOS, dispositivos móveis ou navegadores. As bibliotecas utilizadas não bastam, por si só, para afirmar compatibilidade completa do motor.
 
-O código do motor está sob a [licença MIT](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/LICENSE.md). Os nomes das entradas do histórico correspondem a commits reais, não a versões de lançamento inventadas.
+O código do motor está sob a [licença MIT](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/LICENSE.md). Os nomes das entradas do histórico correspondem a commits reais, não a versões de lançamento inventadas.
 
 <span id="fuentes" aria-hidden="true"></span>
 
 ## Fontes
 
-- [Dependências e opções de compilação](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/CMakeLists.txt).
-- [Registro de cenas](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Scene/ProjectSceneFactory.cpp).
-- [Serviços do EngineContext](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Core/EngineContext.h).
-- [Remoção das demos](https://github.com/Arukado01/AwesomeEngine/commit/90c8a77c5309429cfbb0a23570147e3bcc6edb31).
+- [Dependências e opções de compilação](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/CMakeLists.txt).
+- [Registro de cenas](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Scene/ProjectSceneFactory.cpp).
+- [Serviços do EngineContext](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Core/EngineContext.h).
+- [Remoção das demos](https://github.com/Arukado01/AwesomeEngine/commit/bdddbb43b3a3af155928a7dc013fba33c8933686).

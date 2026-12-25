@@ -121,9 +121,9 @@ O nome contém a data e a hora com milissegundos. O resultado é registrado, e u
 
 ## Fontes
 
-- [Carregamento e cache de recursos](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Managers/ResourceManager.cpp).
-- [API do ResourceManager](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Managers/ResourceManager.h).
-- [Persistência do SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Managers/SaveManager.cpp).
-- [API do SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Managers/SaveManager.h).
-- [Bloqueio de escritor único](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Utils/FileLock.cpp).
-- [Capturas PNG](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Managers/ScreenshotManager.cpp).
+- [Carregamento e cache de recursos](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Managers/ResourceManager.cpp).
+- [API do ResourceManager](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Managers/ResourceManager.h).
+- [Persistência do SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Managers/SaveManager.cpp).
+- [API do SaveManager](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Managers/SaveManager.h).
+- [Bloqueio de escritor único](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Utils/FileLock.cpp).
+- [Capturas PNG](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Managers/ScreenshotManager.cpp).

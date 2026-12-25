@@ -1,6 +1,6 @@
 # Procedencia de recursos visuales
 
-Auditoría de AwesomeEngine realizada el 1 de noviembre de 2026. Revisión del código: `9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a`.
+Auditoría de AwesomeEngine realizada el 1 de noviembre de 2026. Revisión del código: `26f87960712bb1d5ff91ddce9370ff65256bf191`.
 
 ## Imagen fija de la portada
 
@@ -54,7 +54,7 @@ La presencia de estos archivos en el motor no implica que todos estén incluidos
 
 ## Licencias y alcance
 
-El repositorio del motor contiene una licencia MIT con copyright 2026 Carlos Cortina: [LICENSE.md](https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/LICENSE.md).
+El repositorio del motor contiene una licencia MIT con copyright 2026 Carlos Cortina: [LICENSE.md](https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/LICENSE.md).
 
 No contiene un manifiesto de autoría o licencia individual para cada textura, fuente y sonido. Este documento registra el origen observable de los archivos, sin atribuir una licencia individual que no está documentada. La licencia MIT del código nuevo del sitio no cambia los derechos de recursos de terceros. Conservar las atribuciones originales y completar el registro de procedencia al incorporar nuevos materiales.
 

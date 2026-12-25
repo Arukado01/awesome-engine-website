@@ -104,7 +104,7 @@ El proyecto emplea RAII y contenedores estándar. No hay un gestor de memoria pe
 | --- | --- |
 | `Engine/Include` | Contratos y tipos del núcleo, managers, escenas, efectos y utilidades. |
 | `Engine/Source` | Implementaciones y punto de entrada. |
-| `Games/Include` | Clases de juego, tipos y constantes de configuración. Desde el commit `90c8a77` están en cada proyecto, no en el motor. |
+| `Games/Include` | Clases de juego, tipos y constantes de configuración. Desde el commit `bdddbb4` están en cada proyecto, no en el motor. |
 | `Games/Source` | Lógica y renderizado de los juegos, también en cada proyecto. |
 | `Content` | Recursos gráficos y sonoros, fuentes, shaders, tema y JSON. |
 | `Tools/ProjectGenerator` | Generador `ae-project`: catálogo de perfiles y módulos, plantillas y código de la herramienta. |
@@ -112,7 +112,7 @@ El proyecto emplea RAII y contenedores estándar. No hay un gestor de memoria pe
 
 ## Fuentes
 
-- [Bucle principal](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Main.cpp).
-- [Coordinación de Engine](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Core/Engine.cpp).
-- [Definición de EngineContext](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Core/EngineContext.h).
-- [Propiedad de las escenas](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Scene/SceneFactory.h).
+- [Bucle principal](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Main.cpp).
+- [Coordinación de Engine](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Core/Engine.cpp).
+- [Definición de EngineContext](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Core/EngineContext.h).
+- [Propiedad de las escenas](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Scene/SceneFactory.h).

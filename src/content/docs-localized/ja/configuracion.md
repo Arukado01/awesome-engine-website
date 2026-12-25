@@ -9,7 +9,7 @@ category: はじめに
 
 ## 設定ファイル
 
-起動時に `Content/Config.json` を読み込みます。例では `games` の項目を1つだけ示しています。コミット `90c8a77` 以降、エンジンのファイルではこのリストは空です。
+起動時に `Content/Config.json` を読み込みます。例では `games` の項目を1つだけ示しています。コミット `bdddbb4` 以降、エンジンのファイルではこのリストは空です。
 
 ```json
 {
@@ -82,9 +82,9 @@ category: はじめに
 
 ## 参照ソース
 
-- [Config.json の元の値](https://github.com/Arukado01/AwesomeEngine/blob/ac217def71f218546c04777161952b91ec9fe2b0/Content/Config.json)。
-- [ゲームのない Config.json](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Content/Config.json)。
-- [EngineConfig の読み込み](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Core/EngineConfig.cpp)。
-- [生成されたボタンの順序](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tools/ProjectGenerator/Source/Registry.cpp)。
-- [起動時のシーン登録](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Core/Engine.cpp)。
-- [デルタ時間の計算](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Managers/TimeManager.cpp)。
+- [Config.json の元の値](https://github.com/Arukado01/AwesomeEngine/blob/b60c7fdab4bf23f6bf3b7b226c50f7e3087927c2/Content/Config.json)。
+- [ゲームのない Config.json](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Content/Config.json)。
+- [EngineConfig の読み込み](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Core/EngineConfig.cpp)。
+- [生成されたボタンの順序](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tools/ProjectGenerator/Source/Registry.cpp)。
+- [起動時のシーン登録](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Core/Engine.cpp)。
+- [デルタ時間の計算](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Managers/TimeManager.cpp)。

@@ -118,7 +118,7 @@ Das Projekt verwendet RAII und Standardcontainer. Es gibt weder eine eigene Spei
 | --- | --- |
 | `Engine/Include` | Verträge und Typen für Kern, Manager, Szenen, Effekte und Hilfsfunktionen. |
 | `Engine/Source` | Implementierungen und Einstiegspunkt. |
-| `Games/Include` | Spielklassen, Typen und Konfigurationskonstanten. Seit Commit `90c8a77` liegen sie in jedem Projekt, nicht in der Engine. |
+| `Games/Include` | Spielklassen, Typen und Konfigurationskonstanten. Seit Commit `bdddbb4` liegen sie in jedem Projekt, nicht in der Engine. |
 | `Games/Source` | Spiellogik und Rendering, ebenfalls in jedem Projekt. |
 | `Content` | Grafik- und Audioressourcen, Schriften, Shader, Theme und JSON. |
 | `Tools/ProjectGenerator` | Generator `ae-project`: Katalog der Profile und Module, Vorlagen und Code des Werkzeugs. |
@@ -128,7 +128,7 @@ Das Projekt verwendet RAII und Standardcontainer. Es gibt weder eine eigene Spei
 
 ## Quellen
 
-- [Hauptschleife](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Main.cpp).
-- [Koordination durch Engine](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Core/Engine.cpp).
-- [Definition von EngineContext](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Core/EngineContext.h).
-- [Besitz der Szenen](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Scene/SceneFactory.h).
+- [Hauptschleife](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Main.cpp).
+- [Koordination durch Engine](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Core/Engine.cpp).
+- [Definition von EngineContext](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Core/EngineContext.h).
+- [Besitz der Szenen](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Scene/SceneFactory.h).

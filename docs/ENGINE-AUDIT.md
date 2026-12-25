@@ -6,7 +6,7 @@ Fecha de referencia: **1 de noviembre de 2026**, zona America/Bogota. Auditoría
 
 - Repositorio: [Arukado01/AwesomeEngine](https://github.com/Arukado01/AwesomeEngine).
 - Rama observada: `main`.
-- HEAD y referencia local `origin/main`: `9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a`.
+- HEAD y referencia local `origin/main`: `26f87960712bb1d5ff91ddce9370ff65256bf191`.
 - Las referencias técnicas se fijan a ese SHA para evitar que una actualización de main cambie su significado.
 - Se examinaron los archivos propios del núcleo, los gestores, contratos de escenas, efectos, utilidades, CMake, configuración, fábrica de juegos, herramientas del editor e historial Git. Los juegos y medios visuales tienen una revisión complementaria en el proceso del sitio.
 - El árbol de trabajo contenía modificaciones anteriores y cuatro archivos nuevos del núcleo. Se distingue ese contenido de la revisión registrada. Que un archivo exista localmente no implica que esté disponible en GitHub.
@@ -133,7 +133,7 @@ Son commits, no versiones semánticas. Fechas del autor en zona -05:00. Las desc
 
 | Fecha | Commit | Mensaje registrado |
 | --- | --- | --- |
-| 2026-11-01 | `9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a` | Add the Tetris game |
+| 2026-11-01 | `26f87960712bb1d5ff91ddce9370ff65256bf191` | Add the Tetris game |
 | 2026-11-01 | `8b2a8b0bf289ecdb425ba8feefc1a30cfb63f6f8` | Add a particle manager and use it in Runner |
 | 2026-11-01 | `7e98196dacb5823c7a50342a93b3e145a3333fae` | Fix scene pause synchronization |
 | 2026-11-01 | `313d1e8f4e94406ba59c6466cba3316412453607` | Add Runner music and sound effects |
@@ -150,31 +150,31 @@ Las nueve guías se guardan en `src/content/docs/*.md` con frontmatter `title`, 
 
 Al actualizar el contenido: revisar un nuevo SHA, confirmar su disponibilidad pública, comprobar el diff y los estados, actualizar enlaces permanentes, incorporar las novedades a la fuente central del historial y ejecutar la validación del sitio. Registrar una mejora en el sitio no publica por sí mismo el cambio en el repositorio del motor.
 
-[license]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/LICENSE.md
-[cmake]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/CMakeLists.txt
-[shaders]: https://github.com/Arukado01/AwesomeEngine/tree/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Content/Shaders
-[context]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Include/Core/EngineContext.h
-[engine-header]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Include/Core/Engine.h
-[engine]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Core/Engine.cpp
-[main]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Main.cpp
-[factory-header]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Include/Scene/SceneFactory.h
-[factory]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Scene/SceneFactory.cpp
-[scene]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Include/Scene/Scene.h
-[scene-manager]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Managers/SceneManager.cpp
-[renderer]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Managers/RenderManager.cpp
-[bloom]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Graphics/Effects/EfflectBloom.cpp
-[input]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Managers/InputManager.cpp
-[bindings]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Utils/InputBindings.cpp
-[audio]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Managers/AudioManager.cpp
-[resources]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Managers/ResourceManager.cpp
-[save]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Managers/SaveManager.cpp
-[config]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Core/EngineConfig.cpp
-[gui]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Managers/GuiManager.cpp
-[overlay]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Core/Overlay.cpp
-[particles]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Managers/ParticleManager.cpp
-[scene-utils]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Include/Scene/SceneUtils.h
-[runner]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Games/Source/Runner.cpp
-[screenshots]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Managers/ScreenshotManager.cpp
-[time]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Managers/TimeManager.cpp
-[cursor]: https://github.com/Arukado01/AwesomeEngine/blob/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Managers/CursorManager.cpp
-[managers]: https://github.com/Arukado01/AwesomeEngine/tree/9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a/Engine/Source/Managers
+[license]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/LICENSE.md
+[cmake]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/CMakeLists.txt
+[shaders]: https://github.com/Arukado01/AwesomeEngine/tree/26f87960712bb1d5ff91ddce9370ff65256bf191/Content/Shaders
+[context]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Include/Core/EngineContext.h
+[engine-header]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Include/Core/Engine.h
+[engine]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Core/Engine.cpp
+[main]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Main.cpp
+[factory-header]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Include/Scene/SceneFactory.h
+[factory]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Scene/SceneFactory.cpp
+[scene]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Include/Scene/Scene.h
+[scene-manager]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Managers/SceneManager.cpp
+[renderer]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Managers/RenderManager.cpp
+[bloom]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Graphics/Effects/EfflectBloom.cpp
+[input]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Managers/InputManager.cpp
+[bindings]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Utils/InputBindings.cpp
+[audio]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Managers/AudioManager.cpp
+[resources]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Managers/ResourceManager.cpp
+[save]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Managers/SaveManager.cpp
+[config]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Core/EngineConfig.cpp
+[gui]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Managers/GuiManager.cpp
+[overlay]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Core/Overlay.cpp
+[particles]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Managers/ParticleManager.cpp
+[scene-utils]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Include/Scene/SceneUtils.h
+[runner]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Games/Source/Runner.cpp
+[screenshots]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Managers/ScreenshotManager.cpp
+[time]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Managers/TimeManager.cpp
+[cursor]: https://github.com/Arukado01/AwesomeEngine/blob/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Managers/CursorManager.cpp
+[managers]: https://github.com/Arukado01/AwesomeEngine/tree/26f87960712bb1d5ff91ddce9370ff65256bf191/Engine/Source/Managers

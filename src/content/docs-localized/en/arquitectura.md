@@ -118,7 +118,7 @@ The project uses RAII and standard containers. There is no custom memory manager
 | --- | --- |
 | `Engine/Include` | Core contracts and types, managers, scenes, effects, and utilities. |
 | `Engine/Source` | Implementations and entry point. |
-| `Games/Include` | Game classes, types, and configuration constants. Since commit `90c8a77` they live in each project, not in the engine. |
+| `Games/Include` | Game classes, types, and configuration constants. Since commit `bdddbb4` they live in each project, not in the engine. |
 | `Games/Source` | Game logic and rendering, also in each project. |
 | `Content` | Graphics and audio assets, fonts, shaders, theme, and JSON. |
 | `Tools/ProjectGenerator` | The `ae-project` generator: catalog of profiles and modules, templates, and tool code. |
@@ -128,7 +128,7 @@ The project uses RAII and standard containers. There is no custom memory manager
 
 ## Sources
 
-- [Main loop](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Main.cpp).
-- [Engine coordination](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Core/Engine.cpp).
-- [EngineContext definition](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Core/EngineContext.h).
-- [Scene ownership](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Scene/SceneFactory.h).
+- [Main loop](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Main.cpp).
+- [Engine coordination](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Core/Engine.cpp).
+- [EngineContext definition](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Core/EngineContext.h).
+- [Scene ownership](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Scene/SceneFactory.h).

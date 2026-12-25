@@ -6,9 +6,9 @@ El showcase publica capturas y videos de tres juegos hechos con AwesomeEngine: R
 
 | Proyecto | Revisión | Qué aparece |
 |---|---|---|
-| AwesomeEngine | `965b5ebd73c30b55a65c21f030e2e151edf08f4f` | El motor de todas las tomas y el editor de la página del motor. |
-| AwesomeDemos | `d9621ec9f2ab9792eebb4f41e2d3c3a817bea990` | Runner. |
-| AwesomeLevels | `2564d8e2c1471d8f1a977fe95cf3f7715ff06d9d` | Luciérnagas, abierto en el editor. |
+| AwesomeEngine | `517ea41fab7619d3a496fb6ba2b1d7ea0b6baa0a` | El motor de todas las tomas y el editor de la página del motor. |
+| AwesomeDemos | `e8431ff7aeb19d1d3319bf333ba8f82db69a8cce` | Runner. |
+| AwesomeLevels | `456c86ec02e5d217bcb4357eb8cd239410f18100` | Luciérnagas, abierto en el editor. |
 | Plaguefront (repositorio privado) | `c9e562e5a273d96fff98300a7b7a53a277ebe147` | Portada nocturna, preparación y dos batallas contra la IA. |
 | noTrace (repositorio privado) | `e0f7196308d3a640b917729b3c44a7c7e536e88c` | Menú, campaña, la Cacería y su editor de niveles. |
 

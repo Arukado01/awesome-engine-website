@@ -46,7 +46,7 @@ Pour exécuter uniquement le test principal (sans le test négatif), utilisez `-
 
 `core.collision` vérifie les six cas sans ouvrir de fenêtre. `core.collision.detects_failure` force un échec avec `AE_TEST_FORCE_FAIL` et vérifie que l’exécutable renvoie un code de sortie non nul.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/CollisionTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/CollisionTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="animación-de-sprites" aria-hidden="true"></span>
 
@@ -63,7 +63,7 @@ ctest --test-dir Build -R '^core[.]sprite_animator$' --output-on-failure --no-te
 
 `core.sprite_animator` vérifie les dix cas sans ouvrir de fenêtre : lecture en modes `Loop` et `Once`, conservation de la fraction de frame en pause, tolérance aux durées ou vitesses invalides et calcul du rectangle de la frame active avec `FrameRect`.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/SpriteAnimatorTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/SpriteAnimatorTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="guardado-y-persistencia" aria-hidden="true"></span>
 
@@ -88,7 +88,7 @@ ctest --test-dir Build -R '^core[.]save_manager$' --output-on-failure --no-tests
 
 `core.save_manager` vérifie les cas sans ouvrir de fenêtre et ne touche jamais à votre vrai `Content/Save.json`.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/SaveManagerTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/SaveManagerTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="configuración-del-motor" aria-hidden="true"></span>
 
@@ -107,7 +107,7 @@ ctest --test-dir Build -R '^core[.]engine_config[.]' --output-on-failure --no-te
 
 Les cinq cas s’exécutent sans ouvrir de fenêtre. Chacun lit le `Content/Config.json` de son dossier dans `Tests/Fixtures/Config`, sauf `missing`, qui démarre à la racine de ce dossier, où il n’y a pas de `Content/`.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/EngineConfigTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/EngineConfigTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="carpeta-de-arranque" aria-hidden="true"></span>
 
@@ -124,7 +124,7 @@ ctest --test-dir Build -R '^core[.](launch_folder|runner_start)' --output-on-fai
 
 Les trois tests sont `headless` : ils n’ouvrent aucune fenêtre.
 
-[LaunchFolderTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/LaunchFolderTests.cpp) · [RunnerStartTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/RunnerStartTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[LaunchFolderTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/LaunchFolderTests.cpp) · [RunnerStartTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/RunnerStartTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="caché-de-recursos" aria-hidden="true"></span>
 
@@ -152,7 +152,7 @@ ctest --test-dir Build -R '^core[.]resource_manager$' --output-on-failure --no-t
 ctest --test-dir Build -L headless --output-on-failure --no-tests=error
 ```
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/ResourceManagerTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/ResourceManagerTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="entrada-y-flancos" aria-hidden="true"></span>
 
@@ -179,7 +179,7 @@ ctest --test-dir Build -R '^core[.]input_manager$' --output-on-failure --no-test
 
 `core.input_manager` vérifie les trente cas sans ouvrir de fenêtre.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/InputManagerTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/InputManagerTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="cambio-de-escenas" aria-hidden="true"></span>
 
@@ -196,7 +196,7 @@ ctest --test-dir Build -R '^core[.]scene_manager$' --output-on-failure --no-test
 
 `core.scene_manager` vérifie les six cas sans ouvrir de fenêtre.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/SceneManagerTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/SceneManagerTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="confirmación-de-pantalla" aria-hidden="true"></span>
 
@@ -215,7 +215,7 @@ ctest --test-dir Build -R '^core[.]display_settings$' --output-on-failure --no-t
 
 `core.display_settings` vérifie les dix-sept cas sans ouvrir de fenêtre.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/DisplaySettingsTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/DisplaySettingsTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="ajuste-de-la-vista" aria-hidden="true"></span>
 
@@ -234,7 +234,7 @@ ctest --test-dir Build -R '^graphics[.]view_fit$' --output-on-failure --no-tests
 
 `graphics.view_fit` vérifie les onze cas sans ouvrir de fenêtre.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Graphics/ViewFitTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Graphics/ViewFitTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="ventana-y-modos-de-pantalla" aria-hidden="true"></span>
 
@@ -251,7 +251,7 @@ ctest --test-dir Build -R '^core[.]window_manager(\.|$)' --output-on-failure --n
 
 `core.window_manager` vérifie les dix cas sans ouvrir de fenêtre. `core.window_manager.detects_failure` force un échec avec `AE_TEST_FORCE_FAIL` et vérifie que l’exécutable renvoie un code de sortie non nul.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/WindowManagerTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/WindowManagerTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="superficie-de-presentación" aria-hidden="true"></span>
 
@@ -268,7 +268,7 @@ ctest --test-dir Build -R '^graphics[.]presentation_surface$' --output-on-failur
 
 `graphics.presentation_surface` vérifie les cinq cas sans ouvrir de fenêtre.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Graphics/PresentationSurfaceTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Graphics/PresentationSurfaceTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="anfitrión-y-atajos-del-motor" aria-hidden="true"></span>
 
@@ -288,7 +288,7 @@ ctest --test-dir Build -R '^core[.]engine_(host|shortcuts)$' --output-on-failure
 
 Les deux sont `headless` : elles n’ouvrent aucune fenêtre et ne démarrent pas le moteur.
 
-[EngineHostTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/EngineHostTests.cpp) · [EngineShortcutsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/EngineShortcutsTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[EngineHostTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/EngineHostTests.cpp) · [EngineShortcutsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/EngineShortcutsTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="rejilla-hexagonal" aria-hidden="true"></span>
 
@@ -305,7 +305,7 @@ ctest --test-dir Build -R '^navigation[.]hex_grid$' --output-on-failure --no-tes
 
 `navigation.hex_grid` vérifie les six cas sans ouvrir de fenêtre.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Navigation/HexGridTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Navigation/HexGridTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="búsqueda-ponderada" aria-hidden="true"></span>
 
@@ -322,7 +322,7 @@ ctest --test-dir Build -R '^navigation[.]weighted_search$' --output-on-failure -
 
 `navigation.weighted_search` vérifie les douze cas sans ouvrir de fenêtre.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Navigation/WeightedSearchTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Navigation/WeightedSearchTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="proyección-axonométrica" aria-hidden="true"></span>
 
@@ -339,7 +339,7 @@ ctest --test-dir Build -R '^graphics[.]axonometric2d$' --output-on-failure --no-
 
 `graphics.axonometric2d` vérifie les sept cas sans ouvrir de fenêtre.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Graphics/Axonometric2DTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Graphics/Axonometric2DTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="rejilla-del-menú" aria-hidden="true"></span>
 
@@ -356,7 +356,7 @@ ctest --test-dir Build -R '^core[.]menu_layout$' --output-on-failure --no-tests=
 
 `core.menu_layout` vérifie les cinq cas sans ouvrir de fenêtre.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/MenuLayoutTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/MenuLayoutTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="registro-de-proyectos" aria-hidden="true"></span>
 
@@ -373,7 +373,7 @@ ctest --test-dir Build -R '^core[.]project_registry$' --output-on-failure --no-t
 
 `core.project_registry` lie la bibliothèque du moteur et vérifie les deux cas sans ouvrir de fenêtre.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/ProjectRegistryTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/ProjectRegistryTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="consultas-de-los-gestores" aria-hidden="true"></span>
 
@@ -390,7 +390,7 @@ ctest --test-dir Build -R '^core[.]manager_queries(\.|$)' --output-on-failure --
 
 `core.manager_queries` crée des sources sonores et ouvre le périphérique audio ; elle porte donc l’étiquette `integration`. `core.manager_queries.detects_failure` force un échec avec `AE_TEST_FORCE_FAIL` et vérifie que l’exécutable le signale.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/ManagerQueriesTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/ManagerQueriesTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="el-motor-en-marcha" aria-hidden="true"></span>
 
@@ -411,7 +411,7 @@ ctest --test-dir Build -R '^core[.](scene_service|interface_dialogs|scene_cycles
 
 Elles n’existent que sous Windows, portent l’étiquette `integration` et s’exécutent une par une (`RUN_SERIAL`). Les variantes `detects_failure` des dialogues et des cycles forcent un échec ; celle des cycles laisse derrière elle des widgets, des sons, des textures et de la mémoire à chaque tour et n’échoue que si la mesure le détecte.
 
-[SceneServiceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/SceneServiceTests.cpp) · [InterfaceDialogsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/InterfaceDialogsTests.cpp) · [SceneCyclesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/SceneCyclesTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[SceneServiceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/SceneServiceTests.cpp) · [InterfaceDialogsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/InterfaceDialogsTests.cpp) · [SceneCyclesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/SceneCyclesTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="niveles-como-documentos" aria-hidden="true"></span>
 
@@ -432,7 +432,7 @@ ctest --test-dir Build -R '^core[.](scene_document|document_world|document_scene
 
 Les deux premières sont `headless` et ont leur variante `detects_failure`. `core.document_scene` porte les étiquettes `integration`, `graphics` et `audio`, s’exécute seule (`RUN_SERIAL`) et travaille sur une copie de la base de `Content/`, sans `Save.json`.
 
-[SceneDocumentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/SceneDocumentTests.cpp) · [DocumentWorldTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/DocumentWorldTests.cpp) · [DocumentSceneTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Core/DocumentSceneTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[SceneDocumentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/SceneDocumentTests.cpp) · [DocumentWorldTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/DocumentWorldTests.cpp) · [DocumentSceneTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Core/DocumentSceneTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="apariencia-de-personajes" aria-hidden="true"></span>
 
@@ -452,7 +452,7 @@ ctest --test-dir Build -R '^characters[.](appearance|representation)' --output-o
 
 Les deux sont `headless`. `characters.representation.detects_failure` force un échec avec `AE_TEST_FORCE_FAIL`.
 
-[AppearanceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Characters/AppearanceTests.cpp) · [RepresentationTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Characters/RepresentationTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[AppearanceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Characters/AppearanceTests.cpp) · [RepresentationTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Characters/RepresentationTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="catálogo-de-personajes" aria-hidden="true"></span>
 
@@ -472,7 +472,7 @@ ctest --test-dir Build -R '^characters[.](catalog|consumer)$' --output-on-failur
 
 `characters.catalog` est `headless` ; `characters.consumer` porte les étiquettes `graphics` et `generator`.
 
-[CatalogTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Characters/CatalogTests.cpp) · [ConsumerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Characters/ConsumerTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[CatalogTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Characters/CatalogTests.cpp) · [ConsumerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Characters/ConsumerTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="compositor-pistas-y-rigs-de-personajes" aria-hidden="true"></span>
 
@@ -495,7 +495,7 @@ ctest --test-dir Build -R '^characters[.](sprite|render|tracks|rigs|motion)$' --
 
 Toutes sont `headless`, sauf `characters.render`, qui dessine avec OpenGL et porte l’étiquette `graphics`.
 
-[SpriteTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Characters/SpriteTests.cpp) · [RenderTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Characters/RenderTests.cpp) · [TrackTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Characters/TrackTests.cpp) · [RigTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Characters/RigTests.cpp) · [MotionTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Characters/MotionTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[SpriteTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Characters/SpriteTests.cpp) · [RenderTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Characters/RenderTests.cpp) · [TrackTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Characters/TrackTests.cpp) · [RigTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Characters/RigTests.cpp) · [MotionTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Characters/MotionTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="frontera-del-motor" aria-hidden="true"></span>
 
@@ -513,7 +513,7 @@ ctest --test-dir Build -R '^engine[.]boundary' --output-on-failure --no-tests=er
 
 `engine.boundary` contrôle l’arborescence du moteur. `engine.boundary.detects_failure` exécute le même script sur un fixture qui contient un fichier dans `Games/` et vérifie qu’il échoue, pour que la vérification ne puisse pas donner un faux succès. Quatre autres tests négatifs lui donnent un fixture avec une seule fuite —un en-tête de l’éditeur, un de CharacterLab, un fichier de CharacterLab parmi les sources de l’éditeur et un Character System qui inclut le générateur ou SFML— et exigent le message de cette cause.
 
-[Script de vérification](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Boundary/CheckEngineBoundary.cmake) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Script de vérification](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Boundary/CheckEngineBoundary.cmake) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="generador-de-proyectos" aria-hidden="true"></span>
 
@@ -536,7 +536,7 @@ ctest --test-dir Build -R '^tools[.]project_generator$' --output-on-failure --no
 
 `tools.project_generator` vérifie les cas sans ouvrir de fenêtre et ne lie que le noyau de l’outil, `ae_project_core` ; jamais le moteur.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/ProjectGenerator/GeneratorTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/ProjectGenerator/GeneratorTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="publicación-de-proyectos" aria-hidden="true"></span>
 
@@ -563,7 +563,7 @@ ctest --test-dir Build -R '^tools[.]project_publish$' --output-on-failure --no-t
 
 `tools.project_publish` vérifie les cas sans ouvrir de fenêtre.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/ProjectGenerator/PublishTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/ProjectGenerator/PublishTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="retirada-de-juegos" aria-hidden="true"></span>
 
@@ -580,7 +580,7 @@ ctest --test-dir Build -R '^tools[.]project_remove$' --output-on-failure --no-te
 
 `tools.project_remove` vérifie les cas sans ouvrir de fenêtre et, comme le reste du générateur, ne lie que `ae_project_core`.
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/ProjectGenerator/RemoveTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/ProjectGenerator/RemoveTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="órdenes-de-ae-project" aria-hidden="true"></span>
 
@@ -601,7 +601,7 @@ ctest --test-dir Build -R '^tools[.]project_cli$' --output-on-failure --no-tests
 ctest --test-dir Build -R '^tools[.]' --output-on-failure --no-tests=error
 ```
 
-[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/ProjectGenerator/CliTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[Code des tests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/ProjectGenerator/CliTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="muestras-de-los-perfiles-tácticos" aria-hidden="true"></span>
 
@@ -619,7 +619,7 @@ ctest --test-dir Build -R '^tools[.]project_(hex|stealth)_sample$' --output-on-f
 
 Les deux portent les étiquettes `tools`, `integration` et `graphics`. `tools.project_cli` vérifie que le descripteur de chaque exemple est celui qu’écrit `ae-project create`.
 
-[HexSampleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/ProjectGenerator/HexSample/HexSampleTests.cpp) · [StealthSampleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/ProjectGenerator/StealthSample/StealthSampleTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[HexSampleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/ProjectGenerator/HexSample/HexSampleTests.cpp) · [StealthSampleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/ProjectGenerator/StealthSample/StealthSampleTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="mensajes-y-códigos-de-sala" aria-hidden="true"></span>
 
@@ -639,7 +639,7 @@ ctest --test-dir Build -R '^network[.](compression|room_code)' --output-on-failu
 
 `network.compression.detects_failure` force un échec avec `AE_TEST_FORCE_FAIL` : une suite qui ne peut pas échouer ne prouve rien.
 
-[CompressionTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Network/CompressionTests.cpp) · [RoomCodeTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Network/RoomCodeTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[CompressionTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Network/CompressionTests.cpp) · [RoomCodeTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Network/RoomCodeTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="transporte-en-la-red-local" aria-hidden="true"></span>
 
@@ -660,7 +660,7 @@ ctest --test-dir Build -R '^network[.](transport|discovery|port_mapping)$' --out
 
 Les trois sont `headless` et portent l’étiquette `lan`.
 
-[TransportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Network/TransportTests.cpp) · [DiscoveryTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Network/DiscoveryTests.cpp) · [PortMappingTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Network/PortMappingTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[TransportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Network/TransportTests.cpp) · [DiscoveryTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Network/DiscoveryTests.cpp) · [PortMappingTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Network/PortMappingTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="punto-de-encuentro" aria-hidden="true"></span>
 
@@ -681,7 +681,7 @@ ctest --test-dir Build -R '^(network[.]room_(protocol|server)|tools[.]room_serve
 
 Tout écoute et se connecte sur `127.0.0.1`, et sur `127.0.0.2` pour simuler une autre IPv4. `network.room_server.detects_failure` force un échec avec `AE_TEST_FORCE_FAIL`.
 
-[RoomProtocolTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Network/RoomProtocolTests.cpp) · [ServerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/RoomServer/ServerTests.cpp) · [CliTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/RoomServer/CliTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[RoomProtocolTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Network/RoomProtocolTests.cpp) · [ServerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/RoomServer/ServerTests.cpp) · [CliTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/RoomServer/CliTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="transporte-por-el-punto-de-encuentro" aria-hidden="true"></span>
 
@@ -701,7 +701,7 @@ ctest --test-dir Build -R '^network[.](relay_transport|transport_parity)' --outp
 
 Elles ont une limite de 300 s. `network.relay_transport.detects_failure` force un échec avec `AE_TEST_FORCE_FAIL`.
 
-[RelayTransportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Network/RelayTransportTests.cpp) · [TransportParityTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Network/TransportParityTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[RelayTransportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Network/RelayTransportTests.cpp) · [TransportParityTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Network/TransportParityTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="preferencias-y-distribuciones-del-editor" aria-hidden="true"></span>
 
@@ -722,7 +722,7 @@ ctest --test-dir Build -R '^editor[.](preferences|layout|monitor_layout)' --outp
 
 Les trois sont `headless`. `editor.layout.detects_failure` force un échec avec `AE_TEST_FORCE_FAIL`.
 
-[PreferencesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/PreferencesTests.cpp) · [LayoutTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/LayoutTests.cpp) · [MonitorLayoutTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/MonitorLayoutTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[PreferencesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/PreferencesTests.cpp) · [LayoutTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/LayoutTests.cpp) · [MonitorLayoutTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/MonitorLayoutTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="entrada-cursor-y-textos-del-editor" aria-hidden="true"></span>
 
@@ -745,7 +745,7 @@ ctest --test-dir Build -R '^editor[.](input|game_input|cursor|fonts|console)$' -
 
 Les cinq sont `headless`.
 
-[InputTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/InputTests.cpp) · [GameInputTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/GameInputTests.cpp) · [CursorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/CursorTests.cpp) · [FontsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/FontsTests.cpp) · [ConsoleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/ConsoleTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[InputTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/InputTests.cpp) · [GameInputTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/GameInputTests.cpp) · [CursorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/CursorTests.cpp) · [FontsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/FontsTests.cpp) · [ConsoleTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/ConsoleTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="ventanas-del-editor" aria-hidden="true"></span>
 
@@ -766,7 +766,7 @@ ctest --test-dir Build -R '^editor[.](frame|viewports|monitors)' --output-on-fai
 
 Elles n’existent que sous Windows, portent les étiquettes `integration` et `graphics` et s’exécutent une par une (`RUN_SERIAL`), avec une limite de 300 s. `editor.frame.single_window` n’existe qu’avec `AE_EDITOR_MULTIVIEWPORT`, activée par défaut sous Windows ; quand elle est désactivée, `editor.viewports` vérifie que les panneaux ne sortent pas de la fenêtre principale.
 
-[FrameTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/FrameTests.cpp) · [ViewportsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/ViewportsTests.cpp) · [MonitorsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/MonitorsTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[FrameTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/FrameTests.cpp) · [ViewportsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/ViewportsTests.cpp) · [MonitorsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/MonitorsTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="gestor-de-proyectos-y-editores-de-raíz" aria-hidden="true"></span>
 
@@ -789,7 +789,7 @@ ctest --test-dir Build -R '^editor[.](project_store|create_wizard|projects|root_
 
 Les deux premières sont `headless` et se compilent sur n’importe quel système ; les autres n’existent que sous Windows. Dans `editor.projects` et `editor.root_editors`, un simulateur joue le rôle de CMake et de l’éditeur de la racine.
 
-[ProjectStoreTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/ProjectStoreTests.cpp) · [CreateWizardTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/CreateWizardTests.cpp) · [ProjectsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/ProjectsTests.cpp) · [RootEditorsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/RootEditorsTests.cpp) · [RootEditorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/RootEditorTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[ProjectStoreTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/ProjectStoreTests.cpp) · [CreateWizardTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/CreateWizardTests.cpp) · [ProjectsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/ProjectsTests.cpp) · [RootEditorsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/RootEditorsTests.cpp) · [RootEditorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/RootEditorTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="explorador-contenido-y-detalles" aria-hidden="true"></span>
 
@@ -811,7 +811,7 @@ ctest --test-dir Build -R '^editor[.](file_tree|asset_index|explorer|details)$' 
 
 Les deux premières sont `headless` ; celles avec fenêtre n’existent que sous Windows et s’exécutent une par une (`RUN_SERIAL`).
 
-[FileTreeTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/FileTreeTests.cpp) · [AssetIndexTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/AssetIndexTests.cpp) · [ExplorerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/ExplorerTests.cpp) · [DetailsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/DetailsTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[FileTreeTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/FileTreeTests.cpp) · [AssetIndexTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/AssetIndexTests.cpp) · [ExplorerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/ExplorerTests.cpp) · [DetailsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/DetailsTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="eliminar-sin-perder-nada" aria-hidden="true"></span>
 
@@ -833,7 +833,7 @@ ctest --test-dir Build -R '^editor[.](delete_guards|root_actions)$' --output-on-
 
 `editor.delete_guards` est `headless` ; `editor.root_actions` n’existe que sous Windows et s’exécute seule (`RUN_SERIAL`).
 
-[DeleteGuardsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/DeleteGuardsTests.cpp) · [RootActionsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/RootActionsTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[DeleteGuardsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/DeleteGuardsTests.cpp) · [RootActionsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/RootActionsTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="compilar-y-ejecutar-desde-el-editor" aria-hidden="true"></span>
 
@@ -854,7 +854,7 @@ ctest --test-dir Build -R '^editor[.](process_runner|dialog_thread|build)$' --ou
 
 Les trois n’existent que sous Windows, où l’éditeur termine l’arborescence de processus avec des objets de tâche.
 
-[ProcessRunnerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/ProcessRunnerTests.cpp) · [DialogThreadTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/DialogThreadTests.cpp) · [BuildTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/BuildTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[ProcessRunnerTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/ProcessRunnerTests.cpp) · [DialogThreadTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/DialogThreadTests.cpp) · [BuildTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/BuildTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="muestras-opcionales" aria-hidden="true"></span>
 
@@ -876,7 +876,7 @@ ctest --test-dir Build -R '^editor[.]samples' --output-on-failure --no-tests=err
 
 Elles n’existent que sous Windows et ont une limite de 300 s.
 
-[SamplesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/SamplesTests.cpp) · [SamplesUiTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/SamplesUiTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[SamplesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/SamplesTests.cpp) · [SamplesUiTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/SamplesUiTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="vista-de-juego-y-paneles-de-los-sistemas" aria-hidden="true"></span>
 
@@ -897,7 +897,7 @@ ctest --test-dir Build -R '^editor[.](game_view|system_views|system_panels)' --o
 
 `editor.system_views` est `headless` et a sa variante `detects_failure` ; les deux autres n’existent que sous Windows, s’exécutent dans le dossier de l’éditeur de la racine de test et laissent son `Content/` tel quel.
 
-[GameViewTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/GameViewTests.cpp) · [SystemViewsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/SystemViewsTests.cpp) · [SystemPanelsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/SystemPanelsTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[GameViewTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/GameViewTests.cpp) · [SystemViewsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/SystemViewsTests.cpp) · [SystemPanelsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/SystemPanelsTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="editor-de-niveles" aria-hidden="true"></span>
 
@@ -919,7 +919,7 @@ ctest --test-dir Build -R '^editor[.]level_' --output-on-failure --no-tests=erro
 
 Les deux premières sont `headless` et ont leur variante `detects_failure` ; celles avec fenêtre n’existent que sous Windows, travaillent sur une copie de la racine de test et s’exécutent une par une (`RUN_SERIAL`).
 
-[LevelCommandsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/LevelCommandsTests.cpp) · [LevelPickingTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/LevelPickingTests.cpp) · [LevelEditorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/LevelEditorTests.cpp) · [LevelToolsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Editor/LevelToolsTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[LevelCommandsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/LevelCommandsTests.cpp) · [LevelPickingTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/LevelPickingTests.cpp) · [LevelEditorTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/LevelEditorTests.cpp) · [LevelToolsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Editor/LevelToolsTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="dibujo-en-characterlab" aria-hidden="true"></span>
 
@@ -943,7 +943,7 @@ ctest --test-dir Build -R '^characterlab[.](document|drafts|raster|painter|palet
 
 Toutes sont `headless`, sauf `characterlab.workspace`, qui n’existe que sous Windows, s’exécute seule (`RUN_SERIAL`) et a une limite de 300 s.
 
-[DocumentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/DocumentTests.cpp) · [DraftTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/DraftTests.cpp) · [RasterTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/RasterTests.cpp) · [PainterTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/PainterTests.cpp) · [PaletteTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/PaletteTests.cpp) · [WorkbenchTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/WorkbenchTests.cpp) · [WorkspaceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/WorkspaceTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[DocumentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/DocumentTests.cpp) · [DraftTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/DraftTests.cpp) · [RasterTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/RasterTests.cpp) · [PainterTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/PainterTests.cpp) · [PaletteTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/PaletteTests.cpp) · [WorkbenchTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/WorkbenchTests.cpp) · [WorkspaceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/WorkspaceTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="piezas-de-characterlab" aria-hidden="true"></span>
 
@@ -965,7 +965,7 @@ ctest --test-dir Build -R '^characterlab[.](import|publish|parts|assembly)$' --o
 
 Les quatre sont `headless`. Avec `AE_TEST_PLAGUEFRONT_UNITS`, `characterlab.import` s’exerce aussi sur une copie de la vraie planche d’unités de Plaguefront.
 
-[ImportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/ImportTests.cpp) · [PublishTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/PublishTests.cpp) · [PartTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/PartTests.cpp) · [AssemblyTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/AssemblyTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[ImportTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/ImportTests.cpp) · [PublishTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/PublishTests.cpp) · [PartTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/PartTests.cpp) · [AssemblyTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/AssemblyTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="apariencias-y-equipo" aria-hidden="true"></span>
 
@@ -986,7 +986,7 @@ ctest --test-dir Build -R '^characterlab[.](appearance|saved|equipment)$' --outp
 
 Les trois sont `headless`.
 
-[AppearanceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/AppearanceTests.cpp) · [SavedTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/SavedTests.cpp) · [EquipmentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/EquipmentTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[AppearanceTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/AppearanceTests.cpp) · [SavedTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/SavedTests.cpp) · [EquipmentTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/EquipmentTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="rigs-y-animación-en-characterlab" aria-hidden="true"></span>
 
@@ -1010,7 +1010,7 @@ ctest --test-dir Build -R '^characterlab[.](rigs|rigparts|rigtemplates|pieces|ti
 
 Les six sont `headless`. Avec `AE_TEST_PIECES_RECIPE`, `characterlab.pieces` lit aussi une recette située hors du dépôt.
 
-[RigTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/RigTests.cpp) · [RigPartsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/RigPartsTests.cpp) · [RigTemplateTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/RigTemplateTests.cpp) · [PiecesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/PiecesTests.cpp) · [TimelineTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/TimelineTests.cpp) · [ClipTemplateTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/ClipTemplateTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[RigTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/RigTests.cpp) · [RigPartsTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/RigPartsTests.cpp) · [RigTemplateTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/RigTemplateTests.cpp) · [PiecesTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/PiecesTests.cpp) · [TimelineTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/TimelineTests.cpp) · [ClipTemplateTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/ClipTemplateTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)
 
 <span id="biblioteca-perspectivas-y-maniquíes" aria-hidden="true"></span>
 
@@ -1032,4 +1032,4 @@ ctest --test-dir Build -R '^characterlab[.](library|perspectives|mannequins|jour
 
 `characterlab.library` et `characterlab.mannequins` sont `headless` ; `characterlab.perspectives` et `characterlab.journey` lancent des processus et portent l’étiquette `integration`.
 
-[LibraryTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/LibraryTests.cpp) · [PerspectiveTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/PerspectiveTests.cpp) · [MannequinTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/MannequinTests.cpp) · [JourneyTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CharacterLab/JourneyTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/CMakeLists.txt)
+[LibraryTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/LibraryTests.cpp) · [PerspectiveTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/PerspectiveTests.cpp) · [MannequinTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/MannequinTests.cpp) · [JourneyTests.cpp](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CharacterLab/JourneyTests.cpp) · [Déclaration dans CTest](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/CMakeLists.txt)

@@ -54,14 +54,14 @@ The constructor and `Start` are not equivalent. Instances remain in the registry
 
 ## Game registration
 
-`SceneFactory::Scenes` is an `unordered_map` that associates names with `unique_ptr<Scene>`. Since commit `90c8a77`, the engine factory registers only the menu scene, followed by the scenes of the projects described in `Games/Projects/*.json`; the nine games are registered in the AwesomeDemos project.
+`SceneFactory::Scenes` is an `unordered_map` that associates names with `unique_ptr<Scene>`. Since commit `bdddbb4`, the engine factory registers only the menu scene, followed by the scenes of the projects described in `Games/Projects/*.json`; the nine games are registered in the AwesomeDemos project.
 
 ```cpp
 scenes.emplace("Menu", std::make_unique<Menu::Game>(context));
 GeneratedProjects::RegisterScenes(scenes, context);
 ```
 
-Unless told otherwise, `Engine` starts in `Menu`; `firstScene` in `Config.json` can set another registered scene. The menu reads `games` from `Content/Config.json`. Since commit `90c8a77` the engine leaves that list empty, and after its entries the menu adds a button for each generated project, except those created with `--hidden`: first those that set `menu.order`, from lowest to highest, then the rest, by ID. With no buttons, it shows “Sin juegos disponibles”.
+Unless told otherwise, `Engine` starts in `Menu`; `firstScene` in `Config.json` can set another registered scene. The menu reads `games` from `Content/Config.json`. Since commit `bdddbb4` the engine leaves that list empty, and after its entries the menu adds a button for each generated project, except those created with `--hidden`: first those that set `menu.order`, from lowest to highest, then the rest, by ID. With no buttons, it shows “Sin juegos disponibles”.
 
 <span id="transición-diferida" aria-hidden="true"></span>
 
@@ -93,9 +93,9 @@ Synchronize pause state
 
 ## Explore a real implementation
 
-[Bounce](https://github.com/Arukado01/AwesomeDemos/blob/d9621ec9f2ab9792eebb4f41e2d3c3a817bea990/Games/Source/Bounce.cpp) shows how a game class receives the context, prepares its paddle and statistics, requests sound and music, and uses scene callbacks.
+[Bounce](https://github.com/Arukado01/AwesomeDemos/blob/e8431ff7aeb19d1d3319bf333ba8f82db69a8cce/Games/Source/Bounce.cpp) shows how a game class receives the context, prepares its paddle and statistics, requests sound and music, and uses scene callbacks.
 
-Since commit `90c8a77`, the engine does not accept game scenes in its own tree: the `engine.boundary` test fails if any file appears in `Games/`. To add a scene, [create your own project](/en/docs/instalacion/#crear-un-proyecto-propio) with `ae-project`: declare it in the project’s `Games/Include`, implement it in its `Games/Source`, and the generated registry adds it from the descriptor on every build. There is no scene plugin loaded at runtime.
+Since commit `bdddbb4`, the engine does not accept game scenes in its own tree: the `engine.boundary` test fails if any file appears in `Games/`. To add a scene, [create your own project](/en/docs/instalacion/#crear-un-proyecto-propio) with `ae-project`: declare it in the project’s `Games/Include`, implement it in its `Games/Source`, and the generated registry adds it from the descriptor on every build. There is no scene plugin loaded at runtime.
 
 <span id="limitación-del-acceso-al-menú" aria-hidden="true"></span>
 
@@ -111,9 +111,9 @@ While playing, return to the menu with **Menu** on the pause panel, **M**, or co
 
 ## Sources
 
-- [Scene contract](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Scene/Scene.h).
-- [Scene factory](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Scene/ProjectSceneFactory.cpp).
-- [Generated project registry](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Scene/ProjectRegistry.h).
-- [Boundary check](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tests/Boundary/CheckEngineBoundary.cmake).
-- [SceneManager requests](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Managers/SceneManager.cpp).
-- [Engine transitions](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Core/Engine.cpp).
+- [Scene contract](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Scene/Scene.h).
+- [Scene factory](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Scene/ProjectSceneFactory.cpp).
+- [Generated project registry](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Scene/ProjectRegistry.h).
+- [Boundary check](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tests/Boundary/CheckEngineBoundary.cmake).
+- [SceneManager requests](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Managers/SceneManager.cpp).
+- [Engine transitions](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Core/Engine.cpp).

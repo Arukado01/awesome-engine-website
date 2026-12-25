@@ -1,6 +1,6 @@
-/** Datos verificados en AwesomeEngine, commit 9d63e66, 22 de diciembre de 2026. Las demos viven en AwesomeDemos, etiqueta v1.0.1. */
+/** Datos verificados en AwesomeEngine, commit e2efa3a, 22 de diciembre de 2026. Las demos viven en AwesomeDemos, etiqueta v1.0.1. */
 const sourceRoot =
-  'https://github.com/Arukado01/AwesomeDemos/blob/d9621ec9f2ab9792eebb4f41e2d3c3a817bea990';
+  'https://github.com/Arukado01/AwesomeDemos/blob/e8431ff7aeb19d1d3319bf333ba8f82db69a8cce';
 
 export const games = [
   {

@@ -33,7 +33,7 @@ cd AwesomeEngine
 Um genau den hier beschriebenen Code anzusehen, kannst du in einer neuen Kopie die geprüfte Revision auswählen:
 
 ```sh
-git checkout 9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf
+git checkout e2efa3af6776169ba3b1bc3e364cb14fb134fed5
 ```
 
 Dieser letzte Befehl setzt die Kopie auf einen bestimmten Commit. Wenn du Änderungen entwickeln möchtest, erstelle vor Beginn einen eigenen Branch. Die Dokumentation verlinkt jede Quelle ebenfalls auf diese Revision, damit du sie mit späteren Aktualisierungen vergleichen kannst.
@@ -47,7 +47,7 @@ cmake -S . -B Build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build Build --parallel
 ```
 
-Seit Commit `341e902` baut CMake `Engine/Source` als statische Bibliothek, und derselbe Build erzeugt `ae-project`, den Projektgenerator. Seit `90c8a77` liegen die Spiele nicht mehr in der Engine: `AwesomeEngine` ist eine minimale ausführbare Datei, die nur das Menü enthält. Wird die Engine allein gebaut, ist `AE_BUILD_EDITOR` aktiv, und der Build erzeugt auch den Editor `AwesomeEditor`; `-DAE_ENABLE_LAN=ON` fügt das Netzwerk und den Raumserver `ae-rooms` hinzu. Die Abhängigkeiten werden mit `FetchContent` bezogen:
+Seit Commit `2a72087` baut CMake `Engine/Source` als statische Bibliothek, und derselbe Build erzeugt `ae-project`, den Projektgenerator. Seit `bdddbb4` liegen die Spiele nicht mehr in der Engine: `AwesomeEngine` ist eine minimale ausführbare Datei, die nur das Menü enthält. Wird die Engine allein gebaut, ist `AE_BUILD_EDITOR` aktiv, und der Build erzeugt auch den Editor `AwesomeEditor`; `-DAE_ENABLE_LAN=ON` fügt das Netzwerk und den Raumserver `ae-rooms` hinzu. Die Abhängigkeiten werden mit `FetchContent` bezogen:
 
 - SFML 3.1.0.
 - nlohmann/json 3.12.0.
@@ -81,7 +81,7 @@ Lass das Terminal im **Stammverzeichnis des Repositorys**, neben `Content`:
 .\Build\AwesomeEngine.exe
 ```
 
-Die Engine startet im Hauptmenü. Seit Commit `90c8a77` bringt sie keine Spiele mit: Ohne Projekte zeigt das Menü „Sin juegos disponibles“. Wenn ein Projekt Spiele mitbringt, startest du mit der linken Maustaste oder der Süd-Taste am Controller das Spiel unter dem Zeiger; ein Rechtsklick oder die West-Taste zeigt die Steuerung.
+Die Engine startet im Hauptmenü. Seit Commit `bdddbb4` bringt sie keine Spiele mit: Ohne Projekte zeigt das Menü „Sin juegos disponibles“. Wenn ein Projekt Spiele mitbringt, startest du mit der linken Maustaste oder der Süd-Taste am Controller das Spiel unter dem Zeiger; ein Rechtsklick oder die West-Taste zeigt die Steuerung.
 
 Das Arbeitsverzeichnis ist wichtig. Konfiguration, Shader, Schrift und andere Ressourcen werden über relative Pfade wie `Content/Config.json` geladen. Ein Start aus `Build` kann verhindern, dass die Engine sie findet.
 
@@ -89,7 +89,7 @@ Das Arbeitsverzeichnis ist wichtig. Konfiguration, Shader, Schrift und andere Re
 
 ## Ein eigenes Projekt erstellen
 
-`ae-project` gibt es seit Commit `341e902`; es erstellt aus einem Profil des Katalogs ein Projekt in einem eigenen Ordner außerhalb der Engine. Der Katalog enthält vier Profile: `minimal@1`, eine navigierbare 2D-Szene, die sich über das Menü öffnet, pausiert, neu startet und zum Menü zurückkehrt; `level-2d@1`, mit Levels als Daten in `Content/Scenes`; `tactical-hex@1`, ein Hexfeld mit Routen nach Kosten; und `tactical-stealth@1`, ein Schauplatz auf zwei Höhen mit einem Beobachter. Im Stammverzeichnis der Engine zeigt `list` den Katalog, `plan` die Dateien, die veröffentlicht würden, ohne etwas zu schreiben, und `create` veröffentlicht sie:
+`ae-project` gibt es seit Commit `2a72087`; es erstellt aus einem Profil des Katalogs ein Projekt in einem eigenen Ordner außerhalb der Engine. Der Katalog enthält vier Profile: `minimal@1`, eine navigierbare 2D-Szene, die sich über das Menü öffnet, pausiert, neu startet und zum Menü zurückkehrt; `level-2d@1`, mit Levels als Daten in `Content/Scenes`; `tactical-hex@1`, ein Hexfeld mit Routen nach Kosten; und `tactical-stealth@1`, ein Schauplatz auf zwei Höhen mit einem Beobachter. Im Stammverzeichnis der Engine zeigt `list` den Katalog, `plan` die Dateien, die veröffentlicht würden, ohne etwas zu schreiben, und `create` veröffentlicht sie:
 
 ```sh
 ./Build/ae-project list
@@ -99,7 +99,7 @@ Das Arbeitsverzeichnis ist wichtig. Konfiguration, Shader, Schrift und andere Re
 
 `create` veröffentlicht `CMakeLists.txt`, `Content/Config.json` und die Dateien der Szene in `Games/Include` und `Games/Source`; zuletzt folgt der Deskriptor `Games/Projects/IslaDemo.json`, der das Projekt als vollständig markiert. Wiederholst du den Befehl mit denselben Optionen, ändert sich nichts, und `create` überschreibt nie eine Datei, die du bearbeitet hast. Um das Projekt zu ändern, bearbeite den Deskriptor, statt `create` zu wiederholen. `add-part` fügt dem Projekt ein `.h`/`.cpp`-Paar hinzu, und `validate --all` prüft seine Deskriptoren und Dateien.
 
-Zwei Optionen von `create` bestimmen, wie das Projekt erscheint: `--order` legt die Position seiner Schaltfläche im Menü fest, von 1 bis 999, und Projekte ohne Position folgen danach, nach ID; `--project` benennt das CMake-Projekt und die ausführbare Datei, wenn das Stammverzeichnis noch keine `CMakeLists.txt` hat, und ohne die Option wird die ID verwendet. Auch die neun Demos entstehen so: Seit `90c8a77` bilden sie das Projekt AwesomeDemos.
+Zwei Optionen von `create` bestimmen, wie das Projekt erscheint: `--order` legt die Position seiner Schaltfläche im Menü fest, von 1 bis 999, und Projekte ohne Position folgen danach, nach ID; `--project` benennt das CMake-Projekt und die ausführbare Datei, wenn das Stammverzeichnis noch keine `CMakeLists.txt` hat, und ohne die Option wird die ID verwendet. Auch die neun Demos entstehen so: Seit `bdddbb4` bilden sie das Projekt AwesomeDemos.
 
 Kompiliere das Projekt gegen deine Kopie der Engine und starte es aus seinem Ordner `Build`, in den CMake die Basisressourcen aus `Content/` der Engine und das `Content/` des Projekts kopiert:
 
@@ -138,10 +138,10 @@ Sieh unter [Fehlerbehebung](/de/docs/problemas/) nach: Dort werden Werkzeugprobl
 
 ## Quellen
 
-- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/CMakeLists.txt).
-- [Build-Aufgaben](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/.vscode/tasks.json).
-- [Debugging und Arbeitsverzeichnis](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/.vscode/launch.json).
-- [Befehle von ae-project](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tools/ProjectGenerator/Source/Cli.cpp).
-- [Funktion `ae_add_project`](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/cmake/AwesomeEngineProject.cmake).
-- [CMake-Vorlage der Projekte](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Tools/ProjectGenerator/Templates/scene-basic@1/CMakeLists.txt.in).
-- [Text des leeren Menüs](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Scene/Menu/MenuConfig.h).
+- [CMakeLists.txt](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/CMakeLists.txt).
+- [Build-Aufgaben](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/.vscode/tasks.json).
+- [Debugging und Arbeitsverzeichnis](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/.vscode/launch.json).
+- [Befehle von ae-project](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tools/ProjectGenerator/Source/Cli.cpp).
+- [Funktion `ae_add_project`](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/cmake/AwesomeEngineProject.cmake).
+- [CMake-Vorlage der Projekte](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Tools/ProjectGenerator/Templates/scene-basic@1/CMakeLists.txt.in).
+- [Text des leeren Menüs](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Scene/Menu/MenuConfig.h).

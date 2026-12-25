@@ -1,6 +1,6 @@
 # Validación y estado de entrega
 
-El sitio es independiente del motor. La referencia técnica auditada es `9a3f177a144d7e73b9e8a4f0fcd5de120f41b29a`; los cambios locales se etiquetan por separado.
+El sitio es independiente del motor. La referencia técnica auditada es `26f87960712bb1d5ff91ddce9370ff65256bf191`; los cambios locales se etiquetan por separado.
 
 ## Comprobaciones aprobadas
 

@@ -118,7 +118,7 @@ Le projet utilise RAII et les conteneurs standard. Il n’existe ni gestionnaire
 | --- | --- |
 | `Engine/Include` | Contrats et types du noyau, gestionnaires, scènes, effets et utilitaires. |
 | `Engine/Source` | Implémentations et point d’entrée. |
-| `Games/Include` | Classes de jeu, types et constantes de configuration. Depuis le commit `90c8a77`, ils se trouvent dans chaque projet, pas dans le moteur. |
+| `Games/Include` | Classes de jeu, types et constantes de configuration. Depuis le commit `bdddbb4`, ils se trouvent dans chaque projet, pas dans le moteur. |
 | `Games/Source` | Logique et rendu des jeux, eux aussi dans chaque projet. |
 | `Content` | Ressources graphiques et sonores, polices, shaders, thème et JSON. |
 | `Tools/ProjectGenerator` | Générateur `ae-project` : catalogue de profils et de modules, modèles et code de l’outil. |
@@ -128,7 +128,7 @@ Le projet utilise RAII et les conteneurs standard. Il n’existe ni gestionnaire
 
 ## Sources
 
-- [Boucle principale](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Main.cpp).
-- [Coordination d’Engine](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Source/Core/Engine.cpp).
-- [Définition d’EngineContext](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Core/EngineContext.h).
-- [Propriété des scènes](https://github.com/Arukado01/AwesomeEngine/blob/9d63e66fe1ebdda8a58a32a817ebcc5a048cdacf/Engine/Include/Scene/SceneFactory.h).
+- [Boucle principale](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Main.cpp).
+- [Coordination d’Engine](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Source/Core/Engine.cpp).
+- [Définition d’EngineContext](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Core/EngineContext.h).
+- [Propriété des scènes](https://github.com/Arukado01/AwesomeEngine/blob/e2efa3af6776169ba3b1bc3e364cb14fb134fed5/Engine/Include/Scene/SceneFactory.h).
